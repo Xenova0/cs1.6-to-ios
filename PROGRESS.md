@@ -1,3 +1,182 @@
-# amxx-ios branch
+# PROGRESS
 
-Metamod + AMX Mod X 1.10 work for the iOS Counter-Strike 1.6 port lives here.
+AMX Mod X 1.10 + Metamod for the Counter-Strike 1.6 iOS port (iPhone 13,
+Sideloadly, builds on GitHub Actions, no Mac).
+
+Rules for every session:
+
+- Never say something works without a successful build or the user's device
+  log showing it.
+- Give exact test steps and where to find the logs.
+- Simple English, one step at a time.
+- Commit each working stage; update this file.
+- Never commit CS 1.6 game files or Apple ID details.
+- Fork only: `Xenova0/cs1.6-to-ios`, branch `amxx-ios`. Never push upstream
+  (`eriondigital/cs1.6-to-ios`).
+- When a link is dead or a feature cannot work, say so and offer another way.
+- The user wants to stop after each stage and test.
+
+Rules added by the user on 2026-12-30 (before Stage 2):
+
+- `register_native` is **required**, not optional. Zombie Plague 4.3 and 5.0
+  use it. Do NOT disable it. Use a no-JIT solution (prebuilt stubs) and test
+  it in Stage 4.
+- The user makes the fork `Xenova0/cs1.6-to-ios` himself. Wait for it, then
+  create branch `amxx-ios` (done: fork exists, branch `amxx-ios` created).
+- Push all local work to that branch so it is not lost (done 2026-12-30).
+- Do NOT call a module "ready" until it loads on the user's iPhone. Say
+  "builds in host test" or "not tested on phone" instead.
+
+## Stage table
+
+| Stage | What | Status |
+|---|---|---|
+| 1 | Read the repos; report what is possible, risks, mod needs, plan | DONE (report sent 2026-12-30) |
+| 2 | Build the unmodified app into an IPA | not started |
+| 3 | Load Metamod; test `meta list` | not started |
+| 4 | Load AMXX; test `amxx version` + simple plugin + `register_native` | not started |
+| 5 | Standard modules; test `amxx modules` | not started |
+| 6 | hamsandwich: one spawn hook, then all hooks | not started |
+| 7 | Module test plugins, then ZP 4.3 / 5.0.8 with bots | not started |
+| 8 | Icon, name, final IPA, final report | not started |
+| 9 | Own new public repo (README, credits, licences) - only when asked | not started |
+
+## Requirements (user, 2026-12-30)
+
+- AMXX 1.10, not 1.8.3.
+- Metamod and AMXX load at startup; no jailbreak, no JIT.
+- Full 1.10 modules: cstrike, csx, engine, fakemeta, fun, hamsandwich, geoip,
+  json, mysql, nvault, regex, sockets, sqlite.
+- Any mod using standard AMXX 1.10 should work; list every function that cannot
+  work on iOS.
+- hamsandwich must work with the ReGameDLL_CS build. No Orpheu, no ReAPI.
+- No compiler on iOS; compile `.sma` in GitHub Actions.
+- Keep 32-bit cells; test whether existing `.amxx` files load.
+- Add plugins and configs without rebuilding, if possible.
+- Test mods: Zombie Plague 4.3 and 5.0.8.
+- App icon = user's picture; app name = "Counter-Strike".
+
+## Links checked (2026-12-30)
+
+| Link | Result |
+|---|---|
+| eriondigital/cs1.6-to-ios | alive (200) |
+| alliedmodders/amxmodx | alive (200); local tree `amx/` = 1.10.0.5491 (`b15db38`) |
+| amirwolf5122/cs16-amxx-android | alive (200); local copy in `ref/` (AMXX 1.8.3 + arm64) |
+| venomxtreme-cs/cs16fresh | **404 - dead** (not used) |
+| FWGS/xash3d-fwgs, FWGS/metamod-fwgs | alive (200) |
+| Xenova0/cs1.6-to-ios (fork) | **alive** since 2026-12-30 14:18 UTC (fork of eriondigital, default branch `main`) |
+| branch `amxx-ios` on the fork | created 2026-12-30; all local work pushed |
+
+## Materials not yet available
+
+- **Icon picture**: the chat image is not on disk. Need the PNG as a file:
+  upload a 1024x1024 PNG to `ios/icon-source.png` on branch `amxx-ios`
+  with GitHub web, or give a direct link. `scripts/make_app_icons.py` makes
+  the 5 icon sizes from one 1024x1024 PNG.
+- **cs16fresh** reference is dead; the Android 1.8.3 reference already has the
+  arm64 offset data and the trampoline code.
+
+## Work state at end of stage 1 (local `base/`, pushed to fork `amxx-ios`)
+
+Keep:
+- Engine patch: Xash3D loads Metamod on iOS (`XASH3D_ADDONS_ROOT`,
+  `XASH3D_GAMELIBDIR`, `XASH3D_DISABLE_AMXX`).
+- Metamod-FWGS iOS patches + CMake build (`scripts/build_amxx.sh ios`).
+- AMXX 1.10 core patches: 32-bit cells on 64-bit pointers (`AMX_CELL_TOO_SMALL`,
+  ANSI interpreter, native pointer table) + no-JIT `register_native` stubs
+  (see below).
+- Pointer handle layer for byref/pointer cells (`amxx_ptr_handles.py`,
+  `amxx_ios_memutils.py`).
+- Module patch script for 11 modules (`amxx_modules_patch.py`); host g++
+  compile test of the 11 modules passed (x86_64, 64-bit pointers). This is a
+  **compile test only** - no module has loaded on the iPhone.
+- App name already "Counter-Strike" in `ios/Info.plist` and `ios/launcher.m`.
+- `scripts/make_app_icons.py`.
+- Workflow fetches amxmodx, metamod-fwgs, metamod-hl1, hlsdk.
+
+Not built yet:
+- No arm64 iOS build of Metamod/AMXX/modules has completed.
+- `out/CS16-iOS.ipa` is the old baseline IPA (run #22), no AMXX dylibs.
+- hamsandwich and mysql are not built.
+
+## `register_native` without JIT (required by ZP 4.3 / 5.0)
+
+Upstream AMXX 1.10 writes a small x86/AMD64 trampoline at runtime in an RWX
+page. iOS blocks new executable memory without a JIT entitlement. Old plan
+(disabled, returns an error) is replaced because ZP uses `register_native`.
+
+Solution in `scripts/amxx_ios_patches.py` (done, host-tested only):
+- The patch script generates `amxmodx/dynastubs.cpp` (added to the core build
+  list in `scripts/build_amxx.sh`). It holds **128 prebuilt stub functions**
+  compiled into `libmm_amxmodx_ios_arm64.dylib`, plus `amxx_DynaStub(id)`.
+- `register_native()` in `natives.cpp` asks `amxx_DynaStub(id)` for the next
+  free stub instead of calling `mmap`/`mprotect`/`amxx_DynaMake`.
+- Each stub calls `amxx_DynaCallback(id, amx, params)`, which already handles
+  calling the plugin's public function, params, by-ref and `log_error`.
+- `ClearPluginLibraries()` does not free the static stubs.
+- Limit: 128 dynamic natives at the same time (error is logged past that).
+- Host check (x86_64, g++, mock callback): all 128 stubs dispatch with the
+  right id and return values; id -1 and 128 give NULL. **Not yet built for
+  arm64/iOS and not tested on the phone.**
+- Stage 4 test: a small `.sma` that calls `register_native`, registers a
+  handler, calls the native and prints the result; check `amxx` log and
+  `engine.log`. Then ZP 4.3 in Stage 7.
+
+## Known problems to solve (from stage 1 study)
+
+1. **arm64 offsets.** ReGameDLL_CS on arm64 has different class field offsets
+   than x86 (pointers are 8 bytes). AMXX cstrike reads offsets from gamedata
+   (`common.games/.../cstrike/offsets-*.txt`, columns windows/linux/mac) and
+   fakemeta maps legacy plugin offsets in `pdata.cpp`. The Android reference
+   has `gamedata/common.games/custom/offsets-cstrike-replugged.arm64.txt`
+   (561 lines, "linux" column only) and arm64 retargeting in
+   `fakemeta/pdata.cpp`. We must generate the same data from OUR ReGameDLL
+   build and ship it as `gamedata/common.games/custom/`.
+2. **cstrike module disabled too much.** `amxx_modules_patch.py` sets
+   `HasReGameDll=false` on arm64. ReGameDLL_CS hooks go through the ReGameAPI
+   hookchains (function pointers, arm64-safe) and are needed for CS_* forwards,
+   `cs_get_weapon_info`, `cs_create_entity`, `cs_find_ent_by_class`,
+   `cs_set_ent_class`, `cs_set_no_knives`. On arm64 we should keep
+   `RegamedllApi_Init()` and disable only the x86 CDetour fallbacks.
+3. **hamsandwich.** 1.10 `Trampolines.h` writes x86 code. The Android reference
+   replaces it with an arm64 libffcall-like trampoline that needs executable
+   memory (`mmap` RWX or memfd + mprotect RX) - Android only. iOS without JIT
+   likely refuses new executable pages. Test on device in stage 6. Fallback:
+   build-time static thunks for the fixed hook callback list (big work) or hook
+   from ReGameDLL directly.
+4. **mysql.** AMXX 1.10 module name is `mysql` (source `modules/mysqlx`), built
+   only when `AMXX.mysql_path` is set; needs `libmysqlclient_r.a` + headers.
+   No arm64 iOS client library exists here. Plan: build MariaDB Connector/C
+   (or MySQL client) for iOS static in CI, without TLS first.
+5. **Paths on iOS.** App cwd is `Documents`; AMXX builds all paths as
+   `cstrike/addons/amxmodx/...` relative to cwd. dylibs can only be `dlopen`ed
+   from the signed bundle. Plan: bundle holds `dylibs/` and `modules/`; the
+   launcher creates `Documents/cstrike/addons/amxmodx/{configs,plugins,data,logs}`
+   (copy defaults on first run) and symlinks `modules` (and `dlls`) to the
+   bundle. Then the user can add plugins/configs with the Files app and no
+   rebuild. Must be tested on device (stage 4).
+6. **ZP 4.3 hardcoded x86 pdata offsets.** Stock ZP 4.3 `.amxx` will load but
+   reads wrong memory on arm64; the Android reference patches ZP 4.3 `.sma`
+   with self-calibrating offsets (`ref/scripts/patch_zp43_64bit_offsets.py`)
+   and recompiles. Plan: compile patched ZP 4.3 with amxxpc in GitHub Actions.
+   ZP 5.0.8 to be checked in stage 7.
+7. **CI runners.** `macos-15-intel` jobs were queued/cancelled before. Keep the
+   build log publishing; avoid cancelling; if needed run only the `ipa` job.
+8. **Functions that cannot work (current list, to complete in stage 8).**
+   - AMXX core: no known function is removed now. `register_native` works
+     through prebuilt stubs (Stage 4 test); limit 128 dynamic natives.
+   - hamsandwich: all hooks (at risk until stage 6 proves a way).
+   - cstrike x86 code-patch fallbacks (not the ReGameDLL API path): CS_*
+     forwards without ReGameDLL, `cs_set_no_knives`, `cs_get_weapon_info`,
+     `cs_create_entity`, `cs_find_ent_by_class`, `cs_set_ent_class`.
+   - engine module `set_lights` detour is off on arm64 (native still works).
+   - Orpheu / ReAPI: out of scope (user excluded).
+   - `geoip`: needs a GeoLite2 `.mmdb` data file (user adds it).
+
+## Next step (stage 2)
+
+1. Fork exists and branch `amxx-ios` holds all local work.
+2. Run the workflow IPA build on branch `amxx-ios` (baseline, unmodified app).
+3. User installs the IPA with Sideloadly and sends `engine.log`
+   (Files app > On My iPhone > Counter-Strike > engine.log).

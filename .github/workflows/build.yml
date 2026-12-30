@@ -15,6 +15,8 @@ env:
   # upstream sources, pinned so builds are reproducible
   XASH3D_REF: d6b54aaf6c1d8518e08404a842f3f6ee02cef3cc   # FWGS/xash3d-fwgs master, 2026-10-21
   CS16_REF: e0da56ebd3d27c2a06538ac34b025b1dd7de4ccb     # Velaron/cs16-client main, 2026-10-18
+  AMXX_REF: b15db3841d5d2b68250a04f9e2d95eaa357765a7    # alliedmodders/amxmodx 1.10.0.5491
+  METAMOD_REF: 7cb9a6cc94c1b0248080691137a6adfb55a468c2 # FWGS/metamod-fwgs master (2026-12)
 
 jobs:
   ipa:
@@ -47,6 +49,27 @@ jobs:
           path: cs16-client
           submodules: recursive
 
+      - name: Fetch AMX Mod X 1.10
+        uses: actions/checkout@v6
+        with:
+          repository: alliedmodders/amxmodx
+          ref: ${{ env.AMXX_REF }}
+          path: amxmodx
+          submodules: recursive
+
+      - name: Fetch Metamod-FWGS
+        uses: actions/checkout@v6
+        with:
+          repository: FWGS/metamod-fwgs
+          ref: ${{ env.METAMOD_REF }}
+          path: metamod-fwgs
+          submodules: recursive
+
+      - name: Fetch Metamod-P headers and HLSDK (AMX Mod X build deps)
+        run: |
+          git clone --depth 1 https://github.com/alliedmodders/metamod-hl1 deps/metamod-am
+          git clone --depth 1 https://github.com/alliedmodders/hlsdk deps/hlsdk
+
       # SDL is cached as soon as it's built, so a later failing step doesn't throw it away
       - name: Restore SDL2
         id: sdl-cache
@@ -71,6 +94,8 @@ jobs:
         shell: bash
         env:
           BUILD_NUMBER: ${{ github.run_number }}
+          METAMOD_HEADERS: ${{ github.workspace }}/deps/metamod-am
+          HLSDK_DIR: ${{ github.workspace }}/deps/hlsdk
         run: |
           mkdir -p ci-files
           bash scripts/build.sh device 2>&1 | tee ci-files/build-device.log
@@ -83,7 +108,7 @@ jobs:
           if-no-files-found: error
 
       - name: Publish logs to the ci-logs branch
-        if: always() && github.event_name != 'pull_request'
+        if: always()
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -160,7 +185,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Publish logs to the ci-logs branch
-        if: always() && github.event_name != 'pull_request'
+        if: always()
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
