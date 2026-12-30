@@ -127,7 +127,8 @@ else
 	MM_SRC="${METAMOD_DIR:-$ROOT/metamod-fwgs}"
 	if [ -d "$AMXX_SRC" ] && [ -d "$MM_SRC" ]; then
 		mkdir -p "$APP/cstrike/addons/amxmodx/dlls" "$APP/cstrike/addons/amxmodx/modules" \
-			"$APP/cstrike/addons/amxmodx/logs" "$APP/cstrike/addons/amxmodx/data" "$APP/cstrike/addons/metamod/dlls"
+			"$APP/cstrike/addons/amxmodx/plugins" "$APP/cstrike/addons/amxmodx/logs" \
+			"$APP/cstrike/addons/amxmodx/data" "$APP/cstrike/addons/metamod/dlls"
 		bash "$ROOT/scripts/build_amxx.sh" ios "$AMXX_SRC" "$MM_SRC" "$AMXX_OUT"
 		cp "$AMXX_OUT/dylibs/libmetamod_ios_arm64.dylib" "$APP/cstrike/addons/metamod/dlls/"
 		cp "$AMXX_OUT/dylibs/libmm_amxmodx_ios_arm64.dylib" "$APP/cstrike/addons/amxmodx/dlls/"
@@ -140,6 +141,17 @@ else
 		if [ -d "$AMXX_SRC/gamedata" ]; then
 			cp -R "$AMXX_SRC/gamedata" "$APP/cstrike/addons/amxmodx/"
 		fi
+		# Compile the smoke test plugin from source with the host amxxpc. The
+		# compiler runs on the build machine only; it is not part of the app.
+		log "Compiling amxx_smoke.sma"
+		AMXXPC="$AMXX_OUT/host-amxxpc/bin/amxxpc"
+		[ -x "$AMXXPC" ] || { echo "ERROR: host amxxpc was not built ($AMXXPC)" >&2; exit 1; }
+		SMOKE_SRC="$ROOT/ios/addons/cstrike/addons/amxmodx/scripting/amxx_smoke.sma"
+		SMOKE_OUT="$APP/cstrike/addons/amxmodx/plugins/amxx_smoke.amxx"
+		( cd "$(dirname "$AMXXPC")" && DYLD_LIBRARY_PATH=. ./amxxpc "$SMOKE_SRC" \
+			-o"$SMOKE_OUT" -i"$AMXX_SRC/plugins/include" )
+		[ -s "$SMOKE_OUT" ] || { echo "ERROR: amxx_smoke.sma did not compile to $SMOKE_OUT" >&2; exit 1; }
+		ls -la "$SMOKE_OUT"
 		install_name_tool -id "@rpath/libmetamod_ios_arm64.dylib" "$APP/cstrike/addons/metamod/dlls/libmetamod_ios_arm64.dylib" 2>/dev/null || true
 		install_name_tool -id "@rpath/libmm_amxmodx_ios_arm64.dylib" "$APP/cstrike/addons/amxmodx/dlls/libmm_amxmodx_ios_arm64.dylib" 2>/dev/null || true
 	else
