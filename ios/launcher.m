@@ -446,7 +446,7 @@ static void ShowMissingDataAlert( NSString *docs )
 		@"This app needs your own Counter-Strike 1.6 game files: the \"valve\" and \"cstrike\" folders "
 		@"from your PC install, zipped or not.\n\n%@"
 		@"Tap Choose Game Files and pick the zips (from Downloads, iCloud Drive, AirDrop...), "
-		@"or copy the folders into Files > On My iPhone > CS 1.6.", status];
+		@"or copy the folders into Files > On My iPhone > Counter-Strike.", status];
 
 	ShowAlert( @"Add your game files", message, @[ @"Choose Game Files", @"Check Again" ] );
 }
@@ -626,7 +626,7 @@ static void WriteHelpFile( NSString *docs )
 		@"(Steam: Steam/steamapps/common/Half-Life/).\n\n"
 		@"Easiest: zip the two folders, send the zip(s) to your phone, open the app and tap\n"
 		@"\"Choose Game Files\". Or put the zips or the folders into this folder\n"
-		@"(Files > On My iPhone > CS 1.6) and open the app. Zips are unpacked automatically.\n\n"
+		@"(Files > On My iPhone > Counter-Strike) and open the app. Zips are unpacked automatically.\n\n"
 		@"Optional: put extra launch options in a file named commandline.txt in this folder,\n"
 		@"for example:  -ref gles3compat\n\n"
 		@"If something goes wrong, engine.log in this folder has the details.\n";
@@ -714,6 +714,11 @@ void IOS_LaunchDialog( void )
 	// game libraries are inside the signed bundle, tell YaPB where to find the CS server library
 	gameLibDir = [[[NSBundle mainBundle] bundlePath] stringByAppendingPathComponent:@"cstrike/dlls"];
 	setenv( "XASH3D_GAMELIBDIR", [gameLibDir fileSystemRepresentation], 1 );
+
+	// Metamod + AMX Mod X: the bundle's cstrike folder holds addons/ (dylibs and configs).
+	// The engine loads addons/metamod/dlls/libmetamod_ios_arm64.dylib from there at startup
+	// and passes the paths to Metamod and AMX Mod X.
+	setenv( "XASH3D_ADDONS_ROOT", [[[[NSBundle mainBundle] bundlePath] stringByAppendingPathComponent:@"cstrike"] fileSystemRepresentation], 1 );
 
 	// user arguments go first, the engine uses the first occurrence of a parameter
 	args = [NSMutableArray arrayWithArray:ReadExtraArgs( docs )];
