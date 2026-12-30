@@ -151,11 +151,14 @@ Solution in `scripts/amxx_ios_patches.py` (done, host-tested only):
    (or MySQL client) for iOS static in CI, without TLS first.
 5. **Paths on iOS.** App cwd is `Documents`; AMXX builds all paths as
    `cstrike/addons/amxmodx/...` relative to cwd. dylibs can only be `dlopen`ed
-   from the signed bundle. Plan: bundle holds `dylibs/` and `modules/`; the
-   launcher creates `Documents/cstrike/addons/amxmodx/{configs,plugins,data,logs}`
-   (copy defaults on first run) and symlinks `modules` (and `dlls`) to the
-   bundle. Then the user can add plugins/configs with the Files app and no
-   rebuild. Must be tested on device (stage 4).
+   from the signed bundle. Done for configs/plugins: `PrepareAMXXData()` in
+   `ios/launcher.m` runs after game data is found and creates
+   `Documents/cstrike/addons/amxmodx/{configs,plugins,data,logs}`; it copies
+   the bundle's `configs/*` and `plugins/*` there when the file does not exist
+   yet, so user edits and added plugins stay. Not yet tested on the phone.
+   Still open: module libraries stay in the bundle (`CS16.app/cstrike/addons/
+   amxmodx/modules`), but AMXX looks in `Documents/cstrike/addons/amxmodx/
+   modules`; `gamedata` is also in the bundle. Handle in Stage 5.
 6. **ZP 4.3 hardcoded x86 pdata offsets.** Stock ZP 4.3 `.amxx` will load but
    reads wrong memory on arm64; the Android reference patches ZP 4.3 `.sma`
    with self-calibrating offsets (`ref/scripts/patch_zp43_64bit_offsets.py`)
@@ -174,9 +177,35 @@ Solution in `scripts/amxx_ios_patches.py` (done, host-tested only):
    - Orpheu / ReAPI: out of scope (user excluded).
    - `geoip`: needs a GeoLite2 `.mmdb` data file (user adds it).
 
+## amxx_smoke plugin (fixed 2026-12-30)
+
+- `plugins.ini` needs `amxx_smoke.amxx`, but the repo only held the compiled
+  binary and no source or compile step.
+- Source added: `ios/addons/cstrike/addons/amxmodx/scripting/amxx_smoke.sma`
+  (same behaviour as the old binary: plugin "AMXX iOS smoke test" 1.0 by
+  cs16-ios, console command `amx_smoke`, prints
+  `[AMXX] core plugin is running on iOS`).
+- The old tracked `plugins/amxx_smoke.amxx` binary is removed from the repo.
+- `scripts/build.sh` now compiles the `.sma` with the host `amxxpc` (built by
+  `scripts/build_amxx.sh`, never put in the app) into
+  `CS16.app/cstrike/addons/amxmodx/plugins/amxx_smoke.amxx`, and stops the
+  build if the compiler or the `.amxx` is missing.
+- `scripts/verify_bundle.py` requires `plugins/amxx_smoke.amxx` on the arm64
+  device build only (the x86_64 simulator build has no AMXX source or
+  compiler and does not load AMXX).
+- `scripts/build_amxx.sh`: host `amxxpc` helper library is named
+  `amxxpc32.dylib` on macOS (the driver loads that name) and `amxxpc32.so` on
+  Linux; a failed host `amxxpc` build now fails the build.
+- Host check (Linux g++, 1.10 source): `amxx_smoke.sma` compiles to
+  `smoke.amxx` (1078 bytes) and the header and strings are the expected ones.
+  Not yet built by CI/macOS and not tested on the phone.
+
 ## Next step (stage 2)
 
 1. Fork exists and branch `amxx-ios` holds all local work.
-2. Run the workflow IPA build on branch `amxx-ios` (baseline, unmodified app).
-3. User installs the IPA with Sideloadly and sends `engine.log`
-   (Files app > On My iPhone > Counter-Strike > engine.log).
+2. User tests the original eriondigital build 12 IPA with Sideloadly (Stage 2).
+3. Run the workflow IPA build on branch `amxx-ios` and check its real log
+   (compiles Metamod, AMXX core, modules, `amxx_smoke.sma`).
+4. Stage 3: install the `amxx-ios` IPA, test `meta list`, send `engine.log`
+   (Files app > On My iPhone > Counter-Strike > engine.log) and check that
+   `Documents/cstrike/addons/amxmodx/configs` and `plugins` exist.
