@@ -44,6 +44,25 @@ need(f'cstrike/dlls/yapb_ios_{libarch}.dylib', 'YaPB, loaded with -dll @yapb')
 need(f'cstrike/dlls/cs_{libarch}.dylib', 'ReGameDLL, loaded by YaPB')
 need('cstrike/extras.pk3', 'CS16 client extras: touch layouts, menu art, bot data')
 need('valve/extras.pk3', 'engine extras: fonts, touch icons')
+need('cstrike/addons/metamod/plugins.ini', 'Metamod plugin list (AMX Mod X core)')
+need('cstrike/addons/amxmodx/configs/plugins.ini', 'AMX Mod X plugin list')
+need('cstrike/addons/amxmodx/configs/modules.ini', 'AMX Mod X module list')
+need('cstrike/addons/amxmodx/plugins/amxx_smoke.amxx', 'AMX Mod X smoke test plugin')
+AMXX_MODULES = ('fun', 'engine', 'fakemeta', 'cstrike', 'csx', 'nvault', 'sockets',
+                'regex', 'geoip', 'json', 'sqlite')
+OPTIONAL = [
+    ('cstrike/addons/amxmodx/plugins/admin.amxx', 'AMX Mod X admin base plugin (optional)'),
+    ('cstrike/addons/metamod/dlls/libmetamod_ios_arm64.dylib', 'Metamod, loaded by the engine patch'),
+    ('cstrike/addons/amxmodx/dlls/libmm_amxmodx_ios_arm64.dylib', 'AMX Mod X 1.10 core, loaded by Metamod'),
+]
+for _m in AMXX_MODULES:
+    OPTIONAL.append((f'cstrike/addons/amxmodx/modules/{_m}_amxx.dylib', f'AMX Mod X module {_m}'))
+for rel, what in OPTIONAL:
+    path = os.path.join(app, rel)
+    if not os.path.exists(path):
+        warnings.append(f'missing {rel} ({what}); the game runs without AMX Mod X')
+    else:
+        print(f'  [ok] {rel}')
 
 refs = sorted(os.path.basename(p) for p in glob.glob(os.path.join(app, 'libref_*.dylib')))
 print(f'  renderers: {", ".join(refs) or "NONE"}')
