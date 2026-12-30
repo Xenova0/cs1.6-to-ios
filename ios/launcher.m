@@ -650,6 +650,41 @@ static NSString *ServerLibraryArg( void )
 	return @"@yapb";
 }
 
+// AMX Mod X reads its configs and plugins relative to the game directory
+// (Documents), while the signed app bundle can only be read. Copy the bundle's
+// default configs and plugins into Documents/cstrike/addons/amxmodx once, so
+// the player can edit configs and add plugins with the Files app without a
+// rebuild. Existing files are never overwritten. Module libraries and the AMX
+// Mod X core stay in the bundle.
+static void PrepareAMXXData( NSString *docs )
+{
+	NSFileManager *fm = [NSFileManager defaultManager];
+	NSString *bundleAMXX = [[[NSBundle mainBundle] bundlePath] stringByAppendingPathComponent:@"cstrike/addons/amxmodx"];
+	NSString *docsAMXX = [docs stringByAppendingPathComponent:@"cstrike/addons/amxmodx"];
+	NSArray *subdirs = @[ @"configs", @"plugins", @"data", @"logs" ];
+	NSArray *copyDirs = @[ @"configs", @"plugins" ];
+
+	for( NSString *sub in subdirs )
+		[fm createDirectoryAtPath:[docsAMXX stringByAppendingPathComponent:sub] withIntermediateDirectories:YES attributes:nil error:nil];
+
+	for( NSString *sub in copyDirs )
+	{
+		NSString *srcDir = [bundleAMXX stringByAppendingPathComponent:sub];
+		NSString *dstDir = [docsAMXX stringByAppendingPathComponent:sub];
+
+		for( NSString *name in [fm contentsOfDirectoryAtPath:srcDir error:nil] )
+		{
+			NSString *src = [srcDir stringByAppendingPathComponent:name];
+			NSString *dst = [dstDir stringByAppendingPathComponent:name];
+
+			if( ![fm fileExistsAtPath:dst] )
+				[fm copyItemAtPath:src toPath:dst error:nil];
+		}
+	}
+
+	NSLog( @"AMXX configs and plugins ready in %@", docsAMXX );
+}
+
 static NSArray *ReadExtraArgs( NSString *docs )
 {
 	NSMutableArray *args = [NSMutableArray array];
@@ -701,6 +736,8 @@ void IOS_LaunchDialog( void )
 		if( g_choice == kChoiceChooseFiles )
 			ChooseGameFiles();
 	}
+
+	PrepareAMXXData( docs );
 
 	if( g_window )
 	{
