@@ -67,6 +67,122 @@ def main():
           "\tdef cc(self):\n\t\treturn 'clang ' + self.target\n\n\tdef cxx(self):\n\t\treturn 'clang++ ' + self.target",
           'waf: detect the iOS target CPU, not the host one')
 
+    # 1d. Engine: on iOS, load Metamod from addons/metamod/dlls at startup when
+    #     the app bundle ships it (the same chain the Android port uses, see
+    #     engine/common/lib_common.c in the Android reference). All addon code
+    #     lives in the signed app bundle; XASH3D_ADDONS_ROOT (set by launcher.m)
+    #     points to the bundle folder that contains addons/ (CS16.app/cstrike).
+    lib_common = os.path.join(xash, 'engine', 'common', 'lib_common.c')
+    patch(lib_common,
+          '''#include <ctype.h>
+''',
+          '''#include <ctype.h>
+#if XASH_APPLE
+#include <stdlib.h>
+#include <unistd.h>
+extern fs_api_t g_fsapi; // engine filesystem interface (filesystem_engine.c)
+#endif
+''',
+          'engine: lib_common.h headers')
+
+    patch(lib_common,
+          '''/*
+==============
+COM_GetCommonLibraryPath
+''',
+          '''#if XASH_APPLE
+/*
+=============================================================================
+
+	AMX MOD X SUPPORT (iOS)
+
+If <XASH3D_ADDONS_ROOT>/addons/metamod/dlls/libmetamod_ios_arm64.dylib
+exists, the engine loads Metamod as the server library. Metamod then loads
+AMX Mod X (addons/metamod/plugins.ini) and the original server library.
+
+XASH3D_ADDONS_ROOT is the signed bundle folder that contains addons/
+(CS16.app/cstrike). Paths are passed to Metamod and AMX Mod X through:
+  MM_GAMEDLL      absolute path of the server library the engine would load
+  MM_GAMELIBDIR   directory with AMX Mod X module libraries
+  MM_ADDONS_ROOT  bundle folder containing addons/
+
+=============================================================================
+*/
+static qboolean COM_AMXX_SetupIOS( char *out, size_t size, const char *realdll )
+{
+	const char *root = getenv( "XASH3D_ADDONS_ROOT" );
+	const char *gamelibdir = getenv( "XASH3D_GAMELIBDIR" );
+	char testpath[MAX_SYSPATH];
+
+	if( !COM_StringEmptyOrNULL( getenv( "XASH3D_DISABLE_AMXX" )))
+		return false;
+
+	if( COM_StringEmptyOrNULL( root ))
+		return false;
+
+	Q_snprintf( testpath, sizeof( testpath ), "%s/addons/metamod/dlls/libmetamod_ios_arm64.dylib", root );
+
+	if( access( testpath, R_OK ) != 0 )
+		return false;
+
+	if( !COM_StringEmptyOrNULL( realdll ) && !Q_stristr( realdll, "metamod" ))
+	{
+		char gamelib[MAX_SYSPATH];
+		qboolean gamedll_set = false;
+
+		if( !COM_StringEmptyOrNULL( gamelibdir ))
+		{
+			Q_snprintf( gamelib, sizeof( gamelib ), "%s/%s", gamelibdir, COM_FileWithoutPath( realdll ));
+
+			if( access( gamelib, R_OK ) == 0 )
+			{
+				setenv( "MM_GAMEDLL", gamelib, 1 );
+				gamedll_set = true;
+			}
+		}
+
+		if( !gamedll_set && g_fsapi.GetFullDiskPath( gamelib, sizeof( gamelib ), realdll, false ))
+		{
+			setenv( "MM_GAMEDLL", gamelib, 1 );
+			gamedll_set = true;
+		}
+
+		Con_Reportf( S_NOTE "%s: AMX Mod X chain enabled, gamedll %s\\n", __func__, gamedll_set ? gamelib : "<autodetect>" );
+	}
+
+	setenv( "MM_GAMELIBDIR", va( "%s/addons/amxmodx/modules", root ), 1 );
+	setenv( "MM_ADDONS_ROOT", root, 1 );
+	setenv( "XASH3D_AMXX_TRIED", "1", 1 );
+
+	Con_Reportf( S_NOTE "%s: loading Metamod from %s\\n", __func__, testpath );
+	Q_strncpy( out, testpath, size );
+	return true;
+}
+#endif // XASH_APPLE
+
+/*
+==============
+COM_GetCommonLibraryPath
+''',
+          'engine: Metamod/AMX Mod X loader for iOS')
+
+    patch(lib_common,
+          '''\t\telse COM_GenerateServerLibraryPath( NULL, out, size );
+\t\tbreak;''',
+          '''\t\telse COM_GenerateServerLibraryPath( NULL, out, size );
+
+#if XASH_APPLE
+		// load Metamod from the bundle addons instead of the server library
+		{
+			char mmpath[MAX_SYSPATH];
+
+			if( COM_AMXX_SetupIOS( mmpath, sizeof( mmpath ), out ))
+				Q_strncpy( out, mmpath, size );
+		}
+#endif
+\t\tbreak;''',
+          'engine: use Metamod for LIBRARY_SERVER on iOS')
+
     # 2. YaPB: look for the CS server library in XASH3D_GAMELIBDIR on iOS too, not
     #    only on Android. On iOS the libraries live in the signed app bundle while
     #    the current directory is Documents.
@@ -120,16 +236,16 @@ static bool Sys_GetExecutableDir(char *out, size_t size)
           'regamedll: executable directory helper')
 
     patch(interface_cpp,
-          '''		_snprintf(str, sizeof(str), "%s.so", szAbsoluteModuleName);
-		hDLL = dlopen(str, RTLD_NOW);
+          '''\t\t_snprintf(str, sizeof(str), "%s.so", szAbsoluteModuleName);
+\t\thDLL = dlopen(str, RTLD_NOW);
 #endif
-	}
+\t}
 
-	return reinterpret_cast<CSysModule *>(hDLL);''',
-          '''		_snprintf(str, sizeof(str), "%s.so", szAbsoluteModuleName);
-		hDLL = dlopen(str, RTLD_NOW);
+\treturn reinterpret_cast<CSysModule *>(hDLL);''',
+          '''\t\t_snprintf(str, sizeof(str), "%s.so", szAbsoluteModuleName);
+\t\thDLL = dlopen(str, RTLD_NOW);
 #endif
-	}
+\t}
 
 #if !defined(_WIN32) && !defined(__ANDROID__)
 	if (!hDLL && pModuleName[0] != '/')
