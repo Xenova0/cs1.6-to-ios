@@ -272,10 +272,10 @@ build_module sqlite sqlite "-DHAVE_STDINT_H -DSM_DEFAULT_THREADER -I$AMXX_SRC/mo
 	modules/sqlite/sqlitepp/SqliteDriver.cpp third_party/sqlite/sqlite3.c
 
 # ---------------------------------------------------------------- amxxpc (host)
-log "Building amxxpc for the host (SMA -> AMXX compiler, optional)"
+log "Building amxxpc for the host (SMA -> AMXX compiler, build tool only)"
+# The compiler is never put in the app. scripts/build.sh uses it to compile
+# ios/addons/cstrike/addons/amxmodx/scripting/amxx_smoke.sma into the bundle.
 PC_BUILD="$OUT/host-amxxpc"
-if ! (
-set -e
 rm -rf "$PC_BUILD"
 mkdir -p "$PC_BUILD/lib" "$PC_BUILD/bin"
 PC_FLAGS="-O2 -w -Wno-error -DNO_MAIN -DPAWNC_DLL -DHAVE_STDINT_H -D_GNU_SOURCE -DAMX_ANSIONLY -DLINUX
@@ -285,8 +285,12 @@ PC_FLAGS="-O2 -w -Wno-error -DNO_MAIN -DPAWNC_DLL -DHAVE_STDINT_H -D_GNU_SOURCE 
 for s in sc1 sc2 sc3 sc4 sc5 sc6 sc7 scvars scmemfil scstate sclist sci18n pawncc libpawnc prefix memfile sp_symhash; do
 	clang $PC_FLAGS -fPIC -c "$AMXX_SRC/compiler/libpc300/$s.c" -o "$PC_BUILD/lib/$s.o"
 done
-clang $PC_FLAGS -fPIC -dynamiclib -o "$PC_BUILD/bin/amxxpc32.so" "$PC_BUILD"/lib/*.o -lm || \
+# The driver dlopens "amxxpc32.dylib" on macOS and "./amxxpc32.so" on Linux.
+if [ "$(uname -s)" = Darwin ]; then
+	clang $PC_FLAGS -fPIC -dynamiclib -o "$PC_BUILD/bin/amxxpc32.dylib" "$PC_BUILD"/lib/*.o -lm
+else
 	clang $PC_FLAGS -fPIC -shared -o "$PC_BUILD/bin/amxxpc32.so" "$PC_BUILD"/lib/*.o -lm
+fi
 for f in "$AMXX_SRC"/third_party/zlib/*.c; do
 	clang $PC_FLAGS -include unistd.h -Dfdopen=fdopen -c "$f" -o "$PC_BUILD/lib/z_$(basename "$f").o"
 done
@@ -296,9 +300,6 @@ done
 clang++ -o "$PC_BUILD/bin/amxxpc" "$PC_BUILD/lib/amx.cpp.o" "$PC_BUILD/lib/amxxpc.cpp.o" \
 	"$PC_BUILD/lib/Binary.cpp.o" "$PC_BUILD"/lib/z_*.o -lm -lpthread
 echo "  => $PC_BUILD/bin/amxxpc"
-); then
-	echo "warning: host amxxpc build failed; the prebuilt plugins in the bundle are still used" >&2
-fi
 
 log "AMX Mod X build done ($MODE)"
 ls -la "$OUT/dylibs"
