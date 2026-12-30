@@ -47,7 +47,10 @@ need('valve/extras.pk3', 'engine extras: fonts, touch icons')
 need('cstrike/addons/metamod/plugins.ini', 'Metamod plugin list (AMX Mod X core)')
 need('cstrike/addons/amxmodx/configs/plugins.ini', 'AMX Mod X plugin list')
 need('cstrike/addons/amxmodx/configs/modules.ini', 'AMX Mod X module list')
-need('cstrike/addons/amxmodx/plugins/amxx_smoke.amxx', 'AMX Mod X smoke test plugin')
+# amxx_smoke.amxx is compiled from scripting/amxx_smoke.sma on device builds;
+# the x86_64 simulator build has no AMX Mod X and no compiler, so it is skipped there.
+if libarch == 'arm64':
+    need('cstrike/addons/amxmodx/plugins/amxx_smoke.amxx', 'AMX Mod X smoke test plugin (compiled from amxx_smoke.sma)')
 AMXX_MODULES = ('fun', 'engine', 'fakemeta', 'cstrike', 'csx', 'nvault', 'sockets',
                 'regex', 'geoip', 'json', 'sqlite')
 OPTIONAL = [
