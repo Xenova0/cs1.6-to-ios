@@ -112,6 +112,41 @@ cp "$CS_OUT/dlls/cs_$LIBARCH.dylib"        "$APP/cstrike/dlls/cs_$LIBARCH.dylib"
 cp "$CS_OUT/dlls/cs_$LIBARCH.dylib"        "$APP/cstrike/dlls/cs_ios_$LIBARCH.dylib" # used when started without bots (-dll @cs)
 python3 "$ROOT/scripts/repack_extras.py" "$CS_OUT/extras.pk3" "$APP/cstrike/extras.pk3"
 
+# ---------------------------------------------------------------- amx mod x
+# Metamod + AMX Mod X 1.10 (32-bit cells, core + optional modules). Runs after
+# the game libraries: the bundle's cstrike/addons folder gets the dylibs and configs.
+AMXX_OUT="$ROOT/out/amxx"
+# The tracked addon tree (config lists, plugins) goes into every bundle; the
+# x86_64 simulator has no AMX Mod X dylibs, its configs are only text files.
+cp -R "$ROOT/ios/addons/cstrike/addons" "$APP/cstrike/"
+if [ "$TARGET" = simulator ] && [ "$ARCH" != arm64 ]; then
+	echo "note: AMX Mod X is built for arm64 only; skipping it in the x86_64 simulator"
+else
+	log "Building Metamod + AMX Mod X 1.10"
+	AMXX_SRC="${AMXX_DIR:-$ROOT/amxmodx}"
+	MM_SRC="${METAMOD_DIR:-$ROOT/metamod-fwgs}"
+	if [ -d "$AMXX_SRC" ] && [ -d "$MM_SRC" ]; then
+		mkdir -p "$APP/cstrike/addons/amxmodx/dlls" "$APP/cstrike/addons/amxmodx/modules" \
+			"$APP/cstrike/addons/amxmodx/logs" "$APP/cstrike/addons/amxmodx/data" "$APP/cstrike/addons/metamod/dlls"
+		bash "$ROOT/scripts/build_amxx.sh" ios "$AMXX_SRC" "$MM_SRC" "$AMXX_OUT"
+		cp "$AMXX_OUT/dylibs/libmetamod_ios_arm64.dylib" "$APP/cstrike/addons/metamod/dlls/"
+		cp "$AMXX_OUT/dylibs/libmm_amxmodx_ios_arm64.dylib" "$APP/cstrike/addons/amxmodx/dlls/"
+		# optional modules (fun, engine, fakemeta, cstrike, csx, nvault, sockets,
+		# regex, geoip, json, sqlite) are loaded from addons/amxmodx/modules
+		for m in "$AMXX_OUT"/dylibs/*_amxx.dylib; do
+			if [ -f "$m" ]; then cp "$m" "$APP/cstrike/addons/amxmodx/modules/"; fi
+		done
+		# gamedata: the cstrike, fakemeta and engine modules read their offsets from it
+		if [ -d "$AMXX_SRC/gamedata" ]; then
+			cp -R "$AMXX_SRC/gamedata" "$APP/cstrike/addons/amxmodx/"
+		fi
+		install_name_tool -id "@rpath/libmetamod_ios_arm64.dylib" "$APP/cstrike/addons/metamod/dlls/libmetamod_ios_arm64.dylib" 2>/dev/null || true
+		install_name_tool -id "@rpath/libmm_amxmodx_ios_arm64.dylib" "$APP/cstrike/addons/amxmodx/dlls/libmm_amxmodx_ios_arm64.dylib" 2>/dev/null || true
+	else
+		echo "warning: AMX Mod X sources not found ($AMXX_SRC, $MM_SRC), the bundle has no addons" >&2
+	fi
+fi
+
 # keep each library's install name in line with its new file name
 for lib in "$APP"/cstrike/cl_dlls/*.dylib "$APP"/cstrike/dlls/*.dylib; do
 	install_name_tool -id "@rpath/$(basename "$lib")" "$lib" 2>/dev/null
