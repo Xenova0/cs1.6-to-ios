@@ -185,10 +185,10 @@ Written against FWGS/metamod-fwgs master; applied cleanly, **not compiled**:
 | File | Change |
 |---|---|
 | `scripts/apply_patches.py` | New engine patch: `COM_AMXX_SetupIOS` in `engine/common/lib_common.c`, called from `LIBRARY_SERVER` under `XASH_APPLE`. Reads `XASH3D_ADDONS_ROOT`, checks `<root>/addons/metamod/dlls/libmetamod_ios_arm64.dylib`, sets `MM_GAMEDLL` (from `XASH3D_GAMELIBDIR` or game dir), `MM_GAMELIBDIR`, `MM_ADDONS_ROOT`, `XASH3D_AMXX_TRIED`. `XASH3D_DISABLE_AMXX` turns it off. |
-| `ios/launcher.m` | Sets `XASH3D_ADDONS_ROOT` to `CS16.app/cstrike`. |
-| `ios/addons/cstrike/addons/...` | `metamod/plugins.ini` (loads `libmm_amxmodx_ios_arm64.dylib`), `amxmodx/configs/*` (1.10 defaults, `plugins.ini` = `admin.amxx` + `amxx_smoke.amxx`, `modules.ini` all disabled), `amxmodx/plugins/admin.amxx` and `amxx_smoke.amxx` (compiled with the 1.10 `amxxpc`), empty `dlls/`, `modules/`, `logs/`, `data/`, `scripting/`. |
-| `scripts/build_amxx.sh` | New: applies both patch scripts, builds Metamod via CMake (`CMAKE_SYSTEM_NAME=iOS`, arm64) and AMXX core via `clang -target arm64-apple-ios14.0` (32-bit cells, static zlib/hashing/utf8rewind, no JIT flags), builds host `amxxpc`. `host` mode exists for CI smoke builds. |
-| `scripts/build.sh` | Calls `build_amxx.sh ios` and copies the addons tree and both dylibs into `CS16.app/cstrike/addons/...`; existing ad-hoc signing loop signs every `.dylib` in the bundle (Metamod, AMXX core, game libs) and then the app. |
+| `ios/launcher.m` | Sets `XASH3D_ADDONS_ROOT` to `CS16.app/cstrike`. `PrepareAMXXData()` runs after game data is found: makes `Documents/cstrike/addons/amxmodx/{configs,plugins,data,logs}` and copies the bundle's `configs/*` and `plugins/*` there when missing (no overwrite), so configs and plugins are in Documents and can be edited or added with the Files app. |
+| `ios/addons/cstrike/addons/...` | `metamod/plugins.ini` (loads `libmm_amxmodx_ios_arm64.dylib`), `amxmodx/configs/*` (1.10 defaults, `plugins.ini` = `amxx_smoke.amxx`, `modules.ini` = 11 modules on, `;hamsandwich`), `amxmodx/scripting/amxx_smoke.sma` (compiled at build time into `plugins/amxx_smoke.amxx`; the binary is not tracked). |
+| `scripts/build_amxx.sh` | New: applies both patch scripts, builds Metamod via CMake (`CMAKE_SYSTEM_NAME=iOS`, arm64) and AMXX core via `clang -target arm64-apple-ios14.0` (32-bit cells, static zlib/hashing/utf8rewind, no JIT flags), builds host `amxxpc` (`amxxpc32.dylib` on macOS, `amxxpc32.so` on Linux; failure stops the build). `host` mode exists for CI smoke builds. |
+| `scripts/build.sh` | Calls `build_amxx.sh ios` and copies the addons tree and both dylibs into `CS16.app/cstrike/addons/...`; compiles `ios/addons/cstrike/addons/amxmodx/scripting/amxx_smoke.sma` with the host `amxxpc` into `CS16.app/cstrike/addons/amxmodx/plugins/amxx_smoke.amxx` (fails if the compiler or output is missing); ad-hoc signing loop signs every `.dylib` in the bundle (Metamod, AMXX core, modules, game libs) and then the app. |
 | `scripts/verify_bundle.py` | Checks the addon configs/plugins; requires Metamod and AMXX core dylibs (warning only if missing); generic Mach-O checks already verify arm64 + platform + that `@rpath`/`@loader_path` deps resolve in the bundle. |
 | `.github/workflows/build.yml` | Fetches `amxmodx` (pinned `b15db38`), `metamod-fwgs` (pinned `7cb9a6c`), `metamod-hl1` and `hlsdk`; passes `METAMOD_HEADERS`/`HLSDK_DIR`. |
 | `scripts/make_app_icons.py` | New: resizes one 1024x1024 PNG to all five bundle icons (asset catalog 1024 + four loose PNGs), keeps names; uses `sips` on macOS or Pillow. |
@@ -206,7 +206,8 @@ Verified in this Linux workspace:
   called and the result is 42. This exercises the side table and relative
   jumps end to end on a 64-bit host.
 * `amxxpc` 1.10 built for the host compiles `admin.sma` -> `admin.amxx`
-  (9913 bytes) and `amxx_smoke.sma` -> `amxx_smoke.amxx`.
+  (9913 bytes) and the new `amxx_smoke.sma` -> `amxx_smoke.amxx`
+  (1078 bytes, Linux g++ host check; the same `.sma` is compiled in CI).
 * `metamod_ios_patches.py`, `apply_patches.py` (new engine step) apply and are
   idempotent. `build.sh`, `build_amxx.sh`, `verify_bundle.py`, workflow YAML
   pass syntax/YAML checks.
