@@ -32,8 +32,8 @@ Rules added by the user on 2026-12-30 (before Stage 2):
 | Stage | What | Status |
 |---|---|---|
 | 1 | Read the repos; report what is possible, risks, mod needs, plan | DONE (report sent 2026-12-30) |
-| 2 | Build the unmodified app into an IPA | in progress: user tests eriondigital build 12 IPA; `amxx-ios` IPA built in CI run 5 (2026-12-31) |
-| 3 | Load Metamod; test `meta list` | not started |
+| 2 | Build the unmodified app into an IPA | in progress: `amxx-ios` IPA built in CI runs 5, 6 and 7 (2026-12-31); user tests it on the phone |
+| 3 | Load Metamod; test `meta list` | in progress: Metamod and AMXX load on the phone (run 5 log); map-load crash fixed, run 7 awaiting phone test |
 | 4 | Load AMXX; test `amxx version` + simple plugin + `register_native` | not started |
 | 5 | Standard modules; test `amxx modules` | not started |
 | 6 | hamsandwich: one spawn hook, then all hooks | not started |
@@ -77,6 +77,72 @@ Rules added by the user on 2026-12-30 (before Stage 2):
   plugins). `SMOKE TEST PASSED` is the smoke test of the simulator run.
 - Not tested on a phone yet: Metamod/AMXX load at startup, `meta list`,
   `amxx version`, `amxx modules`, `amx_smoke`.
+
+## Phone test of run 5 IPA and the map crash (2026-12-31)
+
+- The user installed the run 5 IPA, added game files to `Counter-Strike`,
+  opened the app. The main menu showed. Starting a local server (cs_assault)
+  crashed with the Xash Error box:
+  `Crash: signal 11 errno 0 with code 2 at 0x54`, after many
+  `Error: No spawn function for ""`.
+- Metamod and AMXX did load from the app bundle on the phone: `engine.log`
+  shows `Metamod-FWGS version 1.0.0.1+m` and
+  `AMX Mod X version 1.10.0-manual`. So the load path works on the device.
+- Cause 1 (the crash): when Metamod is the server library, its Xash3D
+  physics interface filled every slot with a Metamod wrapper. The server
+  library behind it (YaPB) provides only `SV_CreateEntity` and
+  `SV_PhysicsEntity`; all other wrappers returned 0 / "". In particular the
+  engine string pool (`SV_AllocString` -> `pfnAllocString`) was replaced:
+  every server string became index 0 (""), entity class names were empty
+  ("No spawn function for \"\""), g_pGameRules stayed NULL and the server
+  crashed at +0x54. The Android reference (`ref/metamod-p-velaron`,
+  `metamod/xash_exports.cpp`) describes the same failure.
+- Cause 2 (missing gamedata): `engine.log` had
+  `Error parsing gameconfig file "cstrike/addons/amxmodx/data/gamedata/common.games.txt": Stream failed to open`
+  and "client_disconnected ... forwards have been disabled". AMXX reads
+  gamedata from `Documents/cstrike/addons/amxmodx/data/gamedata`, but the
+  bundle had it in `.../amxmodx/gamedata` (wrong folder) and nothing was
+  copied to Documents.
+- Fixes (pushed to `amxx-ios`):
+  - `scripts/metamod_ios_patches.py`: in `Server_GetPhysicsInterface`, on
+    Apple, each slot that the server library leaves NULL stays NULL, so the
+    engine uses its own function (string pool etc.).
+  - `scripts/build.sh`: gamedata is copied into
+    `CS16.app/cstrike/addons/amxmodx/data/gamedata` (AMXX reads it from
+    `data/`).
+  - `ios/launcher.m`: `PrepareAMXXData` also copies the bundle's
+    `addons/amxmodx/data` (gamedata, 1072 files, 2.6 MB) into Documents when
+    not there yet.
+  - `scripts/amxx_ios_patches.py`: `CModule::queryModule` on Apple opens
+    module dylibs from `<MM_ADDONS_ROOT>/addons/amxmodx/modules/...` (the
+    signed bundle) when the relative path has no file in Documents.
+- CI run 6 (commit `e2b2328`): IPA job SUCCESS. Real log:
+  `runs/6-52982186166/device-macos-15-intel/build-device.log`; it shows
+  `[ok] CModule.cpp: load modules from the app bundle on iOS`,
+  `[ok] metamod: keep engine physint functions when the game library has none`,
+  `Compiling amxx_smoke.sma` -> `Done.` (1081 bytes), `Bundle looks good.`,
+  `valid on disk`, `Packaging IPA` (11,201,600 bytes), `Done: device`.
+  The IPA from run 6 still had gamedata in the wrong folder
+  (`.../amxmodx/gamedata/...`), found when checking its zip contents, so it
+  is not the test IPA.
+- CI run 7 (commit `d0fb30e`): IPA job SUCCESS. Real log:
+  `runs/7-52985341855/device-macos-15-intel/build-device.log`; it shows the
+  same patch lines and `Compiling amxx_smoke.sma` -> `Done.` (1081 bytes),
+  `Bundle looks good.`, `valid on disk`, `satisfies its Designated Requirement`,
+  `Packaging IPA` (11,212,605 bytes), `Done: device`. IPA for the phone test
+  (NOT tested on a phone yet): ci-logs branch
+  `runs/7-52985341855/device-macos-15-intel/CS16-iOS.ipa`, size 11212605,
+  sha256 76c3f764a1f7454e5ba6fef730a8aa1a755a0bba3624d7569e984897bb2c5b9f.
+  Zip checked by hand: 1105 entries under
+  `Payload/CS16.app/cstrike/addons/amxmodx/data/gamedata/` (e.g.
+  `common.games/master.games.txt`), no old `addons/amxmodx/gamedata` folder,
+  `amxx_smoke.amxx` 1081 bytes, no bad entry.
+- Simulator run 6 Documents listing: `addons/amxmodx/data` stays empty in the
+  x86_64 simulator because that build has no gamedata (AMXX is not built
+  there); the gamedata copy must be checked on the phone.
+- Not tested on a phone yet (run 7): server starts a map and does not crash,
+  `meta list`, `amxx version`, `amxx modules`, `amx_smoke`, module dylibs
+  load from the bundle, gamedata found in Documents.
 
 ## Requirements (user, 2026-12-30)
 
@@ -192,11 +258,13 @@ Solution in `scripts/amxx_ios_patches.py` (done, host-tested only):
    from the signed bundle. Done for configs/plugins: `PrepareAMXXData()` in
    `ios/launcher.m` runs after game data is found and creates
    `Documents/cstrike/addons/amxmodx/{configs,plugins,data,logs}`; it copies
-   the bundle's `configs/*` and `plugins/*` there when the file does not exist
-   yet, so user edits and added plugins stay. Not yet tested on the phone.
-   Still open: module libraries stay in the bundle (`CS16.app/cstrike/addons/
-   amxmodx/modules`), but AMXX looks in `Documents/cstrike/addons/amxmodx/
-   modules`; `gamedata` is also in the bundle. Handle in Stage 5.
+   the bundle's `configs/*`, `plugins/*` and `data/*` (gamedata) there when
+   the file does not exist yet, so user edits and added plugins stay. Not yet
+   tested on the phone. Module libraries stay in the bundle
+   (`CS16.app/cstrike/addons/amxmodx/modules`) and `CModule::queryModule` on
+   Apple opens them from there (`MM_ADDONS_ROOT`, patched in
+   `scripts/amxx_ios_patches.py`); built in CI run 6/7, not yet tested on the
+   phone.
 6. **ZP 4.3 hardcoded x86 pdata offsets.** Stock ZP 4.3 `.amxx` will load but
    reads wrong memory on arm64; the Android reference patches ZP 4.3 `.sma`
    with self-calibrating offsets (`ref/scripts/patch_zp43_64bit_offsets.py`)
@@ -249,6 +317,10 @@ Solution in `scripts/amxx_ios_patches.py` (done, host-tested only):
 3. Run 5 of the workflow on branch `amxx-ios` succeeded (2026-12-31): it
    compiles Metamod, AMXX core, 11 modules, host `amxxpc` and
    `amxx_smoke.sma`, and makes the IPA. See the 2026-12-31 section.
-4. Stage 3: install the `amxx-ios` IPA (run 5), test `meta list`, send `engine.log`
-   (Files app > On My iPhone > Counter-Strike > engine.log) and check that
-   `Documents/cstrike/addons/amxmodx/configs` and `plugins` exist.
+4. Stage 3: install the `amxx-ios` IPA from CI run 7 (ci-logs branch
+   `runs/7-52985341855/device-macos-15-intel/CS16-iOS.ipa`, sha256
+   76c3f764...c5b9f), start a local server with bots, test `meta list`,
+   `amxx version`, `amxx modules`, `amx_smoke`, send `engine.log` and
+   `cstrike/addons/amxmodx/logs/L20261231.log` (Files app > On My iPhone >
+   Counter-Strike) and check that `Documents/cstrike/addons/amxmodx/data/
+   gamedata` exists.
