@@ -216,7 +216,9 @@ codesign --force --sign - --timestamp=none "$APP"
 codesign --verify --strict --verbose=2 "$APP" || echo "warning: codesign --verify complained"
 
 log "Bundle contents"
-( cd "$APP" && find . -type f | sort | sed 's/^/  /' | head -200 )
+# awk keeps reading all input after the first 200 lines, so no SIGPIPE under
+# pipefail (the bundle now has thousands of gamedata files).
+( cd "$APP" && find . -type f | sort | sed 's/^/  /' | awk 'NR<=200' )
 du -sh "$APP"
 
 if [ "$TARGET" = device ]; then

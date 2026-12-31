@@ -84,7 +84,7 @@ else
 fi
 cmake --build "$MM_BUILD" --parallel "$JOBS"
 
-MM_LIB="$(find "$MM_BUILD" -maxdepth 3 -name 'metamod*.dylib' -o -maxdepth 3 -name 'metamod*.so' | head -1)"
+MM_LIB="$(find "$MM_BUILD" -maxdepth 3 \( -name 'metamod*.dylib' -o -name 'metamod*.so' \) -print -quit)"
 [ -n "$MM_LIB" ] || { echo "ERROR: metamod library not found in $MM_BUILD" >&2; exit 1; }
 cp "$MM_LIB" "$OUT/dylibs/libmetamod_${LIBNAME}.dylib"
 echo "  => $OUT/dylibs/libmetamod_${LIBNAME}.dylib"
