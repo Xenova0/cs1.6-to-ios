@@ -296,6 +296,11 @@ PC_FLAGS="-O2 -w -Wno-error -DNO_MAIN -DPAWNC_DLL -DHAVE_STDINT_H -D_GNU_SOURCE 
 for s in sc1 sc2 sc3 sc4 sc5 sc6 sc7 scvars scmemfil scstate sclist sci18n pawncc libpawnc prefix memfile sp_symhash; do
 	clang $PC_FLAGS -fPIC -c "$AMXX_SRC/compiler/libpc300/$s.c" -o "$PC_BUILD/lib/$s.o"
 done
+# amxxpc's own amx.cpp has pointer -> 32-bit cell casts that only compile on a
+# 32-bit host. On the 64-bit build host clang rejects them; widen them through
+# size_t, the same way as the core amx.cpp patch.
+AMXPC_AMX="$AMXX_SRC/compiler/amxxpc/amx.cpp"
+perl -0pi -e 's/\*\(cell\*\)code=\(cell\)f;/*(cell*)code=(cell)(size_t)f;/; s/\+\= \(ucell\)\(base\)\)/+= (ucell)(size_t)(base))/; s/\(\(v\)\+\(\(ucell\)\(base\)\)\)/((v)+((ucell)(size_t)(base)))/; s/lib->address=\(ucell\)hlib;/lib->address=(ucell)(size_t)hlib;/; s/func->address=\(ucell\)funcptr;/func->address=(ucell)(size_t)funcptr;/; s/\*retval=\(cell\)amx_opcodelist;/*retval=(cell)(size_t)amx_opcodelist;/' "$AMXPC_AMX"
 # The driver dlopens "amxxpc32.dylib" on macOS and "./amxxpc32.so" on Linux.
 if [ "$(uname -s)" = Darwin ]; then
 	clang $PC_FLAGS -fPIC -dynamiclib -o "$PC_BUILD/bin/$PC_LIB" "$PC_BUILD"/lib/*.o -lm
