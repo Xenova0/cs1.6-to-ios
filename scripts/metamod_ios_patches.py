@@ -216,6 +216,67 @@ static ElfW(Addr) dlsize(void *base)
 \t// First, look for a known game, based on gamedir.''',
           'metamod: MM_GAMEDLL overrides game library detection')
 
+    # ---- Xash3D physics interface: do not replace engine functions with
+    #      empty proxies when the game library does not provide them ---------
+    # The server library behind Metamod (YaPB on this port) fills only
+    # SV_CreateEntity and SV_PhysicsEntity. The engine has its own string pool
+    # (SV_AllocString/SV_MakeString/SV_GetString) and uses it when
+    # physFuncs.pfnAllocString etc. are NULL. Metamod's proxy table sets ALL
+    # entries non-NULL, so the engine called mm_AllocString, which returned 0
+    # because the game table slot was NULL: every server string became index 0
+    # (""), entity class names were empty ("No spawn function for \"\"") and the
+    # server crashed at +0x54 with g_pGameRules == NULL.
+    patch(os.path.join(mm, 'physint_dllapi.cpp'),
+          '''\t\t// TODO: provide physint to plugins, but for now just transparently proxy everything
+\t\tQ_memcpy(pFunctionTable, &g_meta_physint, sizeof(*pFunctionTable));
+\t}''',
+          '''\t\t// TODO: provide physint to plugins, but for now just transparently proxy everything
+\t\tQ_memcpy(pFunctionTable, &g_meta_physint, sizeof(*pFunctionTable));
+
+#if defined(__APPLE__)
+\t\t// iOS (Xash3D): the game library behind Metamod fills only a few entries
+\t\t// (YaPB: SV_CreateEntity, SV_PhysicsEntity). The engine keeps its built-in
+\t\t// implementation for every entry that stays NULL, such as the string pool
+\t\t// (pfnAllocString / pfnMakeString / pfnGetString). The proxy wrappers return
+\t\t// 0 or "" when the game library has no such function, so a non-NULL wrapper
+\t\t// replaces the engine function with an empty one: every server string
+\t\t// becomes "" and no entity can spawn. Leave each slot NULL when the game
+\t\t// library leaves it NULL.
+\t\t{
+\t\t\tconst physics_interface_t *src = g_GameDLL.funcs.physint_table;
+
+#define MM_PHYSINT_OPTIONAL(field) \\
+\t\t\tif (src->field == nullptr) \\
+\t\t\t\tpFunctionTable->field = nullptr
+\t\t\tMM_PHYSINT_OPTIONAL(SV_CreateEntity);
+\t\t\tMM_PHYSINT_OPTIONAL(SV_PhysicsEntity);
+\t\t\tMM_PHYSINT_OPTIONAL(SV_LoadEntities);
+\t\t\tMM_PHYSINT_OPTIONAL(SV_UpdatePlayerBaseVelocity);
+\t\t\tMM_PHYSINT_OPTIONAL(SV_AllowSaveGame);
+\t\t\tMM_PHYSINT_OPTIONAL(SV_TriggerTouch);
+\t\t\tMM_PHYSINT_OPTIONAL(SV_CheckFeatures);
+\t\t\tMM_PHYSINT_OPTIONAL(DrawDebugTriangles);
+\t\t\tMM_PHYSINT_OPTIONAL(DrawNormalTriangles);
+\t\t\tMM_PHYSINT_OPTIONAL(DrawOrthoTriangles);
+\t\t\tMM_PHYSINT_OPTIONAL(ClipMoveToEntity);
+\t\t\tMM_PHYSINT_OPTIONAL(ClipPMoveToEntity);
+\t\t\tMM_PHYSINT_OPTIONAL(SV_EndFrame);
+\t\t\tMM_PHYSINT_OPTIONAL(pfnPrepWorldFrame);
+\t\t\tMM_PHYSINT_OPTIONAL(pfnCreateEntitiesInRestoreList);
+\t\t\tMM_PHYSINT_OPTIONAL(pfnAllocString);
+\t\t\tMM_PHYSINT_OPTIONAL(pfnMakeString);
+\t\t\tMM_PHYSINT_OPTIONAL(pfnGetString);
+\t\t\tMM_PHYSINT_OPTIONAL(pfnRestoreDecal);
+\t\t\tMM_PHYSINT_OPTIONAL(PM_PlayerTouch);
+\t\t\tMM_PHYSINT_OPTIONAL(Mod_ProcessUserData);
+\t\t\tMM_PHYSINT_OPTIONAL(SV_HullForBsp);
+\t\t\tMM_PHYSINT_OPTIONAL(SV_PlayerThink);
+#undef MM_PHYSINT_OPTIONAL
+\t\t}
+#endif
+\t}''',
+          'metamod: keep engine physint functions when the game library has none')
+
     # ---- CMake: Apple clang flag compatibility -----------------------------
     cm = os.path.join(src, 'metamod', 'CMakeLists.txt')
     patch(cm,
