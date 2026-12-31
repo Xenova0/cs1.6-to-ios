@@ -38,7 +38,7 @@ Rules added by the user on 2026-12-30 (before Stage 2):
 | 5 | Standard modules; test `amxx modules` | not started |
 | 6 | hamsandwich: one spawn hook, then all hooks | not started |
 | 7 | Module test plugins, then ZP 4.3 / 5.0.8 with bots | not started |
-| 8 | Icon, name, final IPA, final report | not started |
+| 8 | Icon, name, final IPA, final report | in progress: user's picture is now the app icon (generated at build time); final IPA and report pending |
 | 9 | Own new public repo (README, credits, licences) - only when asked | not started |
 
 ## CI build result (2026-12-31)
@@ -144,6 +144,41 @@ Rules added by the user on 2026-12-30 (before Stage 2):
   `meta list`, `amxx version`, `amxx modules`, `amx_smoke`, module dylibs
   load from the bundle, gamedata found in Documents.
 
+## App icon (2026-12-31)
+
+- The user uploaded the icon to the fork: `ios/icons/source.png` (and a copy
+  `ios/icons/IMG_0021_1024.png`, same file, sha256 2e804efc...c75e) in two
+  commits on branch `main` (2026-12-30). It is a 1024x1024 PNG.
+- It was not on branch `amxx-ios`, so the builds up to run 7 used the old
+  icon.
+- `scripts/build.sh`: if `ios/icons/source.png` is not next to the repo, the
+  build downloads it from
+  `https://raw.githubusercontent.com/Xenova0/cs1.6-to-ios/main/ios/icons/source.png`
+  and runs `scripts/make_app_icons.py` to make the five icons
+  (`Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png` and the four
+  `ios/icons/AppIcon*.png`). If the download fails it prints a warning and
+  uses the icons in `ios/icons`.
+- Local check: `scripts/make_app_icons.py` on the user's PNG gives RGB images
+  of 1024, 120, 180, 152 and 167 pixels (correct sizes, no alpha). The build
+  step was run here as a shell test (download + regenerate OK).
+- CI run 8 (commit `f7c3552`): IPA job SUCCESS, but the IPA still had the
+  old icons. The log had `can't open file .../scripts/make_app_icons.py` and
+  `warning: could not get the icon source; using the icons in ios/icons`:
+  the script had never been pushed to `amxx-ios`.
+- Fix: added `scripts/make_app_icons.py` to `amxx-ios` (commit `d4c1b2d`).
+- CI run 9 (commit `d4c1b2d`): IPA job SUCCESS. Log
+  `runs/9-53007599958/device-macos-15-intel/build-device.log` shows
+  `[ok] ios/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png (1024x1024)`,
+  the four `[ok] ios/icons/AppIcon...` lines and
+  `App icons updated. Rebuild with scripts/build.sh device.`, then
+  `Compiling amxx_smoke.sma` -> `Done.` (967 bytes), `Bundle looks good.`,
+  `satisfies its Designated Requirement`, `Packaging IPA`, `Done: device`.
+  IPA `runs/9-53007599958/device-macos-15-intel/CS16-iOS.ipa`, 13648996
+  bytes, sha256 af8f8e099b3b4de4e338b234819e834141dd6f2262c75d43574dfbeb3c01e05a;
+  zip OK. I extracted `Payload/CS16.app/AppIcon60x60@3x.png` (180x180) from
+  the IPA and looked at it: it is the user's picture. `Assets.car` grew from
+  473887 to 2791807 bytes (the new 1024 icon). Not yet installed on a phone..
+
 ## Requirements (user, 2026-12-30)
 
 - AMXX 1.10, not 1.8.3.
@@ -173,10 +208,10 @@ Rules added by the user on 2026-12-30 (before Stage 2):
 
 ## Materials not yet available
 
-- **Icon picture**: the chat image is not on disk. Need the PNG as a file:
-  upload a 1024x1024 PNG to `ios/icon-source.png` on branch `amxx-ios`
-  with GitHub web, or give a direct link. `scripts/make_app_icons.py` makes
-  the 5 icon sizes from one 1024x1024 PNG.
+- **Icon picture**: done 2026-12-31. The user uploaded it to the fork's
+  `main` branch as `ios/icons/source.png` (1024x1024 PNG). The build
+  downloads it and makes the 5 icon sizes with `scripts/make_app_icons.py`
+  (see the 2026-12-31 icon section).
 - **cs16fresh** reference is dead; the Android 1.8.3 reference already has the
   arm64 offset data and the trampoline code.
 
@@ -317,9 +352,10 @@ Solution in `scripts/amxx_ios_patches.py` (done, host-tested only):
 3. Run 5 of the workflow on branch `amxx-ios` succeeded (2026-12-31): it
    compiles Metamod, AMXX core, 11 modules, host `amxxpc` and
    `amxx_smoke.sma`, and makes the IPA. See the 2026-12-31 section.
-4. Stage 3: install the `amxx-ios` IPA from CI run 7 (ci-logs branch
-   `runs/7-52985341855/device-macos-15-intel/CS16-iOS.ipa`, sha256
-   76c3f764...c5b9f), start a local server with bots, test `meta list`,
+4. Stage 3: install the `amxx-ios` IPA from CI run 9 (ci-logs branch
+   `runs/9-53007599958/device-macos-15-intel/CS16-iOS.ipa`, sha256
+   af8f8e09...e05a; same game code as run 7 plus the new app icon),
+   start a local server with bots, test `meta list`,
    `amxx version`, `amxx modules`, `amx_smoke`, send `engine.log` and
    `cstrike/addons/amxmodx/logs/L20261231.log` (Files app > On My iPhone >
    Counter-Strike) and check that `Documents/cstrike/addons/amxmodx/data/
