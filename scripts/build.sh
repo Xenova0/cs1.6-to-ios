@@ -170,6 +170,15 @@ done
 cp -R "$SDL_FW" "$APP/SDL2.framework"
 rm -rf "$APP/SDL2.framework/Headers" "$APP/SDL2.framework/PrivateHeaders" "$APP/SDL2.framework/Modules"
 
+# App icon: the 1024x1024 PNG is ios/icons/source.png on the fork's main branch.
+# If it is not next to this repo, download it and regenerate the five icons.
+if [ ! -f "$ROOT/ios/icons/source.png" ]; then
+	curl -fsSL -m 60 -o "$OUT/icon-source.png" \
+		https://raw.githubusercontent.com/Xenova0/cs1.6-to-ios/main/ios/icons/source.png &&
+	python3 "$ROOT/scripts/make_app_icons.py" "$OUT/icon-source.png" "$ROOT" ||
+		echo "warning: could not get the icon source; using the icons in ios/icons"
+fi
+
 # Info.plist, icons
 cp "$ROOT/ios/Info.plist" "$APP/Info.plist"
 cp "$ROOT"/ios/icons/*.png "$APP/"
