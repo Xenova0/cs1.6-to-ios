@@ -32,7 +32,7 @@ Rules added by the user on 2026-12-30 (before Stage 2):
 | Stage | What | Status |
 |---|---|---|
 | 1 | Read the repos; report what is possible, risks, mod needs, plan | DONE (report sent 2026-12-30) |
-| 2 | Build the unmodified app into an IPA | not started |
+| 2 | Build the unmodified app into an IPA | in progress: user tests eriondigital build 12 IPA; `amxx-ios` IPA built in CI run 5 (2026-12-31) |
 | 3 | Load Metamod; test `meta list` | not started |
 | 4 | Load AMXX; test `amxx version` + simple plugin + `register_native` | not started |
 | 5 | Standard modules; test `amxx modules` | not started |
@@ -40,6 +40,43 @@ Rules added by the user on 2026-12-30 (before Stage 2):
 | 7 | Module test plugins, then ZP 4.3 / 5.0.8 with bots | not started |
 | 8 | Icon, name, final IPA, final report | not started |
 | 9 | Own new public repo (README, credits, licences) - only when asked | not started |
+
+## CI build result (2026-12-31)
+
+- Run 5: https://github.com/Xenova0/cs1.6-to-ios/actions/runs/52913510799
+  (commit `66b7e39`, branch `amxx-ios`). IPA job: SUCCESS, 06:08-06:20 UTC.
+- Real device build log (ci-logs branch):
+  `runs/5-52913510799/device-macos-15-intel/build-device.log`.
+  Key lines: Metamod, AMXX 1.10 core and 11 modules built for arm64 iOS;
+  host `amxxpc` built on macOS; `Compiling amxx_smoke.sma` -> `Done.`
+  (967 bytes `.amxx`); `Bundle looks good.`; ad-hoc signing OK;
+  `Packaging IPA` (11,200,997 bytes); `Done: device`.
+- IPA for the Stage 3 phone test (NOT tested on a phone yet): ci-logs branch
+  `runs/5-52913510799/device-macos-15-intel/CS16-iOS.ipa`, size 11200997,
+  sha256 e12f6f6d900a2fa06d6cc451f8d431b6333261f33fd99557c227706fd06b1125.
+  IPA zip checked by hand: 1174 entries, no bad entry; `amxx_smoke.amxx`
+  967 bytes; 5 configs; 11 module dylibs; `libmetamod_ios_arm64.dylib`;
+  `libmm_amxmodx_ios_arm64.dylib`.
+- Fixes that made run 5 pass (all pushed to `amxx-ios`):
+  - host `amxxpc` on macOS: compile libpc300 with `-DOSX -D_OSX -DPOSIX`
+    instead of `-DLINUX` (macOS has no `endian.h`); widen the six pointer ->
+    cell casts in `compiler/amxxpc/amx.cpp` through `size_t` (64-bit clang
+    rejects them); name the helper library `amxxpc32.dylib`.
+  - `scripts/build.sh`: the bundle file listing piped into `head -200` caused
+    SIGPIPE under `pipefail` now that gamedata adds thousands of files;
+    replaced with `awk 'NR<=200'`.
+- Runs 1-4: simulator jobs passed; IPA job failed at host `amxxpc` (runs 2-3)
+  and at the bundle listing (run 4).
+- Simulator check (x86_64 simulator, run 4, NOT arm64, no AMXX in that
+  build): after start with placeholder game files, the app creates
+  `Documents/cstrike/addons/amxmodx/{configs,data,logs,plugins}` and copies
+  `amxx.cfg core.ini modules.ini plugins.ini users.ini` into `configs/`.
+  `plugins/` stays empty in the x86_64 simulator because that build has no
+  `amxx_smoke.amxx`; the copy of the plugin file itself must be checked on
+  the phone (Files > On My iPhone > Counter-Strike > cstrike/addons/amxmodx/
+  plugins). `SMOKE TEST PASSED` is the smoke test of the simulator run.
+- Not tested on a phone yet: Metamod/AMXX load at startup, `meta list`,
+  `amxx version`, `amxx modules`, `amx_smoke`.
 
 ## Requirements (user, 2026-12-30)
 
@@ -95,9 +132,10 @@ Keep:
 - `scripts/make_app_icons.py`.
 - Workflow fetches amxmodx, metamod-fwgs, metamod-hl1, hlsdk.
 
-Not built yet:
-- No arm64 iOS build of Metamod/AMXX/modules has completed.
-- `out/CS16-iOS.ipa` is the old baseline IPA (run #22), no AMXX dylibs.
+Not built at the end of stage 1 (fixed since: arm64 Metamod/AMXX/11 modules
+and the IPA built in CI run 5, see the 2026-12-31 section above):
+- No arm64 iOS build of Metamod/AMXX/modules had completed.
+- `out/CS16-iOS.ipa` was the old baseline IPA (run #22), no AMXX dylibs.
 - hamsandwich and mysql are not built.
 
 ## `register_native` without JIT (required by ZP 4.3 / 5.0)
@@ -166,6 +204,8 @@ Solution in `scripts/amxx_ios_patches.py` (done, host-tested only):
    ZP 5.0.8 to be checked in stage 7.
 7. **CI runners.** `macos-15-intel` jobs were queued/cancelled before. Keep the
    build log publishing; avoid cancelling; if needed run only the `ipa` job.
+   Fixed 2026-12-31: run 5 IPA job passed on `macos-15-intel` (see the
+   2026-12-31 section); a fresh workflow dispatch starts runners in ~1 min.
 8. **Functions that cannot work (current list, to complete in stage 8).**
    - AMXX core: no known function is removed now. `register_native` works
      through prebuilt stubs (Stage 4 test); limit 128 dynamic natives.
@@ -198,14 +238,17 @@ Solution in `scripts/amxx_ios_patches.py` (done, host-tested only):
   Linux; a failed host `amxxpc` build now fails the build.
 - Host check (Linux g++, 1.10 source): `amxx_smoke.sma` compiles to
   `smoke.amxx` (1078 bytes) and the header and strings are the expected ones.
-  Not yet built by CI/macOS and not tested on the phone.
+  CI run 5 (macOS, host `amxxpc`): `Compiling amxx_smoke.sma` -> `Done.`,
+  967 bytes `.amxx` in the bundle (see the 2026-12-31 section). Not yet
+  tested on the phone.
 
 ## Next step (stage 2)
 
 1. Fork exists and branch `amxx-ios` holds all local work.
 2. User tests the original eriondigital build 12 IPA with Sideloadly (Stage 2).
-3. Run the workflow IPA build on branch `amxx-ios` and check its real log
-   (compiles Metamod, AMXX core, modules, `amxx_smoke.sma`).
-4. Stage 3: install the `amxx-ios` IPA, test `meta list`, send `engine.log`
+3. Run 5 of the workflow on branch `amxx-ios` succeeded (2026-12-31): it
+   compiles Metamod, AMXX core, 11 modules, host `amxxpc` and
+   `amxx_smoke.sma`, and makes the IPA. See the 2026-12-31 section.
+4. Stage 3: install the `amxx-ios` IPA (run 5), test `meta list`, send `engine.log`
    (Files app > On My iPhone > Counter-Strike > engine.log) and check that
    `Documents/cstrike/addons/amxmodx/configs` and `plugins` exist.
