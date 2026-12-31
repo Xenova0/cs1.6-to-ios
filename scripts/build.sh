@@ -137,9 +137,11 @@ else
 		for m in "$AMXX_OUT"/dylibs/*_amxx.dylib; do
 			if [ -f "$m" ]; then cp "$m" "$APP/cstrike/addons/amxmodx/modules/"; fi
 		done
-		# gamedata: the cstrike, fakemeta and engine modules read their offsets from it
+		# gamedata: the cstrike, fakemeta and engine modules read their offsets from it.
+		# AMXX looks in addons/amxmodx/data/gamedata (amxx_datadir = addons/amxmodx/data),
+		# so it must go under data/, not directly under addons/amxmodx/.
 		if [ -d "$AMXX_SRC/gamedata" ]; then
-			cp -R "$AMXX_SRC/gamedata" "$APP/cstrike/addons/amxmodx/"
+			cp -R "$AMXX_SRC/gamedata" "$APP/cstrike/addons/amxmodx/data/"
 		fi
 		# Compile the smoke test plugin from source with the host amxxpc. The
 		# compiler runs on the build machine only; it is not part of the app.
