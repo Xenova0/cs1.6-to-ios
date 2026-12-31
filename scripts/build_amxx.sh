@@ -11,7 +11,8 @@
 #   <out>/dylibs/libmm_amxmodx_ios_arm64.dylib
 #   <out>/dylibs/<name>_amxx.dylib              optional modules (fun, engine,
 #       fakemeta, cstrike, csx, nvault, sockets, regex, geoip, json, sqlite)
-#   <out>/host-amxxpc/amxxpc (+ amxxpc32.so)   SMA -> AMXX compiler for the Mac
+#   <out>/host-amxxpc/amxxpc (+ amxxpc32.dylib on macOS, amxxpc32.so on Linux)
+#                                              SMA -> AMXX compiler (host build tool)
 #
 # hamsandwich is not built: its hook path in 1.10 (Trampolines.h) writes x86
 # machine code and cannot run on arm64. The optional modules need the patches
@@ -278,7 +279,17 @@ log "Building amxxpc for the host (SMA -> AMXX compiler, build tool only)"
 PC_BUILD="$OUT/host-amxxpc"
 rm -rf "$PC_BUILD"
 mkdir -p "$PC_BUILD/lib" "$PC_BUILD/bin"
-PC_FLAGS="-O2 -w -Wno-error -DNO_MAIN -DPAWNC_DLL -DHAVE_STDINT_H -D_GNU_SOURCE -DAMX_ANSIONLY -DLINUX
+# Same platform defines as upstream AMBuildScript: macOS is OSX/POSIX, not
+# LINUX (libpc300's osdefs.h includes <endian.h> only for LINUX, and macOS
+# does not have that header).
+if [ "$(uname -s)" = Darwin ]; then
+	PC_OS_FLAGS="-DOSX -D_OSX -DPOSIX"
+	PC_LIB="amxxpc32.dylib"
+else
+	PC_OS_FLAGS="-DLINUX"
+	PC_LIB="amxxpc32.so"
+fi
+PC_FLAGS="-O2 -w -Wno-error -DNO_MAIN -DPAWNC_DLL -DHAVE_STDINT_H -D_GNU_SOURCE -DAMX_ANSIONLY $PC_OS_FLAGS
   -I$AMXX_SRC/compiler/libpc300 -I$AMXX_SRC/compiler/amxxpc -I$AMXX_SRC/public
   -I$AMXX_SRC/public/amtl -I$AMXX_SRC/public/amtl/amtl -I$AMXX_SRC/third_party
   -I$AMXX_SRC/third_party/zlib -I$AMXX_SRC/third_party/hashing"
@@ -287,9 +298,9 @@ for s in sc1 sc2 sc3 sc4 sc5 sc6 sc7 scvars scmemfil scstate sclist sci18n pawnc
 done
 # The driver dlopens "amxxpc32.dylib" on macOS and "./amxxpc32.so" on Linux.
 if [ "$(uname -s)" = Darwin ]; then
-	clang $PC_FLAGS -fPIC -dynamiclib -o "$PC_BUILD/bin/amxxpc32.dylib" "$PC_BUILD"/lib/*.o -lm
+	clang $PC_FLAGS -fPIC -dynamiclib -o "$PC_BUILD/bin/$PC_LIB" "$PC_BUILD"/lib/*.o -lm
 else
-	clang $PC_FLAGS -fPIC -shared -o "$PC_BUILD/bin/amxxpc32.so" "$PC_BUILD"/lib/*.o -lm
+	clang $PC_FLAGS -fPIC -shared -o "$PC_BUILD/bin/$PC_LIB" "$PC_BUILD"/lib/*.o -lm
 fi
 for f in "$AMXX_SRC"/third_party/zlib/*.c; do
 	clang $PC_FLAGS -include unistd.h -Dfdopen=fdopen -c "$f" -o "$PC_BUILD/lib/z_$(basename "$f").o"
