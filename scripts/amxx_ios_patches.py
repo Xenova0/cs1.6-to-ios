@@ -512,6 +512,49 @@ extern "C" void *amxx_DynaStub(int id);
               'optimizer.cpp: keep float native calls under AMX_CELL_TOO_SMALL',
               required=False)
 
+    # ---- modules: load module libraries from the signed app bundle ---------
+    # iOS: module libraries cannot be loaded from Documents (not code-signed),
+    # so they stay in the bundle. AMXX builds the module path as
+    # "cstrike/addons/amxmodx/modules/<name>_amxx.dylib" relative to Documents,
+    # where the file does not exist. Drop the leading "<mod>/" part and try
+    # <MM_ADDONS_ROOT>/<rest> (MM_ADDONS_ROOT = <bundle>/cstrike).
+    cmod = os.path.join(amxdir, 'CModule.cpp')
+    patch(cmod,
+          '''bool CModule::queryModule()
+{
+\tif (m_Status != MODULE_NONE)\t\t\t\t// don't check if already queried
+\t\treturn false;
+
+\tm_Handle = DLLOAD(m_Filename.chars());\t\t// load file''',
+          '''bool CModule::queryModule()
+{
+\tif (m_Status != MODULE_NONE)\t\t\t\t// don't check if already queried
+\t\treturn false;
+
+\tconst char *openpath = m_Filename.chars();
+#if defined(__APPLE__)
+\t// iOS: module libraries live in the signed app bundle (MM_ADDONS_ROOT is
+\t// <bundle>/cstrike), not in the writable game directory (Documents).
+\t// "cstrike/addons/amxmodx/modules/x_amxx.dylib" -> "<root>/addons/amxmodx/modules/x_amxx.dylib".
+\tif (const char *addons_root = getenv("MM_ADDONS_ROOT"))
+\t{
+\t\tconst char *slash = strchr(openpath, '/');
+\t\tstatic char bundlepath[PLATFORM_MAX_PATH];
+
+\t\tif (*addons_root && slash)
+\t\t{
+\t\t\tke::SafeSprintf(bundlepath, sizeof(bundlepath), "%s/%s", addons_root, slash + 1);
+\t\t\tif (FILE *fp = fopen(bundlepath, "rb"))
+\t\t\t{
+\t\t\t\tfclose(fp);
+\t\t\t\topenpath = bundlepath;
+\t\t\t}
+\t\t}
+\t}
+#endif
+\tm_Handle = DLLOAD(openpath);\t\t// load file''',
+          'CModule.cpp: load modules from the app bundle on iOS')
+
     print('AMX Mod X 1.10 iOS patches applied.')
 
 
