@@ -360,3 +360,110 @@ Solution in `scripts/amxx_ios_patches.py` (done, host-tested only):
    `cstrike/addons/amxmodx/logs/L20261231.log` (Files app > On My iPhone >
    Counter-Strike) and check that `Documents/cstrike/addons/amxmodx/data/
    gamedata` exists.
+
+## 2027-01-01 run 10: pending modules, crash debug symbols, Quit game
+
+Phone test of run 9 (user report + 3 screenshots):
+
+- Works on the iPhone: `meta list` (AMX Mod X 1.10.0 RUN), `amxx version`,
+  `amx_smoke`, bots.
+- `amxx modules`: 11 modules loaded, 4 running (nvault, sockets, regex,
+  json); fun, engine, fakemeta, cstrike, csx, geoip, sqlite pending.
+- Crash at map load: signal 10 code 1 at 0x203768290 / 0x2054d0290, right
+  after "Wad files required". Crash dialog had no function names (no debug
+  info). Sometimes the first join crashed, a second app start worked.
+- "Quit game" in the main menu leaves a black screen; the app must be
+  closed by hand.
+
+Changes for run 10 (not yet built or tested on the phone):
+
+1. Module attach to Metamod (the 7 pending modules).
+   - Cause in code: `CModule::queryModule()` on iOS dlopens the module from
+     the app bundle (`<MM_ADDONS_ROOT>/addons/amxmodx/modules/...`), but
+     `LoadModule()` gave `attachMetamod()` the Documents-relative path
+     (`addons/amxmodx/modules/x_amxx.dylib`). Metamod's `MPlugin::resolve()`
+     / `resolve_dirs()` only looked under the game directory, so
+     `LOAD_PLUGIN` failed. The failure path also wrote NULL through
+     `&m_Handle` (`mutil_LoadMetaPlugin`), so `attachModule()` returned
+     early ("pending").
+   - `scripts/amxx_ios_patches.py`: `CModule` stores `m_OpenPath` (the real
+     opened path). `attachMetamod()` uses that path, always passes a dummy
+     handle (never `&m_Handle`), and logs the path and result to
+     `engine.log` and the AMXX log. `attachModule()` logs a skipped attach.
+     `modules.cpp` logs each module step (`[AMXX-DBG] ...`).
+   - `scripts/metamod_ios_patches.py`: `MPlugin::resolve_dirs()` also tries
+     `<MM_ADDONS_ROOT>/<path>` for relative plugin paths on Apple.
+   - Not tested on the phone yet. If a module still stays pending,
+     `engine.log` now has `[AMXX-DBG] module ...` lines with the path,
+     Metamod result and attach status.
+2. Crash at map load: debug symbols + log lines (no cause guessed).
+   - `scripts/build.sh`: engine built without LTO (keeps `-g`), then `dsymutil`
+     puts `xash.dSYM` next to the executable inside the app (7.2 MB of DWARF,
+     has `sv_game.c`, `sv_init.c`, `system.c`), so the crash handler
+     (libbacktrace) can print file and line. The run 10 build log shows the
+     install step does not strip `xash`. The game libraries (cs, client, menu,
+     yapb) are compiled with `-g`; their dSYMs go to `CS16.app/dSYMs/`. Note:
+     the build log has "no debug symbols in executable" warnings for the CS
+     dylibs (their LTO objects are gone when dsymutil runs), so frames inside
+     a CS dylib may still show addresses only; the `[DBG]` lines cover that.
+   - `scripts/apply_patches.py`: `[DBG]` log lines in `engine.log` around map
+     load and entity spawn: `SV_SpawnServer: start`, `world model loaded`,
+     `SV_SpawnEntities: start`, `spawn <n> classname '<name>'` before each
+     `pfnSpawn`, `SV_SpawnEntities: done`.
+   - Module loading lines: `[AMXX-DBG] ...` (see item 1).
+3. "Quit game" leaves a black screen.
+   - `scripts/apply_patches.py`: on iOS `Sys_Quit()` now calls `exit(0)`
+     after `Host_ShutdownWithReason()` (config saved, log closed) instead of
+     returning from `main()` (the UIKit app stayed alive with a black
+     screen). Not tested on the phone yet.
+4. Logs without the Files app.
+   - `ios/launcher.m`: on the next launch, if `engine.log` or AMX Mod X logs
+     exist, an alert "Send logs from the last run?" offers **Share logs**
+     (iOS share sheet with `engine.log` and `addons/amxmodx/logs/*.log`).
+     **Start game** continues as before.
+
+CI builds of run 10 (2027-01-01):
+
+- Run 10 (commit 3e3d49c, run 53066954813, log
+  `runs/10-53066954813/device-macos-15-intel/build-device.log`): IPA job
+  SUCCESS (build 10, version 1.0.10, 18,487,914 bytes, sha256
+  35aa996384e9b316f048e29d4ea93b8df9d3f5dfe2ec4bc51fa8c66114cbcead).
+  Log shows all patch lines (`engine: exit(0) after shutdown on iOS (Quit
+  game)`, `engine: log entity spawn before pfnSpawn`, `SV_SpawnEntities
+  start and end`, `SV_SpawnServer start`, `world model loaded`, Metamod
+  `resolve_dirs`, AMXX `attachMetamod`), `Bundle looks good.`, `valid on
+  disk`. `xash.dSYM` is in the bundle (7,245,015 bytes; strings show
+  `sv_game.c`, `sv_init.c`, `system.c`). The waf install step did not strip
+  `xash`. Simulator job FAILED: "map started on the server". Reason: the new
+  "Send logs from the last run?" alert waits for a tap when `engine.log`
+  exists, so step 3 of `sim_test.sh` never started the engine (its engine.log
+  was identical to step 2's). Not a game bug.
+- Run 11 (commit 71a37b5, run 53070068826): FAILED at once. `scripts/build.sh`
+  tried `./waf install --no-strip`, but this waf tree has no such option
+  ("Unknown option: '--no-strip'"); the plain `./waf install` already keeps
+  the debug info (see run 10 log). `71a37b5` also changed `scripts/sim_test.sh`
+  to delete the old `engine.log` before the map step (after saving it as
+  `2-engine.log`).
+- Run 12 (commit 28b5513, run 53071647860): `--no-strip` removed again; IPA
+  job SUCCESS, simulator job SMOKE TEST PASSED (all 6 checks, including
+  "map started on the server"). Log
+  `runs/12-53071647860/device-macos-15-intel/build-device.log`; simulator
+  `runs/12-53071647860/simulator-macos-15-intel/sim_test.sh` output
+  `sim-test.log`. The x86_64 simulator `3-engine.log` has the new debug lines:
+  `[DBG] SV_SpawnServer: start tr_1`, `[DBG] SV_SpawnServer: world model
+  loaded (tr_1)`, `[DBG] SV_SpawnEntities: start tr_1`, 279 lines
+  `[DBG] spawn <n> classname '<name>'`, `[DBG] SV_SpawnEntities: done tr_1`.
+  IPA for the phone test (NOT tested on a phone yet):
+  `runs/12-53071647860/device-macos-15-intel/CS16-iOS.ipa`, 18,487,889 bytes,
+  sha256 906c89639c465bdbd20fcba42fef0534892b97bc2d9786a8c8c0b4772d3d262b,
+  version 1.0.12 build 12, `xash.dSYM` inside. Note: the build log has
+  "no debug symbols in executable" warnings for 2 of the CS dylibs (their LTO
+  objects are gone when dsymutil runs); frames inside cs/client/menu/yapb
+  dylibs may still show addresses only, frames in `xash` should show file and
+  line, and the `[DBG]` lines cover the last step.
+- Open: one harmless extra line from the run 12 commit
+  (`find "$APP" -maxdepth 1 ... >/dev/null`) is still in `scripts/build.sh`
+  on the branch; it does nothing.
+- Not tested on the phone yet (run 12 IPA): the 7 pending modules load
+  (`amxx modules` 11 running), crash at map load gives names/lines and the
+  last `[DBG]` line, "Quit game" closes the app, "Share logs" alert.
