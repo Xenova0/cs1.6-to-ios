@@ -555,6 +555,151 @@ extern "C" void *amxx_DynaStub(int id);
 \tm_Handle = DLLOAD(openpath);\t\t// load file''',
           'CModule.cpp: load modules from the app bundle on iOS')
 
+    # ---- modules: register with metamod using the bundle path ------------
+    # On iOS queryModule() dlopens the module from the signed app bundle
+    # (<MM_ADDONS_ROOT>/addons/amxmodx/modules/x_amxx.dylib), but LoadModule()
+    # passes the Documents-relative path (cstrike/addons/amxmodx/modules/...) to
+    # attachMetamod(). Metamod could not open that path, and its failure also
+    # wrote NULL into m_Handle (mutil_LoadMetaPlugin sets *plugin_handle=NULL),
+    # so attachModule() returned early and every USE_METAMOD module stayed
+    # "pending". Remember the real opened path, use it for metamod, and never
+    # let metamod touch m_Handle.
+    patch(os.path.join(amxdir, 'CModule.h'),
+          '''\tke::AString m_Filename;         // Filename''',
+          '''\tke::AString m_Filename;         // Filename
+\tke::AString m_OpenPath;         // iOS: real path the library was opened from (app bundle)''',
+          'CModule.h: m_OpenPath member')
+
+    patch(cmod,
+          '''\tif (clearFilename)
+\t{
+\t\tm_Filename = "unknown";
+\t}''',
+          '''\tif (clearFilename)
+\t{
+\t\tm_Filename = "unknown";
+\t}
+
+\tm_OpenPath = "";''',
+          'CModule.cpp: clear m_OpenPath')
+
+    patch(cmod,
+          '''\tm_Handle = DLLOAD(openpath);\t\t// load file
+\tif (!m_Handle)''',
+          '''\tm_Handle = DLLOAD(openpath);\t\t// load file
+\tif (m_Handle)
+\t\tm_OpenPath = openpath;\t// the path that worked (app bundle on iOS), reused by attachMetamod()
+\tif (!m_Handle)''',
+          'CModule.cpp: remember opened path')
+
+    patch(cmod,
+          '''bool CModule::attachMetamod(const char *mmfile, PLUG_LOADTIME now)
+{
+\tvoid **handle;
+\tvoid *dummy = NULL;
+
+\tif (!m_Handle)
+\t\thandle = &dummy;
+\telse
+\t\thandle = (void **)&m_Handle;
+
+\tint res = LoadMetamodPlugin(mmfile, handle, now);
+
+\tif (!res)
+\t{
+\t\tm_Metamod = false;
+\t}
+
+\treturn true;
+}''',
+          '''bool CModule::attachMetamod(const char *mmfile, PLUG_LOADTIME now)
+{
+\tvoid *dummy = NULL;
+
+\t// Never hand &m_Handle to Metamod: on failure Metamod writes NULL through
+\t// the handle pointer, which cleared m_Handle and made the following
+\t// attachModule() bail out although queryModule() had loaded the module.
+\t// Use the path queryModule() actually opened (the app bundle copy on iOS)
+\t// instead of the Documents-relative path built by LoadModule().
+\tconst char *loadpath = m_OpenPath.length() ? m_OpenPath.chars() : mmfile;
+
+\tprint_srvconsole("[AMXX-DBG] module %s: metamod attach path '%s' (m_Handle=%p)\\n",
+\t\tm_Filename.chars(), loadpath, m_Handle);
+
+\tint res = LoadMetamodPlugin(loadpath, &dummy, now);
+
+\tprint_srvconsole("[AMXX-DBG] module %s: metamod attach res=%d handle=%p m_Handle=%p\\n",
+\t\tm_Filename.chars(), res, dummy, m_Handle);
+
+\tif (!res)
+\t{
+\t\tAMXXLOG_Log("[AMXX] Module \\"%s\\" could not be registered with metamod (path \\"%s\\"); its engine hooks stay inactive",
+\t\t\tm_Filename.chars(), loadpath);
+\t\tm_Metamod = false;
+\t}
+
+\treturn true;
+}''',
+          'CModule.cpp: metamod attach uses opened path and keeps m_Handle')
+
+    patch(cmod,
+          '''bool CModule::attachModule()
+{
+\t// old & new
+\tif (m_Status != MODULE_QUERY || !m_Handle)
+\t\treturn false;''',
+          '''bool CModule::attachModule()
+{
+\t// old & new
+\tif (m_Status != MODULE_QUERY || !m_Handle)
+\t{
+\t\tprint_srvconsole("[AMXX-DBG] module %s: attachModule skipped (status=%d handle=%p)\\n",
+\t\t\tm_Filename.chars(), (int)m_Status, m_Handle);
+\t\treturn false;
+\t}''',
+          'CModule.cpp: log skipped attachModule')
+
+    mods = os.path.join(amxdir, 'modules.cpp')
+    patch(mods,
+          '''\tchar pathString[PLATFORM_MAX_PATH];
+\tchar path[PLATFORM_MAX_PATH];
+
+\tbuild_pathname_r(''',
+          '''\tchar pathString[PLATFORM_MAX_PATH];
+\tchar path[PLATFORM_MAX_PATH];
+
+\tprint_srvconsole("[AMXX-DBG] LoadModule: %s\\n", shortname);
+
+\tbuild_pathname_r(''',
+          'modules.cpp: log LoadModule start')
+
+    patch(mods,
+          '''\tmodule->queryModule();
+
+\tbool error = true;''',
+          '''\tmodule->queryModule();
+
+\tprint_srvconsole("[AMXX-DBG] module %s: query status=%d\\n", path, (int)module->getStatusValue());
+
+\tbool error = true;''',
+          'modules.cpp: log module query result')
+
+    patch(mods,
+          '''\t\tConvertModuleName(mmpathname, path);
+\t\tmodule->attachMetamod(path, now);
+\t}
+
+\tbool retVal = module->attachModule();''',
+          '''\t\tConvertModuleName(mmpathname, path);
+\t\tprint_srvconsole("[AMXX-DBG] module %s: is metamod, mm path '%s'\\n", path, mmpathname);
+\t\tmodule->attachMetamod(path, now);
+\t}
+
+\tprint_srvconsole("[AMXX-DBG] module %s: attachModule\\n", path);
+\tbool retVal = module->attachModule();
+\tprint_srvconsole("[AMXX-DBG] module %s: attachModule ret=%d status=%d\\n", path, retVal ? 1 : 0, (int)module->getStatusValue());''',
+          'modules.cpp: log metamod attach and attachModule result')
+
     print('AMX Mod X 1.10 iOS patches applied.')
 
 
