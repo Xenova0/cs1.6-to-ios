@@ -262,9 +262,12 @@ static bool Sys_GetExecutableDir(char *out, size_t size)
 	return reinterpret_cast<CSysModule *>(hDLL);''',
           'regamedll: load filesystem_stdio from the executable directory')
 
-    # 4. iOS Quit: after the engine finished its shutdown (config saved, log
-    #    closed), end the process. Returning from main() in a UIKit app leaves
-    #    the app running with a black screen.
+    # 4. iOS Quit: the phone crashed (signal 11 at 0x0) after Host_WriteConfig /
+    #    FS_SaveVFSConfig. exit() runs atexit handlers and C++ static
+    #    destructors of the engine and addon libraries after their memory is
+    #    freed. _exit() skips them: config and logs are saved and closed by
+    #    then. Each shutdown step logs a [SHUTDOWN] line so a crash inside
+    #    Host_ShutdownWithReason shows the exact step.
     patch(os.path.join(xash, 'engine', 'common', 'system.c'),
           '''void Sys_Quit( const char *reason )
 {
@@ -273,16 +276,139 @@ static bool Sys_GetExecutableDir(char *out, size_t size)
 }''',
           '''void Sys_Quit( const char *reason )
 {
+#if XASH_IOS
+\tSys_PrintLog( "[SHUTDOWN] Sys_Quit\\n" );
+#endif
 \tHost_ShutdownWithReason( reason );
 #if XASH_IOS
 \t// iOS: the engine runs inside the UIKit app. Returning from main() leaves
-\t// the app alive with a black screen, so end the process once shutdown
-\t// (config save, log close) is complete.
-\texit( 0 );
+\t// the app alive with a black screen. exit() runs atexit handlers and the
+\t// C++ static destructors of the engine and the addon libraries after
+\t// their memory was freed, which crashed at address 0. _exit() ends the
+\t// process at once: the config and the log are saved and closed by now.
+\t_exit( 0 );
 #endif
 \tHost_ExitInMain();
 }''',
-          'engine: exit(0) after shutdown on iOS (Quit game)')
+          'engine: _exit(0) after shutdown on iOS (Quit game)')
+
+    patch(os.path.join(xash, 'engine', 'common', 'host.c'),
+          '''\tif( host.status != HOST_ERR_FATAL )
+\t\thost.status = HOST_SHUTDOWN; // prepare host to normal shutdown
+
+#if !XASH_DEDICATED
+\tif( host.type == HOST_NORMAL && !error )
+\t\tHost_WriteConfig();
+#endif
+
+\tSV_Shutdown( "Server shutdown\\n" );
+\tSV_UnloadProgs();
+\tSV_ShutdownFilter();
+\tCL_Shutdown();
+
+\tSoundList_Shutdown();
+\tMod_Shutdown();
+\tXRcon_Shutdown();
+\tNET_Shutdown();
+\tHTTP_Shutdown();
+\tHost_FreeCommon();
+\tPlatform_Shutdown();
+
+\tBaseCmd_Shutdown();
+\tCmd_Shutdown();
+\tCvar_Shutdown();
+
+\t// must be last, console uses this
+\tMem_FreePool( &host.mempool );
+
+\t// restore filter
+\tSys_RestoreCrashHandler();
+\tSys_CloseLog( reason != NULL ? reasoncopy : NULL );
+}''',
+          '''\tif( host.status != HOST_ERR_FATAL )
+\t\thost.status = HOST_SHUTDOWN; // prepare host to normal shutdown
+
+#if XASH_APPLE
+\tSys_PrintLog( "[SHUTDOWN] Host_WriteConfig\\n" );
+#endif
+#if !XASH_DEDICATED
+\tif( host.type == HOST_NORMAL && !error )
+\t\tHost_WriteConfig();
+#endif
+
+#if XASH_APPLE
+\tSys_PrintLog( "[SHUTDOWN] SV_Shutdown\\n" );
+#endif
+\tSV_Shutdown( "Server shutdown\\n" );
+#if XASH_APPLE
+\tSys_PrintLog( "[SHUTDOWN] SV_UnloadProgs\\n" );
+#endif
+\tSV_UnloadProgs();
+#if XASH_APPLE
+\tSys_PrintLog( "[SHUTDOWN] SV_ShutdownFilter\\n" );
+#endif
+\tSV_ShutdownFilter();
+#if XASH_APPLE
+\tSys_PrintLog( "[SHUTDOWN] CL_Shutdown\\n" );
+#endif
+\tCL_Shutdown();
+
+#if XASH_APPLE
+\tSys_PrintLog( "[SHUTDOWN] SoundList_Shutdown\\n" );
+#endif
+\tSoundList_Shutdown();
+#if XASH_APPLE
+\tSys_PrintLog( "[SHUTDOWN] Mod_Shutdown\\n" );
+#endif
+\tMod_Shutdown();
+#if XASH_APPLE
+\tSys_PrintLog( "[SHUTDOWN] XRcon_Shutdown\\n" );
+#endif
+\tXRcon_Shutdown();
+#if XASH_APPLE
+\tSys_PrintLog( "[SHUTDOWN] NET_Shutdown\\n" );
+#endif
+\tNET_Shutdown();
+#if XASH_APPLE
+\tSys_PrintLog( "[SHUTDOWN] HTTP_Shutdown\\n" );
+#endif
+\tHTTP_Shutdown();
+#if XASH_APPLE
+\tSys_PrintLog( "[SHUTDOWN] Host_FreeCommon\\n" );
+#endif
+\tHost_FreeCommon();
+#if XASH_APPLE
+\tSys_PrintLog( "[SHUTDOWN] Platform_Shutdown\\n" );
+#endif
+\tPlatform_Shutdown();
+
+#if XASH_APPLE
+\tSys_PrintLog( "[SHUTDOWN] BaseCmd_Shutdown\\n" );
+#endif
+\tBaseCmd_Shutdown();
+#if XASH_APPLE
+\tSys_PrintLog( "[SHUTDOWN] Cmd_Shutdown\\n" );
+#endif
+\tCmd_Shutdown();
+#if XASH_APPLE
+\tSys_PrintLog( "[SHUTDOWN] Cvar_Shutdown\\n" );
+#endif
+\tCvar_Shutdown();
+
+\t// must be last, console uses this
+#if XASH_APPLE
+\tSys_PrintLog( "[SHUTDOWN] Mem_FreePool\\n" );
+#endif
+\tMem_FreePool( &host.mempool );
+
+\t// restore filter
+\tSys_RestoreCrashHandler();
+#if XASH_APPLE
+\tSys_PrintLog( "[SHUTDOWN] Sys_CloseLog\\n" );
+#endif
+\tSys_CloseLog( reason != NULL ? reasoncopy : NULL );
+}''',
+          'engine: log each Host_Shutdown step on iOS')
 
     # 5. iOS debugging: log map load and every entity spawn to engine.log so a
     #    crash at map load shows the last step that ran. The logs repeat the
@@ -312,6 +438,171 @@ static bool Sys_GetExecutableDir(char *out, size_t size)
 \tCon_Printf( "[DBG] SV_SpawnEntities: done %s\\n", mapname );
 #endif''',
           'engine: log SV_SpawnEntities start and end')
+
+    patch(sv_game,
+          '''\tsvgame.globals->maxEntities = GI->max_edicts;
+\tsvgame.globals->mapname = SV_MakeString( sv.name );
+\tsvgame.globals->startspot = SV_MakeString( sv.startspot );
+\tsvgame.globals->time = sv.time;''',
+          '''\tsvgame.globals->maxEntities = GI->max_edicts;
+\tsvgame.globals->mapname = SV_MakeString( sv.name );
+\tsvgame.globals->startspot = SV_MakeString( sv.startspot );
+\tsvgame.globals->time = sv.time;
+#if XASH_APPLE
+\t// 64-bit string pool: mapname is an offset from pStringBase. Log the raw
+\t// offset, the base and the text so a garbage map name can be traced to
+\t// the engine side or to AMX Mod X.
+\tCon_Printf( "[DBG] mapname offset=%d (0x%x) base=%p text '%s'\\n",
+\t\t(int)svgame.globals->mapname, (unsigned int)svgame.globals->mapname,
+\t\t(const void *)svgame.globals->pStringBase, SV_GetString( svgame.globals->mapname ));
+#endif''',
+          'engine: log mapname string offset, base and text')
+
+    # 6. iOS crash handler: print library name + offset from the library base
+    #    for every frame (dladdr), so a crash trace is usable without dSYMs.
+    #    Frames with debug info still print function (file:line) plus the
+    #    library+offset.
+    crash_bt = os.path.join(xash, 'engine', 'platform', 'posix', 'crash_libbacktrace.c')
+    patch(crash_bt,
+          '''static void Sys_BacktracePrintSyminfo( void *data, uintptr_t pc, const char *symname, uintptr_t symval, uintptr_t symsize )
+{
+\tstruct print_data *pd = data;
+\tDl_info dlinfo = { 0 };
+\tconst char *module_name;
+
+\tif( pd->skip_wrappers )
+\t{
+\t\tif( Sys_IsCrashHandlerFrame( symname ))
+\t\t\treturn;
+\t\tpd->skip_wrappers = false;
+\t}
+
+\tif( dladdr((void *)pc, &dlinfo ))
+\t\tmodule_name = dlinfo.dli_fname;
+\telse module_name = NULL;
+
+\tif( symname )
+\t{
+\t\tif( module_name )
+\t\t\tSys_AppendPrint( pd, "%2d: <%s+%d> (%s)\\n", pd->idx++, symname, pc - symval, module_name );
+\t\telse
+\t\t\tSys_AppendPrint( pd, "%2d: <%s+%d>\\n", pd->idx++, symname, pc - symval );
+\t}
+\telse
+\t{
+\t\tif( module_name )
+\t\t\tSys_AppendPrint( pd, "%2d: %p (%s)\\n", pd->idx++, pc, module_name );
+\t\telse
+\t\t\tSys_AppendPrint( pd, "%2d: %p\\n", pd->idx++, pc );
+\t}
+}''',
+          '''// Library base name + offset (dladdr), e.g. "xash+0x1a2b3" or
+// "libmm_amxmodx_ios_arm64.dylib+0x9c40". This works without dSYMs: the
+// offset can be looked up in the dSYM file of that library on a Mac.
+static void Sys_ModuleOffset( uintptr_t pc, const Dl_info *dli, char *out, size_t size )
+{
+\tconst char *name = dli->dli_fname;
+\tconst char *p;
+
+\tif( name )
+\t{
+\t\tfor( p = name; *p; p++ )
+\t\t\tif( *p == '/' ) name = p + 1;
+\t}
+\telse name = "?";
+
+\tif( dli->dli_fbase )
+\t\tQ_snprintf( out, size, "%s+0x%llx", name, (unsigned long long)( pc - (uintptr_t)dli->dli_fbase ));
+\telse
+\t\tQ_snprintf( out, size, "%s", name );
+}
+
+static void Sys_BacktracePrintSyminfo( void *data, uintptr_t pc, const char *symname, uintptr_t symval, uintptr_t symsize )
+{
+\tstruct print_data *pd = data;
+\tDl_info dlinfo = { 0 };
+\tchar modoff[256] = "";
+
+\tif( pd->skip_wrappers )
+\t{
+\t\tif( Sys_IsCrashHandlerFrame( symname ))
+\t\t\treturn;
+\t\tpd->skip_wrappers = false;
+\t}
+
+\tif( dladdr((void *)pc, &dlinfo ))
+\t\tSys_ModuleOffset( pc, &dlinfo, modoff, sizeof( modoff ));
+
+\tif( symname )
+\t{
+\t\tif( modoff[0] )
+\t\t\tSys_AppendPrint( pd, "%2d: <%s+%d> (%s)\\n", pd->idx++, symname, (int)( pc - symval ), modoff );
+\t\telse
+\t\t\tSys_AppendPrint( pd, "%2d: <%s+%d>\\n", pd->idx++, symname, (int)( pc - symval ));
+\t}
+\telse
+\t{
+\t\tif( modoff[0] )
+\t\t\tSys_AppendPrint( pd, "%2d: %p (%s)\\n", pd->idx++, (void *)pc, modoff );
+\t\telse
+\t\t\tSys_AppendPrint( pd, "%2d: %p\\n", pd->idx++, (void *)pc );
+\t}
+}''',
+          'crash handler: library+offset in syminfo frames')
+
+    patch(crash_bt,
+          '''static int Sys_BacktracePrintFull( void *data, uintptr_t pc, const char *filename, int lineno, const char *function )
+{
+\tstruct print_data *pd = data;
+\tDl_info dlinfo = { 0 };
+\tconst char *module_name;
+
+\tif( pd->skip_wrappers )
+\t{
+\t\tif( Sys_IsCrashHandlerFrame( function ))
+\t\t\treturn 0;
+\t\tpd->skip_wrappers = false;
+\t}
+
+\tif( dladdr((void *)pc, &dlinfo ))
+\t\tmodule_name = dlinfo.dli_fname;
+\telse module_name = NULL;
+
+\tif( filename && lineno >= 0 && function )
+\t{
+\t\tfilename = COM_FileWithoutPath( filename );
+
+\t\tif( module_name )
+\t\t\tSys_AppendPrint( pd, "%2d: %s (%s:%d) (%s)\\n", pd->idx++, function, filename, lineno, module_name );
+\t\telse
+\t\t\tSys_AppendPrint( pd, "%2d: %s (%s:%d)\\n", pd->idx++, function, filename, lineno );
+\t}''',
+          '''static int Sys_BacktracePrintFull( void *data, uintptr_t pc, const char *filename, int lineno, const char *function )
+{
+\tstruct print_data *pd = data;
+\tDl_info dlinfo = { 0 };
+\tchar modoff[256] = "";
+
+\tif( pd->skip_wrappers )
+\t{
+\t\tif( Sys_IsCrashHandlerFrame( function ))
+\t\t\treturn 0;
+\t\tpd->skip_wrappers = false;
+\t}
+
+\tif( dladdr((void *)pc, &dlinfo ))
+\t\tSys_ModuleOffset( pc, &dlinfo, modoff, sizeof( modoff ));
+
+\tif( filename && lineno >= 0 && function )
+\t{
+\t\tfilename = COM_FileWithoutPath( filename );
+
+\t\tif( modoff[0] )
+\t\t\tSys_AppendPrint( pd, "%2d: %s (%s:%d) (%s)\\n", pd->idx++, function, filename, lineno, modoff );
+\t\telse
+\t\t\tSys_AppendPrint( pd, "%2d: %s (%s:%d)\\n", pd->idx++, function, filename, lineno );
+\t}''',
+          'crash handler: library+offset in full frames')
 
     sv_init = os.path.join(xash, 'engine', 'server', 'sv_init.c')
     patch(sv_init,
