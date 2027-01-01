@@ -107,6 +107,14 @@ jobs:
           path: out/device/CS16-iOS.ipa
           if-no-files-found: error
 
+      - name: Upload dSYMs (debug symbols, not in the IPA)
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: CS16-iOS-dSYMs-${{ matrix.runner }}
+          path: out/device/CS16-dSYMs.zip
+          if-no-files-found: warn
+
       - name: Publish logs to the ci-logs branch
         if: always()
         shell: bash
