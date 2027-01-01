@@ -73,6 +73,10 @@ echo "== 3. map with bots"
 mkdir -p "$DOCS/cstrike/maps"
 unzip -o -j -q "$ROOT/out/simulator/cs16-install/cstrike/extras.pk3" maps/tr_1.bsp -d "$DOCS/cstrike/maps" || echo "could not extract tr_1.bsp"
 echo "-dev 2 +maxplayers 6 +map tr_1" > "$DOCS/commandline.txt"
+# The launcher offers "Send logs from the last run?" when engine.log exists
+# (new in run 10) and waits for a tap; the simulator cannot tap it, so start
+# this step without the old log. It is already saved as 2-engine.log above.
+rm -f "$DOCS/engine.log"
 xcrun simctl launch "$UDID" "$BUNDLE_ID"
 sleep 75
 shot 3-map
