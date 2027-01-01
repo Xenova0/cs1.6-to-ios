@@ -82,9 +82,9 @@ log "Building Xash3D FWGS engine ($TARGET)"
 	# the iOS crash handler (libbacktrace) reads it to print file and line.
 	./waf configure "$WAF_TARGET" --sdl2="$SDL_FW" -o "build-$TARGET"
 	./waf build -j "$JOBS"
-	# --no-strip: the default waf install runs strip(1) on installed binaries, which
-	# removes the debug info before dsymutil can read it (crash trace had no names).
-	./waf install --no-strip --destdir="$APP"
+	# This waf install does not strip (the run 10 log shows no strip step), so the
+	# -g debug info is still in xash and dsymutil can read it.
+	./waf install --destdir="$APP"
 	xcrun dsymutil "$APP/xash" -o "$APP/xash.dSYM" || log "warning: dsymutil failed for xash; crash frames will show addresses only"
 )
 
@@ -238,6 +238,7 @@ python3 "$ROOT/scripts/verify_bundle.py" "$APP" "$LIBARCH" "$ARCH"
 log "Ad-hoc signing"
 find "$APP" -type f -name '*.dylib' -print0 | xargs -0 -n1 codesign --force --sign - --timestamp=none
 codesign --force --sign - --timestamp=none "$APP/SDL2.framework"
+find "$APP" -maxdepth 1 -name '*.dSYM' -prune -o -name 'dSYMs' -prune -o -type f -name '*.dylib' -print >/dev/null
 codesign --force --sign - --timestamp=none "$APP"
 codesign --verify --strict --verbose=2 "$APP" || echo "warning: codesign --verify complained"
 
