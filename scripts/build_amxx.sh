@@ -39,6 +39,7 @@ log() { printf '\n==> %s\n' "$*"; }
 
 log "Applying iOS patches to AMX Mod X 1.10 and Metamod"
 python3 "$REPO/scripts/amxx_ios_patches.py" "$AMXX_SRC"
+python3 "$REPO/scripts/amxx_join_patches.py" "$AMXX_SRC"
 python3 "$REPO/scripts/metamod_ios_patches.py" "$MM_SRC"
 # The iOS SDK's MacTypes.h declares a function named Debugger(), which hides
 # AMXX's class Debugger in every file. Rename the AMXX class.
@@ -76,10 +77,12 @@ if [ "$MODE" = ios ]; then
 		-DCMAKE_OSX_ARCHITECTURES=arm64 \
 		-DCMAKE_OSX_DEPLOYMENT_TARGET="$MIN_IOS" \
 		-DCMAKE_BUILD_TYPE=Release \
+		-DCMAKE_C_FLAGS="-g" -DCMAKE_CXX_FLAGS="-g" \
 		-DUSE_STATIC_RUNTIME=OFF
 else
 	cmake -S "$MM_SRC" -B "$MM_BUILD" -G "Unix Makefiles" \
 		-DCMAKE_BUILD_TYPE=Release \
+		-DCMAKE_C_FLAGS="-g" -DCMAKE_CXX_FLAGS="-g" \
 		-DUSE_STATIC_RUNTIME=OFF
 fi
 cmake --build "$MM_BUILD" --parallel "$JOBS"
@@ -101,7 +104,9 @@ for d in "$MM_HEADERS/metamod" "$HLSDK/dlls" "$HLSDK/public"; do
 done
 
 # -DNDEBUG: the AMXX asserts assume sizeof(cell) == sizeof(void *)
-COMMON="-O2 -DNDEBUG -fPIC -w -Wno-error -DHAVE_STDINT_H -DAMX_NOPROPLIST -DPAWN_CELL_SIZE=32
+# -g: debug info stays in the dylibs (not stripped); scripts/build.sh copies it
+# into dSYMs outside the app for crash symbolication.
+COMMON="-O2 -g -DNDEBUG -fPIC -w -Wno-error -DHAVE_STDINT_H -DAMX_NOPROPLIST -DPAWN_CELL_SIZE=32
   -DAMXMODX_BUILD -DLINUX -D_GNU_SOURCE -Dstricmp=strcasecmp -D_stricmp=strcasecmp
   -Dstrnicmp=strncasecmp -D_snprintf=snprintf -D_vsnprintf=vsnprintf $CFLAGS_ARCH
   -I$AMXX_SRC/public -I$AMXX_SRC/public/sdk -I$AMXX_SRC/public/amtl -I$AMXX_SRC/public/amtl/amtl
