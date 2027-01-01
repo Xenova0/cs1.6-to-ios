@@ -262,6 +262,84 @@ static bool Sys_GetExecutableDir(char *out, size_t size)
 	return reinterpret_cast<CSysModule *>(hDLL);''',
           'regamedll: load filesystem_stdio from the executable directory')
 
+    # 4. iOS Quit: after the engine finished its shutdown (config saved, log
+    #    closed), end the process. Returning from main() in a UIKit app leaves
+    #    the app running with a black screen.
+    patch(os.path.join(xash, 'engine', 'common', 'system.c'),
+          '''void Sys_Quit( const char *reason )
+{
+\tHost_ShutdownWithReason( reason );
+\tHost_ExitInMain();
+}''',
+          '''void Sys_Quit( const char *reason )
+{
+\tHost_ShutdownWithReason( reason );
+#if XASH_IOS
+\t// iOS: the engine runs inside the UIKit app. Returning from main() leaves
+\t// the app alive with a black screen, so end the process once shutdown
+\t// (config save, log close) is complete.
+\texit( 0 );
+#endif
+\tHost_ExitInMain();
+}''',
+          'engine: exit(0) after shutdown on iOS (Quit game)')
+
+    # 5. iOS debugging: log map load and every entity spawn to engine.log so a
+    #    crash at map load shows the last step that ran. The logs repeat the
+    #    engine messages; the crash trace itself comes from the crash handler.
+    sv_game = os.path.join(xash, 'engine', 'server', 'sv_game.c')
+    patch(sv_game,
+          '''\t\t\tif( svgame.dllFuncs.pfnSpawn( ent ) == -1 )
+\t\t\t{
+\t\t\t\t// game rejected the spawn''',
+          '''#if XASH_APPLE
+\t\t\tCon_Printf( "[DBG] spawn %i classname '%s'\\n", NUM_FOR_EDICT( ent ), SV_GetString( ent->v.classname ));
+#endif
+\t\t\tif( svgame.dllFuncs.pfnSpawn( ent ) == -1 )
+\t\t\t{
+\t\t\t\t// game rejected the spawn''',
+          'engine: log entity spawn before pfnSpawn')
+
+    patch(sv_game,
+          '''\t// spawn the rest of the entities on the map
+\tSV_LoadFromFile( mapname, sv.worldmodel->entities );''',
+          '''\t// spawn the rest of the entities on the map
+#if XASH_APPLE
+\tCon_Printf( "[DBG] SV_SpawnEntities: start %s\\n", mapname );
+#endif
+\tSV_LoadFromFile( mapname, sv.worldmodel->entities );
+#if XASH_APPLE
+\tCon_Printf( "[DBG] SV_SpawnEntities: done %s\\n", mapname );
+#endif''',
+          'engine: log SV_SpawnEntities start and end')
+
+    sv_init = os.path.join(xash, 'engine', 'server', 'sv_init.c')
+    patch(sv_init,
+          '''qboolean SV_SpawnServer( const char *mapname, const char *startspot, qboolean background )
+{
+\tint\t\ti;
+
+\tSV_SetupClients();''',
+          '''qboolean SV_SpawnServer( const char *mapname, const char *startspot, qboolean background )
+{
+\tint\t\ti;
+
+#if XASH_APPLE
+\tCon_Printf( "[DBG] SV_SpawnServer: start %s\\n", mapname );
+#endif
+\tSV_SetupClients();''',
+          'engine: log SV_SpawnServer start')
+
+    patch(sv_init,
+          '''\tsv.worldmodel = sv.models[WORLD_INDEX] = Mod_LoadWorld( sv.model_precache[WORLD_INDEX], true );
+\tCRC32_MapFile( &sv.worldmapCRC, sv.model_precache[WORLD_INDEX], svs.maxclients > 1 );''',
+          '''\tsv.worldmodel = sv.models[WORLD_INDEX] = Mod_LoadWorld( sv.model_precache[WORLD_INDEX], true );
+#if XASH_APPLE
+\tCon_Printf( "[DBG] SV_SpawnServer: world model loaded (%s)\\n", sv.name );
+#endif
+\tCRC32_MapFile( &sv.worldmapCRC, sv.model_precache[WORLD_INDEX], svs.maxclients > 1 );''',
+          'engine: log world model loaded')
+
 
 if __name__ == '__main__':
     main()
