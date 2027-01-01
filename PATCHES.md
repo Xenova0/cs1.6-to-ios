@@ -167,7 +167,7 @@ Not ported from the Android 1.8.3 tree (needs more work, not done here):
 Xash/ReGameDLL API shims in `meta_api.cpp`, and every optional module
 (engine, fun, fakemeta, cstrike, csx, nvault, sockets, regex, geoip, sqlite,
 json, hamsandwich). No 1.8.3 patch applied to 1.10 as-is; all changes above
-were written against the 1.10 sources by hand.
+are written against the 1.10 sources by hand.
 
 ## 4. Metamod patches (`scripts/metamod_ios_patches.py`)
 
@@ -242,3 +242,13 @@ Next steps on a Mac (or GitHub Actions):
    with a build that has no Metamod dylib, or extend the launcher to read an
    env toggle).
 5. Port modules one at a time and enable them in `addons/amxmodx/configs/modules.ini`.
+
+## Run 10 (2027-01-01): module attach, debug symbols, Quit game
+
+| File (patch script) | Change |
+|---|---|
+| `scripts/amxx_ios_patches.py` | `CModule` keeps `m_OpenPath` (the path `queryModule()` loaded: the bundle copy on iOS). `attachMetamod()` uses it, never passes `&m_Handle` (Metamod wrote NULL on failure), logs `[AMXX-DBG]` lines to `engine.log` and the AMXX log. `attachModule()` logs a skipped attach; `modules.cpp` logs each module step. |
+| `scripts/metamod_ios_patches.py` | `MPlugin::resolve_dirs()` also resolves relative plugin paths under `MM_ADDONS_ROOT` on Apple. |
+| `scripts/apply_patches.py` | iOS `Sys_Quit()`: `exit(0)` after `Host_ShutdownWithReason()` so Quit game ends the app. Debug `[DBG]` lines in `sv_init.c` / `sv_game.c` for `SV_SpawnServer`, `SV_SpawnEntities` and each entity spawn. |
+| `scripts/build.sh` | Engine waf build without LTO; `dsymutil` writes `CS16.app/xash.dSYM` (read by the crash handler). CS libraries built with `-g`; dSYMs in `CS16.app/dSYMs/`. |
+| `ios/launcher.m` | "Send logs from the last run?" alert with a **Share logs** button (iOS share sheet for `engine.log` and AMXX logs). |
