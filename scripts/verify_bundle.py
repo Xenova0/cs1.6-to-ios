@@ -153,6 +153,11 @@ if os.path.exists(pk3):
 
 for w in warnings:
     print(f'WARNING: {w}')
+# dSYMs inside the app break Sideloadly / AltStore signing (code -69 / -40)
+for dirpath, dirnames, filenames in os.walk(app):
+    for d in dirnames:
+        if d.endswith('.dSYM'):
+            errors.append(f'dSYM inside the app bundle: {os.path.relpath(os.path.join(dirpath, d), app)}')
 for e in errors:
     print(f'ERROR: {e}')
 
