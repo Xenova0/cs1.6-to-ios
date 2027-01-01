@@ -191,6 +191,35 @@ static ElfW(Addr) dlsize(void *base)
 \t}''',
           'metamod: relative addon paths resolve into MM_ADDONS_ROOT')
 
+    # ---- plugin paths: relative addon paths resolve into the bundle --------
+    # MPlugin::resolve() asks resolve_dirs() for relative paths; it only looked
+    # under g_GameDLL.gamedir (Documents/cstrike). AMXX passes
+    # "addons/amxmodx/modules/x_amxx.dylib", so resolving failed and the module
+    # never reached Meta_Attach. Try the bundle copy (MM_ADDONS_ROOT) first.
+    patch(os.path.join(mm, 'mplugin.cpp'),
+          '''char *MPlugin::resolve_dirs(const char *path, char *tempbuf, size_t maxlen) const
+{
+\t// try in gamedir''',
+          '''char *MPlugin::resolve_dirs(const char *path, char *tempbuf, size_t maxlen) const
+{
+#if defined(__APPLE__)
+\t// iOS: addons live in the signed app bundle (MM_ADDONS_ROOT), not in the
+\t// writable game directory (Documents).
+\tconst char *addons_root = getenv("MM_ADDONS_ROOT");
+\tif (addons_root && *addons_root && !is_abs_path(path)) {
+\t\tchar suite[MAX_PATH];
+\t\tQ_snprintf(tempbuf, maxlen, "%s/%s", addons_root, path);
+\t\tif (is_valid_path(tempbuf))
+\t\t\treturn tempbuf;
+\t\tQ_strlcpy(suite, tempbuf);
+\t\tchar *found = resolve_suffix(suite, tempbuf, maxlen);
+\t\tif (found)
+\t\t\treturn found;
+\t}
+#endif
+\t// try in gamedir''',
+          'metamod: resolve relative plugin paths in MM_ADDONS_ROOT')
+
     # ---- use the server library chosen by the engine (MM_GAMEDLL) ----------
     patch(os.path.join(mm, 'game_support.cpp'),
           '''\tconst char *knownfn = nullptr;
