@@ -1,0 +1,992 @@
+getpwuid_r did not find a match for uid 501
+Timestamp               Ty Process[PID:TID]
+2027-01-01 01:20:49.236 Df xash[23325:13737] (libMobileGestalt.dylib) No persisted cache on this platform.
+2027-01-01 01:20:49.236 Df xash[23325:13754] [com.apple.xpc:connection] [0x109c05160] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+2027-01-01 01:20:49.239 Df xash[23325:13756] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2027-01-01 01:20:49.240 Df xash[23325:13756] [com.apple.xpc:connection] [0x109a04cc0] activating connection: mach=false listener=false peer=false name=(anonymous)
+2027-01-01 01:20:49.244 A  xash[23325:13755] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2027-01-01 01:20:49.253 Df xash[23325:13754] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+2027-01-01 01:20:49.253 Df xash[23325:13754] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+2027-01-01 01:20:49.253 Df xash[23325:13754] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x60000210ab70>
+2027-01-01 01:20:49.253 Df xash[23325:13754] [com.apple.runningboard:connection] Initializing connection
+2027-01-01 01:20:49.253 Df xash[23325:13754] [com.apple.runningboard:process] Removing all cached process handles
+2027-01-01 01:20:49.254 Df xash[23325:13758] [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2027-01-01 01:20:49.254 Df xash[23325:13758] [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2027-01-01 01:20:49.254 Df xash[23325:13758] [com.apple.xpc:connection] [0x109c06850] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2027-01-01 01:20:49.259 Df xash[23325:13737] [com.apple.UIKit:Application] Deactivation reason added: 10; deactivation reasons: 0 -> 1024; animating application lifecycle event: 0
+2027-01-01 01:20:49.260 Df xash[23325:13737] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.open
+2027-01-01 01:20:49.260 Df xash[23325:13737] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.workspace-service
+2027-01-01 01:20:49.263 A  xash[23325:13756] (RunningBoardServices) didChangeInheritances
+2027-01-01 01:20:49.264 Df xash[23325:13737] [com.apple.FrontBoard:Common] FBSWorkspace registering source: com.apple.frontboard.systemappservices
+2027-01-01 01:20:49.266 Df xash[23325:13758] [com.apple.runningboard:connection] Handshake succeeded
+2027-01-01 01:20:49.266 Df xash[23325:13758] [com.apple.runningboard:connection] Identity resolved as app<com.eriondigital.cs16((null))>
+2027-01-01 01:20:49.267 Df xash[23325:13754] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x60000210ab70>
+2027-01-01 01:20:49.267 Df xash[23325:13754] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x60000170c5c0>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1095 (elapsed = 0).
+2027-01-01 01:20:49.268 Df xash[23325:13754] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UIApplicationSceneKeyboardSettings on FBSSceneSettings
+2027-01-01 01:20:49.269 Df xash[23325:13737] [com.apple.FrontBoard:Common] FBSWorkspace connected to endpoint : <BSServiceConnectionEndpoint: 0x600000200260; target: com.apple.frontboard.systemappservices; service: com.apple.frontboard.workspace-service>
+2027-01-01 01:20:49.270 Df xash[23325:13737] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x6000030041b0 com.apple.frontboard.systemappservices> attempting immediate handshake from activate
+2027-01-01 01:20:49.270 Df xash[23325:13754] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneOcclusionSettings> on FBSSceneSettings
+2027-01-01 01:20:49.271 Df xash[23325:13737] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x6000030041b0 com.apple.frontboard.systemappservices> sent handshake
+2027-01-01 01:20:49.271 Df xash[23325:13754] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneInterfaceProtectionSettings> on FBSSceneSettings
+2027-01-01 01:20:49.273 Df xash[23325:13754] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferencesHostSettingsExtension on FBSSceneSettings
+2027-01-01 01:20:49.273 Df xash[23325:13754] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneSafeAreaSettingsExtension on FBSSceneSettings
+2027-01-01 01:20:49.274 Df xash[23325:13737] [com.apple.runningboard:general] Added observer for process assertions expiration warning: <_RBSExpirationWarningClient: 0x600000210860>
+2027-01-01 01:20:49.275 Df xash[23325:13754] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferenceClientSettingsExtension on FBSSceneClientSettings
+2027-01-01 01:20:49.277 Df xash[23325:13754] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIHomeAffordanceHostSceneSettings> on FBSSceneSettings
+2027-01-01 01:20:49.277 Df xash[23325:13754] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISystemShellSceneHostingEnvironmentSettings on FBSSceneSettings
+2027-01-01 01:20:49.278 Df xash[23325:13754] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneRenderingEnvironmentSettings on FBSSceneSettings
+2027-01-01 01:20:49.279 Df xash[23325:13754] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneRenderingEnvironmentClientSettings> on FBSSceneClientSettings
+2027-01-01 01:20:49.279 Df xash[23325:13754] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneTransitioningHostSettings> on FBSSceneSettings
+2027-01-01 01:20:49.280 Df xash[23325:13754] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneFocusSystemSettings> on FBSSceneSettings
+2027-01-01 01:20:49.280 Df xash[23325:13754] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationSettingsExtension on FBSSceneSettings
+2027-01-01 01:20:49.281 Df xash[23325:13754] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationClientSettingsExtension on FBSSceneClientSettings
+2027-01-01 01:20:49.281 Df xash[23325:13754] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneWindowingControlClientSettings on FBSSceneClientSettings
+2027-01-01 01:20:49.282 Df xash[23325:13754] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingContentSizePreferenceClientSettings> on FBSSceneClientSettings
+2027-01-01 01:20:49.282 Df xash[23325:13737] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x109b07610> for initial
+2027-01-01 01:20:49.283 Df xash[23325:13754] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneHostingTraitCollectionPropagationSettings on FBSSceneSettings
+2027-01-01 01:20:49.284 Df xash[23325:13737] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x109b07610> for CADisplay KVO
+2027-01-01 01:20:49.286 Df xash[23325:13754] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationSettings> on FBSSceneSettings
+2027-01-01 01:20:49.287 Df xash[23325:13754] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationClientSettings> on FBSSceneClientSettings
+2027-01-01 01:20:49.288 Df xash[23325:13754] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingEventDeferringSettings> on FBSSceneSettings
+2027-01-01 01:20:49.289 Df xash[23325:13754] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneSettings
+2027-01-01 01:20:49.289 Df xash[23325:13754] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneClientSettings
+2027-01-01 01:20:49.290 Df xash[23325:13737] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 1, category name = (null)
+2027-01-01 01:20:49.290 Df xash[23325:13754] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingViewControllerPreferencePropagationClientSettings> on FBSSceneClientSettings
+2027-01-01 01:20:49.291 Df xash[23325:13737] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 0, category name = (null)
+2027-01-01 01:20:49.291 Df xash[23325:13754] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneZoomTransitionSettings> on FBSSceneSettings
+2027-01-01 01:20:49.293 Df xash[23325:13756] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneSettingsCore on FBSSceneSettings
+2027-01-01 01:20:49.298 Df xash[23325:13756] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneClientSettingsCore on FBSSceneClientSettings
+2027-01-01 01:20:49.329 Df xash[23325:13756] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneSettings setting counterpart class: UIApplicationSceneSettings
+2027-01-01 01:20:49.331 Df xash[23325:13756] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneClientSettings setting counterpart class: UIApplicationSceneClientSettings
+2027-01-01 01:20:49.331 Df xash[23325:13756] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneTransitionContextCore on FBSSceneTransitionContext
+2027-01-01 01:20:49.450 Df xash[23325:13737] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2027-01-01 01:20:49.451 Df xash[23325:13737] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2027-01-01 01:20:49.451 Df xash[23325:13737] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2027-01-01 01:20:49.451 Df xash[23325:13737] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2027-01-01 01:20:49.454 Df xash[23325:13737] [com.apple.UIKit:UpdateScheduler] Selected display: name=LCD (PurpleMain), id=1
+2027-01-01 01:20:49.461 Df xash[23325:13737] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: Persistent SceneSession Map Update, expirationHandler: <__NSGlobalBlock__: 0x7ff840854ae0>
+2027-01-01 01:20:49.461 Df xash[23325:13737] [com.apple.UIKit:BackgroundTask] Reusing background assertion <BKSProcessAssertion: 0x60000210ab70>
+2027-01-01 01:20:49.462 Df xash[23325:13737] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x60000210ab70>
+2027-01-01 01:20:49.462 Df xash[23325:13737] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x60000171ebc0>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 1096 (elapsed = 0).
+2027-01-01 01:20:49.464 Df xash[23325:13737] [com.apple.UIKit:Application] Deactivation reason added: 5; deactivation reasons: 1024 -> 1056; animating application lifecycle event: 1
+2027-01-01 01:20:49.466 Df xash[23325:13737] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x109d0aeb0> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:20:49.467 Df xash[23325:13737] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 1 -> 1, <UIWindowScene: 0x109d0aeb0> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:20:49.469 Df xash[23325:13737] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x109d0aeb0> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:20:49.470 Df xash[23325:13737] [com.apple.UIKit:HomeAffordanceObservation] Initializing: <_UIHomeAffordanceSceneNotifier: 0x600002901490>; with scene: <UIWindowScene: 0x109d0aeb0>
+2027-01-01 01:20:49.471 Df xash[23325:13737] [com.apple.BacklightServices:scenes] 0x600000c19e60 setDelegate:<0x600000c16970 _UIBacklightEnvironment> hasDelegate:YES for environment:sceneID:com.eriondigital.cs16-default
+2027-01-01 01:20:49.472 Df xash[23325:13737] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x109d0aeb0> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:20:49.473 Df xash[23325:13737] [com.apple.UIKit:EventDeferring] [0x600002911260] Initialized with scene: <UIWindowScene: 0x109d0aeb0>; behavior: <_UIEventDeferringBehavior_iOS: 0x600000215220>; availableForProcess: 1, systemShellManagesKeyboardFocus: 1
+2027-01-01 01:20:49.474 Df xash[23325:13737] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2027-01-01 01:20:49.475 Df xash[23325:13737] [com.apple.xpc:connection] [0x109b093d0] activating connection: mach=false listener=false peer=false name=(anonymous)
+2027-01-01 01:20:49.480 Df xash[23325:13737] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x600002601260; process scope; status: target> was:none
+2027-01-01 01:20:49.480 Df xash[23325:13737] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
+2027-01-01 01:20:49.481 Df xash[23325:13737] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x109d0aeb0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.eriondigital.cs16-default
+2027-01-01 01:20:49.481 Df xash[23325:13737] [com.apple.UIKit:EventDeferring] [0x600002911260] Scene target of event deferring environments did update: scene: 0x109d0aeb0; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2027-01-01 01:20:49.482 Df xash[23325:13737] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x109d0aeb0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.eriondigital.cs16-default
+2027-01-01 01:20:49.482 Df xash[23325:13737] [com.apple.UIKit:KeyWindow] Stack[KeyWindow] 0x600000c024c0: Taking no further action for migration from LastOneWins -> SystemShellManaged as there are no scenes
+2027-01-01 01:20:49.483 Df xash[23325:13737] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to SystemShellManaged
+2027-01-01 01:20:49.483 Df xash[23325:13737] [com.apple.UIKit:KeyWindow] Key window needs update: 0; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x109d0aeb0; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x0; reason: UIWindowScene: 0x109d0aeb0: Window scene became target of keyboard environment
+2027-01-01 01:20:49.485 Df xash[23325:13737] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x109d0aeb0> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:20:49.488 Df xash[23325:13737] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x109d0aeb0> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:20:49.493 F  xash[23325:13737] [com.apple.runtime-issues:UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2027-01-01 01:20:49.493 A  xash[23325:13737] (libsystem_trace.dylib) Activity for state dumps
+2027-01-01 01:20:49.494 Df xash[23325:13737] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x109d0aeb0> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:20:49.495 Df xash[23325:13737] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.eriondigital.cs16-default  persistentID: 342A55A9-B4D0-4323-931F-1078570F23CF
+2027-01-01 01:20:49.496 Df xash[23325:13737] [com.apple.UIKit:Application] Ignoring already applied deactivation reason: 5; deactivation reasons: 1056
+2027-01-01 01:20:49.496 Df xash[23325:13737] [com.apple.UIKit:Application] Deactivation reason added: 11; deactivation reasons: 1056 -> 3104; animating application lifecycle event: 1
+2027-01-01 01:20:49.497 Df xash[23325:13737] [com.apple.KeyboardArbiter:Client] startConnection
+2027-01-01 01:20:49.499 Df xash[23325:13737] [com.apple.xpc:connection] [0x109a04140] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
+2027-01-01 01:20:49.518 Df xash[23325:13737] [com.apple.UIKit:Application] Deactivation reason removed: 10; deactivation reasons: 3104 -> 2080; animating application lifecycle event: 1
+2027-01-01 01:20:49.519 Df xash[23325:13737] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 2080 -> 6176; animating application lifecycle event: 1
+2027-01-01 01:20:49.520 Df xash[23325:13737] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6176 -> 4128; animating application lifecycle event: 1
+2027-01-01 01:20:49.521 Df xash[23325:13737] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneIntelligenceSupportSettings> on FBSSceneSettings
+2027-01-01 01:20:49.525 Df xash[23325:13737] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x109d0aeb0> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:20:49.527 Df xash[23325:13758] [com.apple.BackBoard:EventDelivery] BKSHIDEventObserver - connection activation
+2027-01-01 01:20:49.528 Df xash[23325:1375a] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2027-01-01 01:20:49.529 Df xash[23325:1375a] [com.apple.xpc:session] [0x6000021109b0] Session created.
+2027-01-01 01:20:49.530 Df xash[23325:1375a] [com.apple.xpc:session] [0x6000021109b0] Session created from connection [0x109d0a3f0]
+2027-01-01 01:20:49.532 Df xash[23325:1375a] [com.apple.xpc:connection] [0x109d0a3f0] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2027-01-01 01:20:49.534 Df xash[23325:1375a] [com.apple.xpc:session] [0x6000021109b0] Session activated
+2027-01-01 01:20:49.536 Df xash[23325:13737] [com.apple.xpc:connection] [0x109c07200] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb
+2027-01-01 01:20:49.561 Df xash[23325:13737] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [1066BDB6-3CDF-484A-8E50-0E8C6F935BBC] (reporting strategy default)>
+2027-01-01 01:20:49.561 Df xash[23325:13737] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [0B74EBDC-59D3-4649-8CD4-6837503791F8] (reporting strategy default)>
+2027-01-01 01:20:49.561 Df xash[23325:13737] [com.apple.network:activity] Set activity <nw_activity 50:1 [1066BDB6-3CDF-484A-8E50-0E8C6F935BBC] (reporting strategy default)> as the global parent
+2027-01-01 01:20:49.561 Df xash[23325:13737] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 1
+2027-01-01 01:20:49.561 Df xash[23325:13737] [com.apple.UIKit:BackgroundTask] Ending task with identifier 1 and description: <_UIBackgroundTaskInfo: 0x60000170c5c0>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1095 (elapsed = 1), _expireHandler: (null)
+2027-01-01 01:20:49.561 Df xash[23325:1375a] [com.apple.BackBoard:EventDelivery] BKSHIDEventDeliveryManager - connection activation
+2027-01-01 01:20:49.561 Df xash[23325:13737] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x60000210ab70> (used by background task with identifier 1: <_UIBackgroundTaskInfo: 0x60000170c5c0>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1095 (elapsed = 1))
+2027-01-01 01:20:49.561 Df xash[23325:13737] [com.apple.UIKit:EventBus] Event Timing Profile for Touch: not found, path="/System/Library/EventTimingProfiles/Sim.Touch.plist"
+2027-01-01 01:20:49.562 Df xash[23325:13737] [com.apple.UIKit:EventBus] Event Timing Profile for Pencil: not found, path="/System/Library/EventTimingProfiles/Sim.Pencil.plist"
+2027-01-01 01:20:49.562 Df xash[23325:13737] [com.apple.KeyboardArbiter:Client] startConnection
+2027-01-01 01:20:49.565 Df xash[23325:13737] System Version is 26.2
+2027-01-01 01:20:49.567 A  xash[23325:13737] (TCC) tcc_send_request_authorization() IPC
+2027-01-01 01:20:49.568 Df xash[23325:13737] [com.apple.xpc:connection] [0x109c07f20] activating connection: mach=true listener=false peer=false name=com.apple.tccd
+2027-01-01 01:20:49.701 Df xash[23325:13737] [com.apple.xpc:connection] [0x109c07f20] invalidated after the last release of the connection object
+2027-01-01 01:20:49.748 Df xash[23325:13737] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIApplicationSceneDisplaySettings> on FBSSceneSettings
+2027-01-01 01:20:49.774 Df xash[23325:13737] [com.apple.UIKit:Orientation] <UIWindowScene: 0x109d0aeb0> (342A55A9-B4D0-4323-931F-1078570F23CF) Scene updated orientation preferences: none -> ( Ll Lr )
+2027-01-01 01:20:49.775 Df xash[23325:13737] [com.apple.UIKit:KeyWindow] Key window API is scene-level: YES
+2027-01-01 01:20:49.775 Df xash[23325:13737] [com.apple.UIKit:KeyWindow] UIWindowScene: 0x109d0aeb0: Window became key in scene: UIWindow: 0x109c0c760; contextId: 0xF372FA96: reason: UIWindowScene: 0x109d0aeb0: Window requested to become key in scene: 0x109c0c760
+2027-01-01 01:20:49.775 Df xash[23325:13737] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x109d0aeb0; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x109c0c760; reason: UIWindowScene: 0x109d0aeb0: Window requested to become key in scene: 0x109c0c760
+2027-01-01 01:20:49.775 Df xash[23325:13737] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x109c0c760; contextId: 0xF372FA96; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.eriondigital.cs16-default
+2027-01-01 01:20:49.775 Df xash[23325:13737] [com.apple.UIKit:EventDeferring] [0x600002911260] Begin local event deferring requested for token: 0x6000026027c0; environments: 1; reason: UIWindowScene: 0x109d0aeb0: Begin event deferring in keyboardFocus for window: 0x109c0c760
+2027-01-01 01:20:49.780 Df xash[23325:13756] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x600002601260; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.eriondigital.cs16-default; status: ancestor> was:target
+2027-01-01 01:20:49.800 Df xash[23325:13737] [PrototypeTools:domain] Not observing PTDefaults on customer install.
+2027-01-01 01:20:49.975 Df xash[23325:13758] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 2
+2027-01-01 01:20:49.975 Df xash[23325:13758] [com.apple.UIKit:BackgroundTask] Ending task with identifier 2 and description: <_UIBackgroundTaskInfo: 0x60000171ebc0>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 1096 (elapsed = 0), _expireHandler: <__NSGlobalBlock__: 0x7ff840854ae0>
+2027-01-01 01:20:49.976 Df xash[23325:13758] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x60000210ab70> (used by background task with identifier 2: <_UIBackgroundTaskInfo: 0x60000171ebc0>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 1096 (elapsed = 0))
+2027-01-01 01:20:49.976 Df xash[23325:13758] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x60000210ab70> for task identifier: 2
+2027-01-01 01:20:50.016 Df xash[23325:13758] [com.apple.xpc:connection] [0x109b10a90] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
+2027-01-01 01:20:50.042 Df xash[23325:13737] [com.apple.UIKit:Orientation] <UIWindowScene: 0x109d0aeb0> (342A55A9-B4D0-4323-931F-1078570F23CF) Scene updated orientation preferences: ( Ll Lr ) -> ( Lr )
+2027-01-01 01:20:50.044 Df xash[23325:13737] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2027-01-01 01:20:50.050 Df xash[23325:13737] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
+2027-01-01 01:20:50.051 Df xash[23325:13737] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
+2027-01-01 01:20:50.060 Df xash[23325:13737] [com.apple.UIKit:UIFocusSystemSceneComponent] Override focusSystemState: (ENABLED) for reason(s): {(
+    "<_UIAlertControllerPhoneTVMacView 0x10a021a00>"
+)}
+2027-01-01 01:20:50.061 Df xash[23325:13737] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x109d0aeb0> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:20:50.066 Df xash[23325:13737] [com.apple.UIKit:UIFocus] Failed to update focus with context <UIFocusUpdateContext: 0x60000300ccf0; previouslyFocusedItem: (nil); nextFocusedItem: (nil); focusHeading: None>. No additional info available.
+2027-01-01 01:20:50.197 A  xash[23325:13758] (RunningBoardServices) didChangeInheritances
+2027-01-01 01:20:50.349 A  xash[23325:13756] (RunningBoardServices) didChangeInheritances
+2027-01-01 01:20:50.539 Df xash[23325:13737] [com.apple.UIKit:UIAlertControllerStackManager] _willShowAlertController: <UIAlertController: 0x10a031600>
+2027-01-01 01:20:50.540 Df xash[23325:13737] [com.apple.UIKit:UIAlertControllerStackManager] _addAlertControllerToStack: Adding Alert to stack : <UIAlertController: 0x10a031600>
+2027-01-01 01:20:51.445 Df xash[23325:13737] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.eriondigital.cs16-default  persistentID: 342A55A9-B4D0-4323-931F-1078570F23CF
+2027-01-01 01:20:51.446 Df xash[23325:13737] [com.apple.UIKit:InterfaceStyle] Should not send trait collection or coordinate space update, interface style 1 -> 1, <UIWindowScene: 0x109d0aeb0> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:20:51.469 Df xash[23325:13737] [com.apple.UIKit:UIFocus] Deferring focus update to item <_UIInterfaceActionCustomViewRepresentationView: 0x109b166a0>. No additional info available.
+2027-01-01 01:20:51.611 A  xash[23325:13754] (RunningBoardServices) didChangeInheritances
+2027-01-01 01:20:51.731 Df xash[23325:13737] [com.apple.UIKit:EventDeferring] [0x600002911260] Scene target of event deferring environments did update: scene: 0x109d0aeb0; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2027-01-01 01:20:51.731 Df xash[23325:13737] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x109d0aeb0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.eriondigital.cs16-default
+2027-01-01 01:20:51.732 Df xash[23325:13737] [com.apple.Accessibility:AXCommon] Read Per-App on Init: Smart invert = (null)
+2027-01-01 01:20:51.734 Df xash[23325:13737] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.eriondigital.cs16-default  persistentID: 342A55A9-B4D0-4323-931F-1078570F23CF
+2027-01-01 01:20:51.734 Df xash[23325:13737] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x109d0aeb0> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:20:51.736 Df xash[23325:13737] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x109d0aeb0> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:20:51.737 Df xash[23325:13737] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.eriondigital.cs16-default  persistentID: 342A55A9-B4D0-4323-931F-1078570F23CF
+2027-01-01 01:20:51.737 Df xash[23325:13737] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4128 -> 32; animating application lifecycle event: 1
+2027-01-01 01:20:51.738 Df xash[23325:13737] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2027-01-01 01:20:51.738 Df xash[23325:13737] [com.apple.UIKit:Application] Deactivation reason removed: 5; deactivation reasons: 32 -> 0; animating application lifecycle event: 0
+2027-01-01 01:20:51.777 Df xash[23325:13737] [com.apple.network:activity] <nw_activity 50:1 [1066BDB6-3CDF-484A-8E50-0E8C6F935BBC] (global parent) (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 31549ms
+2027-01-01 01:20:51.777 Df xash[23325:13737] [com.apple.network:activity] <nw_activity 50:2 [0B74EBDC-59D3-4649-8CD4-6837503791F8] (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 31549ms
+2027-01-01 01:20:51.777 Df xash[23325:13737] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [1066BDB6-3CDF-484A-8E50-0E8C6F935BBC] (global parent) (reporting strategy default) complete (reason success)>
+2027-01-01 01:20:51.777 Df xash[23325:13737] [com.apple.network:activity] Unset the global parent activity
+2027-01-01 01:20:51.850 Df xash[23325:13737] [com.apple.UIKit:Orientation] <UIWindowScene: 0x109d0aeb0> (342A55A9-B4D0-4323-931F-1078570F23CF) Scene updated orientation preferences: ( Lr ) -> ( Ll Lr )
+2027-01-01 01:20:51.864 Df xash[23325:13737] [com.apple.UIKit:UIFocus] Deferring focus update to item <_UIInterfaceActionCustomViewRepresentationView: 0x109b166a0>. No additional info available.
+2027-01-01 01:21:15.852 Df xash[23325:13737] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.eriondigital.cs16-default  persistentID: 342A55A9-B4D0-4323-931F-1078570F23CF
+2027-01-01 01:21:30.959 Df xash[23325:13737] [com.apple.KeyboardArbiter:Client] RX sceneBecameFocused:(null)
+2027-01-01 01:22:37.602 Df xash[25003:149cb] [com.apple.xpc:connection] [0x10a6044c0] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+2027-01-01 01:22:37.608 A  xash[25003:149cb] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2027-01-01 01:22:37.623 Df xash[25003:149cc] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2027-01-01 01:22:37.624 Df xash[25003:149cc] [com.apple.xpc:connection] [0x10a506340] activating connection: mach=false listener=false peer=false name=(anonymous)
+2027-01-01 01:22:39.721 Df xash[25003:149bb] (libMobileGestalt.dylib) No persisted cache on this platform.
+2027-01-01 01:22:39.727 Df xash[25003:149bb] [com.apple.UIKit:Application] Deactivation reason added: 10; deactivation reasons: 0 -> 1024; animating application lifecycle event: 0
+2027-01-01 01:22:39.728 Df xash[25003:149bb] [com.apple.runningboard:connection] Initializing connection
+2027-01-01 01:22:39.728 Df xash[25003:149bb] [com.apple.runningboard:process] Removing all cached process handles
+2027-01-01 01:22:39.729 Df xash[25003:149bb] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.open
+2027-01-01 01:22:39.729 Df xash[25003:149cc] [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2027-01-01 01:22:39.729 Df xash[25003:149bb] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.workspace-service
+2027-01-01 01:22:39.729 Df xash[25003:149cc] [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2027-01-01 01:22:39.730 Df xash[25003:149cc] [com.apple.xpc:connection] [0x10a405ad0] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2027-01-01 01:22:39.733 Df xash[25003:149bb] [com.apple.FrontBoard:Common] FBSWorkspace registering source: com.apple.frontboard.systemappservices
+2027-01-01 01:22:39.734 A  xash[25003:149cb] (RunningBoardServices) didChangeInheritances
+2027-01-01 01:22:39.738 Df xash[25003:149cc] [com.apple.runningboard:connection] Handshake succeeded
+2027-01-01 01:22:39.738 Df xash[25003:149bb] [com.apple.FrontBoard:Common] FBSWorkspace connected to endpoint : <BSServiceConnectionEndpoint: 0x60000020a080; target: com.apple.frontboard.systemappservices; service: com.apple.frontboard.workspace-service>
+2027-01-01 01:22:39.738 Df xash[25003:149cc] [com.apple.runningboard:connection] Identity resolved as app<com.eriondigital.cs16((null))>
+2027-01-01 01:22:39.739 Df xash[25003:149bb] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x600003004510 com.apple.frontboard.systemappservices> attempting immediate handshake from activate
+2027-01-01 01:22:39.740 Df xash[25003:149bb] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x600003004510 com.apple.frontboard.systemappservices> sent handshake
+2027-01-01 01:22:39.742 Df xash[25003:149bb] [com.apple.runningboard:general] Added observer for process assertions expiration warning: <_RBSExpirationWarningClient: 0x600000206d20>
+2027-01-01 01:22:39.747 Df xash[25003:149cc] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UIApplicationSceneKeyboardSettings on FBSSceneSettings
+2027-01-01 01:22:39.749 Df xash[25003:149cc] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneOcclusionSettings> on FBSSceneSettings
+2027-01-01 01:22:39.750 Df xash[25003:149cc] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneInterfaceProtectionSettings> on FBSSceneSettings
+2027-01-01 01:22:39.751 Df xash[25003:149cc] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferencesHostSettingsExtension on FBSSceneSettings
+2027-01-01 01:22:39.754 Df xash[25003:149cc] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneSafeAreaSettingsExtension on FBSSceneSettings
+2027-01-01 01:22:39.755 Df xash[25003:149cc] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferenceClientSettingsExtension on FBSSceneClientSettings
+2027-01-01 01:22:39.756 Df xash[25003:149cc] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIHomeAffordanceHostSceneSettings> on FBSSceneSettings
+2027-01-01 01:22:39.757 Df xash[25003:149cc] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISystemShellSceneHostingEnvironmentSettings on FBSSceneSettings
+2027-01-01 01:22:39.758 Df xash[25003:149cc] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneRenderingEnvironmentSettings on FBSSceneSettings
+2027-01-01 01:22:39.759 Df xash[25003:149cc] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneRenderingEnvironmentClientSettings> on FBSSceneClientSettings
+2027-01-01 01:22:39.760 Df xash[25003:149cc] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneTransitioningHostSettings> on FBSSceneSettings
+2027-01-01 01:22:39.760 Df xash[25003:149cc] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneFocusSystemSettings> on FBSSceneSettings
+2027-01-01 01:22:39.761 Df xash[25003:149cc] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationSettingsExtension on FBSSceneSettings
+2027-01-01 01:22:39.762 Df xash[25003:149cc] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationClientSettingsExtension on FBSSceneClientSettings
+2027-01-01 01:22:39.763 Df xash[25003:149cc] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneWindowingControlClientSettings on FBSSceneClientSettings
+2027-01-01 01:22:39.764 Df xash[25003:149cc] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneSettingsCore on FBSSceneSettings
+2027-01-01 01:22:39.766 Df xash[25003:149cc] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneClientSettingsCore on FBSSceneClientSettings
+2027-01-01 01:22:39.776 Df xash[25003:149cc] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneSettings setting counterpart class: UIApplicationSceneSettings
+2027-01-01 01:22:39.776 Df xash[25003:149cc] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneClientSettings setting counterpart class: UIApplicationSceneClientSettings
+2027-01-01 01:22:39.777 Df xash[25003:149cc] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneTransitionContextCore on FBSSceneTransitionContext
+2027-01-01 01:22:40.095 Df xash[25003:149ca] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+2027-01-01 01:22:40.095 Df xash[25003:149ca] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+2027-01-01 01:22:40.096 Df xash[25003:149ca] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x600002106120>
+2027-01-01 01:22:40.097 Df xash[25003:149ca] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x600002106120>
+2027-01-01 01:22:40.097 Df xash[25003:149ca] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x600001714280>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1206 (elapsed = 0).
+2027-01-01 01:22:40.097 Df xash[25003:149ca] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingContentSizePreferenceClientSettings> on FBSSceneClientSettings
+2027-01-01 01:22:40.098 Df xash[25003:149ca] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneHostingTraitCollectionPropagationSettings on FBSSceneSettings
+2027-01-01 01:22:40.099 Df xash[25003:149ca] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationSettings> on FBSSceneSettings
+2027-01-01 01:22:40.099 Df xash[25003:149ca] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationClientSettings> on FBSSceneClientSettings
+2027-01-01 01:22:40.100 Df xash[25003:149ca] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingEventDeferringSettings> on FBSSceneSettings
+2027-01-01 01:22:40.100 Df xash[25003:149ca] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneSettings
+2027-01-01 01:22:40.101 Df xash[25003:149ca] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneClientSettings
+2027-01-01 01:22:40.102 Df xash[25003:149ca] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingViewControllerPreferencePropagationClientSettings> on FBSSceneClientSettings
+2027-01-01 01:22:40.102 Df xash[25003:149ca] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneZoomTransitionSettings> on FBSSceneSettings
+2027-01-01 01:22:40.892 A  xash[25003:14a24] (RunningBoardServices) didChangeInheritances
+2027-01-01 01:22:40.928 Df xash[25003:149bb] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x10a7091f0> for initial
+2027-01-01 01:22:40.929 Df xash[25003:149bb] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x10a7091f0> for CADisplay KVO
+2027-01-01 01:22:40.932 Df xash[25003:149bb] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 1, category name = (null)
+2027-01-01 01:22:40.932 Df xash[25003:149bb] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 0, category name = (null)
+2027-01-01 01:22:40.941 Df xash[25003:149bb] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2027-01-01 01:22:40.941 Df xash[25003:149bb] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2027-01-01 01:22:40.941 Df xash[25003:149bb] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2027-01-01 01:22:40.942 Df xash[25003:149bb] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2027-01-01 01:22:40.943 Df xash[25003:149bb] [com.apple.UIKit:UpdateScheduler] Selected display: name=LCD (PurpleMain), id=1
+2027-01-01 01:22:40.946 Df xash[25003:149bb] [com.apple.UIKit:Application] Deactivation reason added: 5; deactivation reasons: 1024 -> 1056; animating application lifecycle event: 1
+2027-01-01 01:22:40.947 Df xash[25003:149bb] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10a509350> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:22:40.948 Df xash[25003:149bb] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 1 -> 1, <UIWindowScene: 0x10a509350> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:22:40.948 Df xash[25003:149bb] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10a509350> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:22:40.949 Df xash[25003:149bb] [com.apple.UIKit:HomeAffordanceObservation] Initializing: <_UIHomeAffordanceSceneNotifier: 0x6000029126f0>; with scene: <UIWindowScene: 0x10a509350>
+2027-01-01 01:22:40.949 Df xash[25003:149bb] [com.apple.BacklightServices:scenes] 0x600000c0bba0 setDelegate:<0x600000c0cf90 _UIBacklightEnvironment> hasDelegate:YES for environment:sceneID:com.eriondigital.cs16-default
+2027-01-01 01:22:40.950 Df xash[25003:149bb] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10a509350> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:22:40.950 Df xash[25003:149bb] [com.apple.UIKit:EventDeferring] [0x60000290d650] Initialized with scene: <UIWindowScene: 0x10a509350>; behavior: <_UIEventDeferringBehavior_iOS: 0x6000002185e0>; availableForProcess: 1, systemShellManagesKeyboardFocus: 1
+2027-01-01 01:22:40.951 Df xash[25003:149bb] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2027-01-01 01:22:40.951 Df xash[25003:149bb] [com.apple.xpc:connection] [0x10a408a60] activating connection: mach=false listener=false peer=false name=(anonymous)
+2027-01-01 01:22:40.954 Df xash[25003:14a25] [com.apple.BackBoard:EventDelivery] BKSHIDEventObserver - connection activation
+2027-01-01 01:22:40.954 Df xash[25003:149bb] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x600002610120; process scope; status: target> was:none
+2027-01-01 01:22:40.954 Df xash[25003:149bb] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
+2027-01-01 01:22:40.955 Df xash[25003:149bb] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x10a509350; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.eriondigital.cs16-default
+2027-01-01 01:22:40.956 Df xash[25003:149bb] [com.apple.UIKit:EventDeferring] [0x60000290d650] Scene target of event deferring environments did update: scene: 0x10a509350; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2027-01-01 01:22:40.956 Df xash[25003:149bb] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10a509350; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.eriondigital.cs16-default
+2027-01-01 01:22:40.956 Df xash[25003:149bb] [com.apple.UIKit:KeyWindow] Stack[KeyWindow] 0x600000c15950: Taking no further action for migration from LastOneWins -> SystemShellManaged as there are no scenes
+2027-01-01 01:22:40.957 Df xash[25003:149bb] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to SystemShellManaged
+2027-01-01 01:22:40.958 Df xash[25003:149bb] [com.apple.UIKit:KeyWindow] Key window needs update: 0; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x10a509350; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x0; reason: UIWindowScene: 0x10a509350: Window scene became target of keyboard environment
+2027-01-01 01:22:40.959 Df xash[25003:149bb] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10a509350> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:22:40.960 Df xash[25003:149bb] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10a509350> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:22:40.962 F  xash[25003:149bb] [com.apple.runtime-issues:UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2027-01-01 01:22:40.962 A  xash[25003:149bb] (libsystem_trace.dylib) Activity for state dumps
+2027-01-01 01:22:40.963 Df xash[25003:149bb] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10a509350> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:22:40.964 Df xash[25003:149bb] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.eriondigital.cs16-default  persistentID: 342A55A9-B4D0-4323-931F-1078570F23CF
+2027-01-01 01:22:40.965 Df xash[25003:149bb] [com.apple.UIKit:Application] Ignoring already applied deactivation reason: 5; deactivation reasons: 1056
+2027-01-01 01:22:40.965 Df xash[25003:149bb] [com.apple.UIKit:Application] Deactivation reason added: 11; deactivation reasons: 1056 -> 3104; animating application lifecycle event: 1
+2027-01-01 01:22:40.965 Df xash[25003:149bb] [com.apple.KeyboardArbiter:Client] startConnection
+2027-01-01 01:22:40.966 Df xash[25003:149bb] [com.apple.xpc:connection] [0x10a50aee0] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
+2027-01-01 01:22:40.974 Df xash[25003:149bb] [com.apple.UIKit:Application] Deactivation reason removed: 10; deactivation reasons: 3104 -> 2080; animating application lifecycle event: 1
+2027-01-01 01:22:40.975 Df xash[25003:149bb] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 2080 -> 6176; animating application lifecycle event: 1
+2027-01-01 01:22:40.975 Df xash[25003:149bb] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6176 -> 4128; animating application lifecycle event: 1
+2027-01-01 01:22:40.976 Df xash[25003:149bb] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneIntelligenceSupportSettings> on FBSSceneSettings
+2027-01-01 01:22:40.977 Df xash[25003:14a53] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2027-01-01 01:22:40.978 Df xash[25003:14a53] [com.apple.xpc:session] [0x60000210f9d0] Session created.
+2027-01-01 01:22:40.978 Df xash[25003:149bb] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10a509350> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:22:40.979 Df xash[25003:14a53] [com.apple.xpc:session] [0x60000210f9d0] Session created from connection [0x10a5064c0]
+2027-01-01 01:22:40.981 Df xash[25003:14a53] [com.apple.xpc:connection] [0x10a5064c0] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2027-01-01 01:22:40.984 Df xash[25003:14a53] [com.apple.xpc:session] [0x60000210f9d0] Session activated
+2027-01-01 01:22:40.996 A  xash[25003:14a54] (RunningBoardServices) didChangeInheritances
+2027-01-01 01:22:41.014 A  xash[25003:14a53] (RunningBoardServices) didChangeInheritances
+2027-01-01 01:22:41.120 A  xash[25003:14a54] (RunningBoardServices) didChangeInheritances
+2027-01-01 01:22:41.140 Df xash[25003:14a53] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 1
+2027-01-01 01:22:41.141 Df xash[25003:14a53] [com.apple.UIKit:BackgroundTask] Ending task with identifier 1 and description: <_UIBackgroundTaskInfo: 0x600001714280>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1206 (elapsed = 1), _expireHandler: (null)
+2027-01-01 01:22:41.141 Df xash[25003:14a53] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x600002106120> (used by background task with identifier 1: <_UIBackgroundTaskInfo: 0x600001714280>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1206 (elapsed = 1))
+2027-01-01 01:22:41.141 Df xash[25003:14a53] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x600002106120> for task identifier: 1
+2027-01-01 01:22:41.917 Df xash[25003:149bb] [com.apple.xpc:connection] [0x10a50bae0] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb
+2027-01-01 01:22:48.136 Df xash[25003:14a0d] [com.apple.BackBoard:EventDelivery] BKSHIDEventDeliveryManager - connection activation
+2027-01-01 01:22:48.734 Df xash[25003:149bb] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [0887EADC-2634-47A1-86B2-2E5F237B6A0A] (reporting strategy default)>
+2027-01-01 01:22:48.734 Df xash[25003:149bb] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [1095EC48-1F20-4175-BF78-4E3EA731EAA4] (reporting strategy default)>
+2027-01-01 01:22:48.734 Df xash[25003:149bb] [com.apple.network:activity] Set activity <nw_activity 50:1 [0887EADC-2634-47A1-86B2-2E5F237B6A0A] (reporting strategy default)> as the global parent
+2027-01-01 01:22:48.734 Df xash[25003:149bb] [com.apple.UIKit:EventBus] Event Timing Profile for Touch: not found, path="/System/Library/EventTimingProfiles/Sim.Touch.plist"
+2027-01-01 01:22:48.735 Df xash[25003:149bb] [com.apple.UIKit:EventBus] Event Timing Profile for Pencil: not found, path="/System/Library/EventTimingProfiles/Sim.Pencil.plist"
+2027-01-01 01:22:48.736 Df xash[25003:149bb] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.eriondigital.cs16-default  persistentID: 342A55A9-B4D0-4323-931F-1078570F23CF
+2027-01-01 01:22:48.736 Df xash[25003:149bb] [com.apple.UIKit:InterfaceStyle] Should not send trait collection or coordinate space update, interface style 1 -> 1, <UIWindowScene: 0x10a509350> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:22:48.738 Df xash[25003:149bb] [com.apple.Accessibility:AXCommon] Read Per-App on Init: Smart invert = (null)
+2027-01-01 01:22:48.738 Df xash[25003:149bb] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.eriondigital.cs16-default  persistentID: 342A55A9-B4D0-4323-931F-1078570F23CF
+2027-01-01 01:22:48.739 Df xash[25003:149bb] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10a509350> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:22:48.740 Df xash[25003:149bb] System Version is 26.2
+2027-01-01 01:22:48.741 A  xash[25003:149bb] (TCC) tcc_send_request_authorization() IPC
+2027-01-01 01:22:48.741 Df xash[25003:149bb] [com.apple.xpc:connection] [0x10a409570] activating connection: mach=true listener=false peer=false name=com.apple.tccd
+2027-01-01 01:22:48.745 Df xash[25003:149bb] [com.apple.xpc:connection] [0x10a409570] invalidated after the last release of the connection object
+2027-01-01 01:22:49.370 Df xash[25003:149bb] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIApplicationSceneDisplaySettings> on FBSSceneSettings
+2027-01-01 01:22:50.184 Df xash[25003:149bb] [com.apple.UIKit:Orientation] <UIWindowScene: 0x10a509350> (342A55A9-B4D0-4323-931F-1078570F23CF) Scene updated orientation preferences: none -> ( Ll Lr )
+2027-01-01 01:22:50.185 Df xash[25003:149bb] [com.apple.UIKit:KeyWindow] Key window API is scene-level: YES
+2027-01-01 01:22:50.185 Df xash[25003:149bb] [com.apple.UIKit:KeyWindow] UIWindowScene: 0x10a509350: Window became key in scene: UIWindow: 0x10a617450; contextId: 0xE8A9B549: reason: UIWindowScene: 0x10a509350: Window requested to become key in scene: 0x10a617450
+2027-01-01 01:22:50.185 Df xash[25003:149bb] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x10a509350; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x10a617450; reason: UIWindowScene: 0x10a509350: Window requested to become key in scene: 0x10a617450
+2027-01-01 01:22:50.185 Df xash[25003:149bb] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x10a617450; contextId: 0xE8A9B549; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.eriondigital.cs16-default
+2027-01-01 01:22:50.185 Df xash[25003:149bb] [com.apple.UIKit:EventDeferring] [0x60000290d650] Begin local event deferring requested for token: 0x600002611fe0; environments: 1; reason: UIWindowScene: 0x10a509350: Begin event deferring in keyboardFocus for window: 0x10a617450
+2027-01-01 01:22:50.192 Df xash[25003:14a00] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x600002610120; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.eriondigital.cs16-default; status: ancestor> was:target
+2027-01-01 01:22:50.431 Df xash[25003:149bb] [PrototypeTools:domain] Not observing PTDefaults on customer install.
+2027-01-01 01:22:51.076 Df xash[25003:149ca] [com.apple.xpc:connection] [0x10a61e630] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
+2027-01-01 01:22:51.101 Df xash[25003:149bb] [com.apple.UIKit:Orientation] <UIWindowScene: 0x10a509350> (342A55A9-B4D0-4323-931F-1078570F23CF) Scene updated orientation preferences: ( Ll Lr ) -> ( Lr )
+2027-01-01 01:22:51.103 Df xash[25003:149bb] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
+2027-01-01 01:22:51.120 Df xash[25003:149bb] [com.apple.UIKit:UIFocusSystemSceneComponent] Override focusSystemState: (ENABLED) for reason(s): {(
+    "<_UIAlertControllerPhoneTVMacView 0x10c832000>"
+)}
+2027-01-01 01:22:51.124 Df xash[25003:149bb] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10a509350> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:22:51.134 Df xash[25003:149bb] [com.apple.UIKit:UIFocus] Failed to update focus with context <UIFocusUpdateContext: 0x600003004900; previouslyFocusedItem: (nil); nextFocusedItem: (nil); focusHeading: None>. No additional info available.
+2027-01-01 01:22:52.323 Df xash[25003:149bb] [com.apple.UIKit:UIAlertControllerStackManager] _willShowAlertController: <UIAlertController: 0x10c81c800>
+2027-01-01 01:22:52.323 Df xash[25003:149bb] [com.apple.UIKit:UIAlertControllerStackManager] _addAlertControllerToStack: Adding Alert to stack : <UIAlertController: 0x10c81c800>
+2027-01-01 01:22:53.859 Df xash[25003:149bb] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10a509350> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:22:53.859 Df xash[25003:149bb] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.eriondigital.cs16-default  persistentID: 342A55A9-B4D0-4323-931F-1078570F23CF
+2027-01-01 01:22:53.860 Df xash[25003:149bb] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4128 -> 32; animating application lifecycle event: 1
+2027-01-01 01:22:53.860 Df xash[25003:149bb] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2027-01-01 01:22:53.860 Df xash[25003:149bb] [com.apple.UIKit:Application] Deactivation reason removed: 5; deactivation reasons: 32 -> 0; animating application lifecycle event: 0
+2027-01-01 01:22:53.872 Df xash[25003:149bb] [com.apple.UIKit:UIFocus] Failed to update focus with context <UIFocusUpdateContext: 0x60000300c6c0; previouslyFocusedItem: (nil); nextFocusedItem: (nil); focusHeading: None>. No additional info available.
+2027-01-01 01:22:53.873 Df xash[25003:149bb] [com.apple.KeyboardArbiter:Client] startConnection
+2027-01-01 01:22:53.873 Df xash[25003:149bb] [com.apple.UIKit:EventDeferring] [0x60000290d650] Scene target of event deferring environments did update: scene: 0x10a509350; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2027-01-01 01:22:53.873 Df xash[25003:149bb] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10a509350; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.eriondigital.cs16-default
+2027-01-01 01:22:57.553 Df xash[25003:149bb] Imported game files from /Users/runner/Library/Developer/CoreSimulator/Devices/44CDA1E9-CFD6-4493-8A4F-BF8941AB92EC/data/Containers/Data/Application/31CAC5EA-46DE-4F31-A14F-39A969010007/Documents/valve.zip
+2027-01-01 01:23:01.644 Df xash[25003:149bb] [com.apple.UIKit:Orientation] <UIWindowScene: 0x10a509350> (342A55A9-B4D0-4323-931F-1078570F23CF) Scene updated orientation preferences: ( Lr ) -> ( Ll Lr )
+2027-01-01 01:23:01.646 Df xash[25003:149bb] Imported game files from /Users/runner/Library/Developer/CoreSimulator/Devices/44CDA1E9-CFD6-4493-8A4F-BF8941AB92EC/data/Containers/Data/Application/31CAC5EA-46DE-4F31-A14F-39A969010007/Documents/cstrike_2.zip
+2027-01-01 01:23:01.648 Df xash[25003:149bb] [com.apple.UIKit:Orientation] <UIWindowScene: 0x10a509350> (342A55A9-B4D0-4323-931F-1078570F23CF) Scene updated orientation preferences: ( Ll Lr ) -> ( Lr )
+2027-01-01 01:23:02.688 Df xash[25003:149bb] [com.apple.UIKit:UIFocus] Failed to update focus with context <UIFocusUpdateContext: 0x6000030093b0; previouslyFocusedItem: (nil); nextFocusedItem: (nil); focusHeading: None>. No additional info available.
+2027-01-01 01:23:02.688 Df xash[25003:149bb] [com.apple.UIKit:UIAlertControllerStackManager] _alertControllerWillDisappear: will hide alert : <UIAlertControllerStackManager: 0x60000021c380>
+2027-01-01 01:23:02.689 Df xash[25003:149bb] [com.apple.UIKit:UIAlertControllerStackManager] _removeAlertControllerFromStack: Removing Alert from stack : <UIAlertController: 0x10c81c800>
+2027-01-01 01:23:02.697 Df xash[25003:149bb] AMXX configs, plugins and gamedata ready in /Users/runner/Library/Developer/CoreSimulator/Devices/44CDA1E9-CFD6-4493-8A4F-BF8941AB92EC/data/Containers/Data/Application/31CAC5EA-46DE-4F31-A14F-39A969010007/Documents/cstrike/addons/amxmodx
+2027-01-01 01:23:02.698 Df xash[25003:149bb] [com.apple.UIKit:EventDeferring] [0x60000290d650] End local event deferring requested for token: 0x600002611fe0; environments: 1; reason: UIWindowScene: 0x10a509350: end key window deferring for window hiding: 0x10a617450
+2027-01-01 01:23:02.700 Df xash[25003:149bb] [com.apple.UIKit:KeyWindow] UIWindowScene: 0x10a509350: Window became key in scene: (nil): 0x0; contextId: 0x0: reason: <UIWindowScene: 0x10a509350>: Key window changed visibility: 0x10a617450
+2027-01-01 01:23:02.700 Df xash[25003:149bb] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x10a509350; evaluatedKeyWindowScene: 0x10a509350; currentApplicationKeyWindow: 0x10a617450; evaluatedApplicationKeyWindow: 0x0; reason: <UIWindowScene: 0x10a509350>: Key window changed visibility: 0x10a617450
+2027-01-01 01:23:02.700 Df xash[25003:149bb] [com.apple.UIKit:KeyWindow] Window did become application key: (nil): 0x0; contextId: 0x0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.eriondigital.cs16-default
+2027-01-01 01:23:02.700 Df xash[25003:149bb] [com.apple.UIKit:KeyWindow] Window resigning application key: UIWindow: 0x10a617450; contextId: 0xE8A9B549; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.eriondigital.cs16-default
+2027-01-01 01:23:02.703 Df xash[25003:149fc] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x600002610120; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.eriondigital.cs16-default; status: target> was:ancestor
+2027-01-01 01:23:02.704 Df xash[25003:149bb] Game data found in /Users/runner/Library/Developer/CoreSimulator/Devices/44CDA1E9-CFD6-4493-8A4F-BF8941AB92EC/data/Containers/Data/Application/31CAC5EA-46DE-4F31-A14F-39A969010007/Documents
+2027-01-01 01:23:02.705 Df xash[25003:149bb] Launching with: -dev 2 -game cstrike -dll dlls/yapb_ios_amd64.dylib -log
+2027-01-01 01:23:02.717 Df xash[25003:149bb] Xash: Console initialized.
+2027-01-01 01:23:06.270 Df xash[25003:149bb] [com.apple.gamecontroller:Session] Creating the shared game controller session...
+2027-01-01 01:23:06.335 Df xash[25003:149bb] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x6000026131e0; process scope; status: target> was:none
+2027-01-01 01:23:06.335 A  xash[25003:149bb] (GameController) [GCDeviceSession] Activate
+2027-01-01 01:23:06.337 Df xash[25003:149bb] Xash: SDL: [Error] Unknown pixel format
+2027-01-01 01:23:06.338 Df xash[25003:149bb] Xash: SDL: [Error] CreateSystemCursor is not currently supported
+2027-01-01 01:23:06.338 Df xash[25003:149bb] Xash: SDL: [Error] CreateSystemCursor is not currently supported
+2027-01-01 01:23:06.339 Df xash[25003:149bb] Xash: SDL: [Error] CreateSystemCursor is not currently supported
+2027-01-01 01:23:06.339 Df xash[25003:149bb] Xash: SDL: [Error] CreateSystemCursor is not currently supported
+2027-01-01 01:23:06.340 Df xash[25003:149bb] Xash: SDL: [Error] CreateSystemCursor is not currently supported
+2027-01-01 01:23:06.340 Df xash[25003:149bb] Xash: SDL: [Error] CreateSystemCursor is not currently supported
+2027-01-01 01:23:06.341 Df xash[25003:149bb] Xash: SDL: [Error] CreateSystemCursor is not currently supported
+2027-01-01 01:23:06.341 Df xash[25003:149bb] Xash: SDL: [Error] CreateSystemCursor is not currently supported
+2027-01-01 01:23:06.341 Df xash[25003:149bb] Xash: SDL: [Error] CreateSystemCursor is not currently supported
+2027-01-01 01:23:06.342 Df xash[25003:149bb] Xash: SDL: [Error] CreateSystemCursor is not currently supported
+2027-01-01 01:23:06.342 Df xash[25003:149bb] Xash: SDL: [Error] CreateSystemCursor is not currently supported
+2027-01-01 01:23:06.343 Df xash[25003:149bb] Xash: SDL: [Error] CreateSystemCursor is not currently supported
+2027-01-01 01:23:06.377 F  xash[25003:156c7] [com.apple.locationd.Legacy:Generic_deprecated] could not read user kCFPreferencesCurrentUser uid/gid
+2027-01-01 01:23:06.377 A  xash[25003:156c7] (libsystem_trace.dylib) Activity for state dumps
+2027-01-01 01:23:06.596 E  xash[25003:156c7] [com.apple.locationd.Core:Core] {"msg":"file does not exist... clearing", "file":/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, "error":Error Domain=NSCocoaErrorDomain Code=260 "The file “com.apple.CoreMotion.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSURL=file:///Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS%2026.2.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed%20Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSUnderlyingError=0x600000c336c0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}}
+2027-01-01 01:23:06.598 A  xash[25003:156c7] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2027-01-01 01:23:06.599 Df xash[25003:149bb] IOS_GetDocsDir: /Users/runner/Library/Developer/CoreSimulator/Devices/44CDA1E9-CFD6-4493-8A4F-BF8941AB92EC/data/Containers/Data/Application/31CAC5EA-46DE-4F31-A14F-39A969010007/Documents
+2027-01-01 01:23:06.600 Df xash[25003:149bb] IOS_GetExecDir: /Users/runner/Library/Developer/CoreSimulator/Devices/44CDA1E9-CFD6-4493-8A4F-BF8941AB92EC/data/Containers/Bundle/Application/62CC9FD7-A499-4FAA-AC14-CBB79011F275/CS16.app
+2027-01-01 01:23:06.621 Df xash[25003:149bb] Xash: filesystem_stdio: custom pool allocation functions found
+2027-01-01 01:23:06.621 Df xash[25003:149bb] Xash: filesystem_stdio: custom memory allocation functions found
+2027-01-01 01:23:06.622 Df xash[25003:149bb] Xash: filesystem_stdio: custom platform-specific functions found
+2027-01-01 01:23:06.622 Df xash[25003:149bb] Xash: FS_LoadProgs: filesystem_stdio successfully loaded
+2027-01-01 01:23:06.623 Df xash[25003:149bb] Xash: /Users/runner/Library/Developer/CoreSimulator/Devices/44CDA1E9-CFD6-4493-8A4F-BF8941AB92EC/data/Containers/Data/Application/31CAC5EA-46DE-4F31-A14F-39A969010007/Documents is working directory now
+2027-01-01 01:23:06.625 Df xash[25003:149bb] Xash: Adding directory: /Users/runner/Library/Developer/CoreSimulator/Devices/44CDA1E9-CFD6-4493-8A4F-BF8941AB92EC/data/Containers/Bundle/Application/62CC9FD7-A499-4FAA-AC14-CBB79011F275/CS16.app/
+2027-01-01 01:23:06.625 Df xash[25003:149bb] Xash: Adding directory: ./
+2027-01-01 01:23:06.627 Df xash[25003:149bb] Xash: FS_InitStdio: done
+2027-01-01 01:23:06.627 Df xash[25003:149bb] Xash: Program args:
+2027-01-01 01:23:06.628 Df xash[25003:149bb] Xash: /Users/runner/Library/Developer/CoreSimulator/Devices/44CDA1E9-CFD6-4493-8A4F-BF8941AB92EC/data/Containers/Bundle/Application/62CC9FD7-A499-4FAA-AC14-CBB79011F275/CS16.app/xash
+2027-01-01 01:23:06.628 Df xash[25003:149bb] Xash: -dev
+2027-01-01 01:23:06.628 Df xash[25003:149bb] Xash: 2
+2027-01-01 01:23:06.628 Df xash[25003:149bb] Xash: -game
+2027-01-01 01:23:06.629 Df xash[25003:149bb] Xash: cstrike
+2027-01-01 01:23:06.629 Df xash[25003:149bb] Xash: -dll
+2027-01-01 01:23:06.630 Df xash[25003:149bb] Xash: dlls/yapb_ios_amd64.dylib
+2027-01-01 01:23:06.630 Df xash[25003:149bb] Xash: -log
+2027-01-01 01:23:06.630 Df xash[25003:149bb] Xash:
+2027-01-01 01:23:06.631 Df xash[25003:149bb] Xash: Developer level: 2
+2027-01-01 01:23:06.632 Df xash[25003:149bb] Xash: execing cstrike/vfs.cfg
+2027-01-01 01:23:06.633 Df xash[25003:149bb] Xash: couldn't exec cstrike/vfs.cfg
+2027-01-01 01:23:06.634 Df xash[25003:149bb] Xash: FS_LoadGameInfo( cstrike, 0x0, english )
+2027-01-01 01:23:06.635 Df xash[25003:149bb] Xash: FS_Rescan( Counter-Strike, 0x0, english )
+2027-01-01 01:23:06.660 Df xash[25003:149bb] Xash: Adding ZIP: /Users/runner/Library/Developer/CoreSimulator/Devices/44CDA1E9-CFD6-4493-8A4F-BF8941AB92EC/data/Containers/Bundle/Application/62CC9FD7-A499-4FAA-AC14-CBB79011F275/CS16.app/valve/extras.pk3 (146 files)
+2027-01-01 01:23:06.661 Df xash[25003:149bb] Xash: FS_AddGameHierarchy( valve )
+2027-01-01 01:23:06.662 Df xash[25003:149bb] Xash: Adding directory: /Users/runner/Library/Developer/CoreSimulator/Devices/44CDA1E9-CFD6-4493-8A4F-BF8941AB92EC/data/Containers/Bundle/Application/62CC9FD7-A499-4FAA-AC14-CBB79011F275/CS16.app/valve/
+2027-01-01 01:23:06.663 Df xash[25003:149bb] Xash: Adding WAD: valve/gfx.wad (1 files)
+2027-01-01 01:23:06.664 Df xash[25003:149bb] Xash: Adding directory: valve/
+2027-01-01 01:23:06.664 Df xash[25003:149bb] Xash: FS_AddGameHierarchy( cstrike )
+2027-01-01 01:23:06.716 Df xash[25003:149bb] Xash: Adding ZIP: /Users/runner/Library/Developer/CoreSimulator/Devices/44CDA1E9-CFD6-4493-8A4F-BF8941AB92EC/data/Containers/Bundle/Application/62CC9FD7-A499-4FAA-AC14-CBB79011F275/CS16.app/cstrike/extras.pk3 (216 files)
+2027-01-01 01:23:06.717 Df xash[25003:149bb] Xash: Adding directory: /Users/runner/Library/Developer/CoreSimulator/Devices/44CDA1E9-CFD6-4493-8A4F-BF8941AB92EC/data/Containers/Bundle/Application/62CC9FD7-A499-4FAA-AC14-CBB79011F275/CS16.app/cstrike/
+2027-01-01 01:23:06.718 Df xash[25003:149bb] Xash: Adding directory: cstrike_downloads/
+2027-01-01 01:23:06.718 Df xash[25003:149bb] Xash: Adding directory: cstrike/
+2027-01-01 01:23:06.719 Df xash[25003:149bb] Xash: Adding directory: cstrike/custom/
+2027-01-01 01:23:06.722 Df xash[25003:149bb] Xash: Warning: FS_LoadImage: couldn't load "gfx/palette"
+2027-01-01 01:23:06.723 Df xash[25003:149bb] Xash: Host_InitDecals: 0 decals
+2027-01-01 01:23:06.723 Df xash[25003:149bb] Xash: Joystick: SDL GameController API
+2027-01-01 01:23:06.728 Df xash[25003:149bb] Xash: Touch_Init()
+2027-01-01 01:23:06.731 Df xash[25003:149bb] Xash: Base networking initialized.
+2027-01-01 01:23:06.733 Df xash[25003:149bb] Xash: Cannot load xashcomm.lst
+2027-01-01 01:23:06.759 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_graph_analyze_auto_start"
+2027-01-01 01:23:06.759 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_graph_analyze_auto_save"
+2027-01-01 01:23:06.760 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_graph_analyze_distance"
+2027-01-01 01:23:06.760 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_graph_analyze_max_jump_height"
+2027-01-01 01:23:06.761 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_graph_analyze_fps"
+2027-01-01 01:23:06.761 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_graph_analyze_clean_paths_on_finish"
+2027-01-01 01:23:06.761 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_graph_analyze_optimize_nodes_on_finish"
+2027-01-01 01:23:06.762 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_graph_analyze_mark_goals_on_finish"
+2027-01-01 01:23:06.762 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_debug"
+2027-01-01 01:23:06.763 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_debug_goal"
+2027-01-01 01:23:06.763 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_user_follow_percent"
+2027-01-01 01:23:06.763 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_user_max_followers"
+2027-01-01 01:23:06.764 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_jasonmode"
+2027-01-01 01:23:06.764 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_radio_mode"
+2027-01-01 01:23:06.765 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_economics_rounds"
+2027-01-01 01:23:06.765 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_economics_disrespect_percent"
+2027-01-01 01:23:06.765 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_check_darkness"
+2027-01-01 01:23:06.766 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_avoid_grenades"
+2027-01-01 01:23:06.767 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_tkpunish"
+2027-01-01 01:23:06.767 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_freeze_bots"
+2027-01-01 01:23:06.768 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_spraypaints"
+2027-01-01 01:23:06.768 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_botbuy"
+2027-01-01 01:23:06.769 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_destroy_breakables_around"
+2027-01-01 01:23:06.770 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_object_pickup_radius"
+2027-01-01 01:23:06.770 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_object_destroy_radius"
+2027-01-01 01:23:06.771 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_chatter_path"
+2027-01-01 01:23:06.771 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_attack_monsters"
+2027-01-01 01:23:06.772 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_pickup_custom_items"
+2027-01-01 01:23:06.773 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_pickup_ammo_and_kits"
+2027-01-01 01:23:06.773 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_pickup_best"
+2027-01-01 01:23:06.774 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_ignore_objectives"
+2027-01-01 01:23:06.774 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_chat"
+2027-01-01 01:23:06.775 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_chat_percent"
+2027-01-01 01:23:06.776 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_shoots_thru_walls"
+2027-01-01 01:23:06.776 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_ignore_enemies"
+2027-01-01 01:23:06.777 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_check_enemy_rendering"
+2027-01-01 01:23:06.778 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_check_enemy_invincibility"
+2027-01-01 01:23:06.779 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_stab_close_enemies"
+2027-01-01 01:23:06.779 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_use_engine_pvs_check"
+2027-01-01 01:23:06.780 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_use_hitbox_enemy_targeting"
+2027-01-01 01:23:06.780 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_aim_trace_consider_glass"
+2027-01-01 01:23:06.781 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_bind_menu_key"
+2027-01-01 01:23:06.782 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_ignore_cvars_on_changelevel"
+2027-01-01 01:23:06.782 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_password"
+2027-01-01 01:23:06.783 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_password_key"
+2027-01-01 01:23:06.783 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_bots_kill_on_endround"
+2027-01-01 01:23:06.784 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_csdm_mode"
+2027-01-01 01:23:06.784 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_ignore_map_prefix_game_mode"
+2027-01-01 01:23:06.785 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_threadpool_workers"
+2027-01-01 01:23:06.785 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_grenadier_mode"
+2027-01-01 01:23:06.786 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_ignore_enemies_after_spawn_time"
+2027-01-01 01:23:06.786 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_breakable_health_limit"
+2027-01-01 01:23:06.786 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_ping_base_min"
+2027-01-01 01:23:06.787 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_ping_base_max"
+2027-01-01 01:23:06.787 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_ping_count_real_players"
+2027-01-01 01:23:06.788 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_ping_updater_interval"
+2027-01-01 01:23:06.788 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_graph_fixcamp"
+2027-01-01 01:23:06.788 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_graph_url"
+2027-01-01 01:23:06.789 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_graph_url_upload"
+2027-01-01 01:23:06.789 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_graph_auto_save_count"
+2027-01-01 01:23:06.790 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_graph_draw_distance"
+2027-01-01 01:23:06.790 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_graph_auto_collect_db"
+2027-01-01 01:23:06.791 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_version"
+2027-01-01 01:23:06.791 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_autovacate"
+2027-01-01 01:23:06.791 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_autovacate_keep_slots"
+2027-01-01 01:23:06.792 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_kick_after_player_connect"
+2027-01-01 01:23:06.792 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_quota"
+2027-01-01 01:23:06.792 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_quota_mode"
+2027-01-01 01:23:06.793 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_quota_match"
+2027-01-01 01:23:06.793 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_think_fps"
+2027-01-01 01:23:06.794 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_autokill_delay"
+2027-01-01 01:23:06.794 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_first_human_restart"
+2027-01-01 01:23:06.795 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_join_after_player"
+2027-01-01 01:23:06.795 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_join_team"
+2027-01-01 01:23:06.795 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_join_delay"
+2027-01-01 01:23:06.796 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_name_prefix"
+2027-01-01 01:23:06.796 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_difficulty"
+2027-01-01 01:23:06.797 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_difficulty_min"
+2027-01-01 01:23:06.797 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_difficulty_max"
+2027-01-01 01:23:06.797 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_difficulty_auto"
+2027-01-01 01:23:06.798 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_difficulty_auto_balance_interval"
+2027-01-01 01:23:06.798 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_show_avatars"
+2027-01-01 01:23:06.799 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_show_latency"
+2027-01-01 01:23:06.799 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_save_bots_names"
+2027-01-01 01:23:06.799 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_botskin_t"
+2027-01-01 01:23:06.800 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_botskin_ct"
+2027-01-01 01:23:06.800 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_preferred_personality"
+2027-01-01 01:23:06.801 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_language"
+2027-01-01 01:23:06.801 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_rotate_bots"
+2027-01-01 01:23:06.801 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_rotate_stay_min"
+2027-01-01 01:23:06.802 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_rotate_stay_max"
+2027-01-01 01:23:06.802 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_restricted_weapons"
+2027-01-01 01:23:06.803 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_has_team_semiclip"
+2027-01-01 01:23:06.803 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_graph_slope_height"
+2027-01-01 01:23:06.803 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_path_heuristic_mode"
+2027-01-01 01:23:06.804 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_path_floyd_memory_limit"
+2027-01-01 01:23:06.804 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_path_dijkstra_simple_distance"
+2027-01-01 01:23:06.805 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_path_astar_post_smooth"
+2027-01-01 01:23:06.805 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_path_randomize_on_round_start"
+2027-01-01 01:23:06.805 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_display_welcome_text"
+2027-01-01 01:23:06.806 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_enable_query_hook"
+2027-01-01 01:23:06.806 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_enable_fake_steamids"
+2027-01-01 01:23:06.807 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_smoke_grenade_checks"
+2027-01-01 01:23:06.807 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_smoke_grenade_radius"
+2027-01-01 01:23:06.808 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_walking_allowed"
+2027-01-01 01:23:06.808 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_camping_allowed"
+2027-01-01 01:23:06.809 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_camping_time_min"
+2027-01-01 01:23:06.809 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_camping_time_max"
+2027-01-01 01:23:06.810 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_random_knife_attacks"
+2027-01-01 01:23:06.810 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_max_nodes_for_predict"
+2027-01-01 01:23:06.811 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "yb_whose_your_daddy"
+2027-01-01 01:23:06.812 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "sv_use_steam_networking"
+2027-01-01 01:23:06.816 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "build"
+2027-01-01 01:23:06.873 Df xash[25003:149bb] Xash: SV_LoadProgs: initailized legacy EntityAPI ver. 140
+2027-01-01 01:23:06.874 Df xash[25003:149bb] Xash: Mod_InitStudioAPI: initailized Server Blending interface ver. 1
+2027-01-01 01:23:06.874 Df xash[25003:149bb] Xash: SV_InitPhysicsAPI: initailized extended PhysicAPI ver. 6
+2027-01-01 01:23:06.876 Df xash[25003:149bb] Xash: SV_AllocStringPool()
+2027-01-01 01:23:06.878 Df xash[25003:149bb] Xash: Dll loaded for game "Counter-Strike"
+2027-01-01 01:23:06.882 Df xash[25003:149bb] Xash: 
+YaPB v4.5.1 successfully loaded for game: Counter-Strike v1.6 @ Xash3D FWGS.
+	Flags: BotVoice, ReGameDLL, SIMD: 4.1 & 4.2.
+2027-01-01 01:23:06.882 Df xash[25003:156da] [com.apple.network:] networkd_settings_read_from_file initialized networkd settings by reading plist directly
+2027-01-01 01:23:06.883 Df xash[25003:156da] [com.apple.network:] networkd_settings_read_from_file initialized networkd settings by reading plist directly
+2027-01-01 01:23:06.883 Df xash[25003:149bb] Xash: ReGameDLL version: 5.30.0.1-dev+m
+2027-01-01 01:23:06.884 Df xash[25003:149bb] Xash: Warning: Unknown command "yb_quota_adding_interval"
+2027-01-01 01:23:06.884 Df xash[25003:156da] [com.apple.network:path] nw_path_libinfo_path_check [4CF3333A-8F7A-45B1-BA80-3ABDE68B54E8 Hostname#f8d5a8f3:80 tcp, legacy-socket, attribution: developer]
+	libinfo check path: satisfied (Path is satisfied), interface: en0
+2027-01-01 01:23:06.885 Df xash[25003:149bb] Xash: Warning: Unknown command "yb_quota_maintain_interval"
+2027-01-01 01:23:06.886 Df xash[25003:149bb] Xash: execing game_init.cfg
+2027-01-01 01:23:06.887 Df xash[25003:149bb] Xash: couldn't exec game_init.cfg
+2027-01-01 01:23:06.888 Df xash[25003:149bb] Xash: Warning: SV_CvarGetPointer: server tried to get non-existent cvar "voice_serverdebug"
+2027-01-01 01:23:06.889 Df xash[25003:149bb] Xash: SV: hull0, player_mins: -16 -16 -36, player_maxs: 16 16 36
+2027-01-01 01:23:06.889 Df xash[25003:149bb] Xash: SV: hull1, player_mins: -16 -16 -18, player_maxs: 16 16 32
+2027-01-01 01:23:06.889 Df xash[25003:149bb] Xash: SV: hull2, player_mins: 0 0 0, player_maxs: 0 0 0
+2027-01-01 01:23:06.893 Df xash[25003:149bb] Xash: execing video.cfg
+2027-01-01 01:23:06.894 Df xash[25003:149bb] Xash: couldn't exec video.cfg
+2027-01-01 01:23:06.894 Df xash[25003:149bb] Xash: Loading renderer: gles1 -> libref_gles1.dylib
+2027-01-01 01:23:06.908 Df xash[25003:149bb] Xash: execing opengl.cfg
+2027-01-01 01:23:06.909 Df xash[25003:149bb] Xash: couldn't exec opengl.cfg
+2027-01-01 01:23:06.910 Df xash[25003:149bb] Xash: Trying safe opengl mode 0
+2027-01-01 01:23:06.910 Df xash[25003:149bb] Xash: bpp 32
+2027-01-01 01:23:07.485 Df xash[25003:149bb] Xash: VID_SetScreenResolution: Setting video mode to 874x402 borderless
+2027-01-01 01:23:07.487 Df xash[25003:149bb] Xash: Warning: FS_LoadImage: couldn't load "game"
+2027-01-01 01:23:07.490 Df xash[25003:149bb] Xash: Warning: FS_LoadImage: couldn't load "game"
+2027-01-01 01:23:07.696 Df xash[25003:149bb] [com.apple.UIKit:Orientation] <UIWindowScene: 0x10a509350> (342A55A9-B4D0-4323-931F-1078570F23CF) Scene updated orientation preferences: ( Lr ) -> ( Ll Lr )
+2027-01-01 01:23:07.696 Df xash[25003:149bb] [com.apple.UIKit:KeyWindow] UIWindowScene: 0x10a509350: Window became key in scene: SDL_uikitwindow: 0x10a425780; contextId: 0xE3EFABEA: reason: UIWindowScene: 0x10a509350: Window requested to become key in scene: 0x10a425780
+2027-01-01 01:23:07.696 Df xash[25003:149bb] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x10a509350; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x10a425780; reason: UIWindowScene: 0x10a509350: Window requested to become key in scene: 0x10a425780
+2027-01-01 01:23:07.698 Df xash[25003:149bb] [com.apple.UIKit:KeyWindow] Window did become application key: SDL_uikitwindow: 0x10a425780; contextId: 0xE3EFABEA; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.eriondigital.cs16-default
+2027-01-01 01:23:07.698 Df xash[25003:149bb] [com.apple.UIKit:EventDeferring] [0x60000290d650] Begin local event deferring requested for token: 0x600002600b40; environments: 1; reason: UIWindowScene: 0x10a509350: Begin event deferring in keyboardFocus for window: 0x10a425780
+2027-01-01 01:23:07.702 Df xash[25003:14a00] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x600002610120; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.eriondigital.cs16-default; status: ancestor> was:target
+2027-01-01 01:23:08.639 Df xash[25003:149bb] [com.apple.UIKit:Orientation] <UIWindowScene: 0x10a509350> (342A55A9-B4D0-4323-931F-1078570F23CF) Scene updated orientation preferences: ( Ll Lr ) -> ( Lr )
+2027-01-01 01:23:08.640 Df xash[25003:149bb] [com.apple.UIKit:Orientation] <UIWindowScene: 0x10a509350> (342A55A9-B4D0-4323-931F-1078570F23CF) Scene updated orientation preferences: ( Lr ) -> ( Ll Lr )
+2027-01-01 01:23:08.647 Df xash[25003:149bb] Xash: Video: SDL
+2027-01-01 01:23:08.647 Df xash[25003:149bb] Xash: Video driver: uikit
+2027-01-01 01:23:08.648 Df xash[25003:149bb] Xash: Window size: 874x402 (real 2622x1206)
+2027-01-01 01:23:08.648 Df xash[25003:149bb] Xash: Window position: 0x0
+2027-01-01 01:23:08.648 Df xash[25003:149bb] Xash: Window mode: fullscreen desktop
+2027-01-01 01:23:08.649 Df xash[25003:149bb] Xash: Window bordered: true
+2027-01-01 01:23:08.649 Df xash[25003:149bb] Xash: Window resizable: true
+2027-01-01 01:23:08.650 Df xash[25003:149bb] Xash: Window maximized: false
+2027-01-01 01:23:08.650 Df xash[25003:149bb] Xash: Window display index: 0
+2027-01-01 01:23:08.651 Df xash[25003:149bb] Xash: Window display mode: 874x402@60
+2027-01-01 01:23:08.661 Df xash[25003:149bb] Xash: Error: GL_GetProcAddress failed for glQueryMatrixxOES
+2027-01-01 01:23:08.663 Df xash[25003:149bb] Xash: Error: GL_GetProcAddress failed for glColorMaterial
+2027-01-01 01:23:08.664 Df xash[25003:149bb] Xash: Error: GL_GetProcAddress failed for glDebugMessageControlKHR
+2027-01-01 01:23:08.665 Df xash[25003:149bb] Xash: Error: GL_GetProcAddress failed for glDebugMessageInsertKHR
+2027-01-01 01:23:08.666 Df xash[25003:149bb] Xash: Error: GL_GetProcAddress failed for glDebugMessageCallbackKHR
+2027-01-01 01:23:08.666 Df xash[25003:149bb] Xash: Error: GL_GetProcAddress failed for glGetDebugMessageLogKHR
+2027-01-01 01:23:08.667 Df xash[25003:149bb] Xash: GL_CheckExtension: OpenGL 1.1.0
+2027-01-01 01:23:08.668 Df xash[25003:149bb] Xash: - enabled
+2027-01-01 01:23:08.669 Df xash[25003:149bb] Xash: Video: Apple Software Renderer
+2027-01-01 01:23:08.669 Df xash[25003:149bb] Xash: GL_CheckExtension: multitexture
+2027-01-01 01:23:08.669 Df xash[25003:149bb] Xash: - enabled
+2027-01-01 01:23:08.670 Df xash[25003:149bb] Xash: GL_CheckExtension: GL_OES_texture_cube_map
+2027-01-01 01:23:08.670 Df xash[25003:149bb] Xash: - failed
+2027-01-01 01:23:08.671 Df xash[25003:149bb] Xash: GL_CheckExtension: GL_EXT_texture_filter_anisotropic
+2027-01-01 01:23:08.671 Df xash[25003:149bb] Xash: - enabled
+2027-01-01 01:23:08.671 Df xash[25003:149bb] Xash: GL_CheckExtension: GL_EXT_texture_lod_bias
+2027-01-01 01:23:08.672 Df xash[25003:149bb] Xash: - enabled
+2027-01-01 01:23:08.672 Df xash[25003:149bb] Xash: GL_CheckExtension: GL_OES_texture_npot
+2027-01-01 01:23:08.672 Df xash[25003:149bb] Xash: - failed
+2027-01-01 01:23:08.673 Df xash[25003:149bb] Xash: GL_CheckExtension: vertex_buffer_object
+2027-01-01 01:23:08.673 Df xash[25003:149bb] Xash: - enabled
+2027-01-01 01:23:08.673 Df xash[25003:149bb] Xash:
+2027-01-01 01:23:08.674 Df xash[25003:149bb] Xash: GL_VENDOR: Apple Inc.
+2027-01-01 01:23:08.674 Df xash[25003:149bb] Xash: GL_RENDERER: Apple Software Renderer
+2027-01-01 01:23:08.675 Df xash[25003:149bb] Xash: GL_VERSION: OpenGL ES-CM 1.1 APPLE-23.0.2
+2027-01-01 01:23:08.675 Df xash[25003:149bb] Xash: GL_EXTENSIONS: GL_OES_blend_equation_separate GL_OES_blend_func_separate GL_OES_blend_subtract GL_OES_compressed_paletted_texture GL_OES_depth24 GL_OES_draw_texture GL_OES_element_index_uint GL_OES_fbo_render_mipmap GL_OES_framebuffer_object GL_OES_mapbuffer GL_OES_matrix_palette GL_OES_packed_depth_stencil GL_OES_point_size_array GL_OES_point_sprite GL_OES_read_format GL_OES_rgb8_rgba8 GL_OES_stencil_wrap GL_OES_stencil8 GL_OES_texture_mirrored_repeat GL_OES_vertex_array_object GL_EXT_blend_minmax GL_EXT_debug_label GL_EXT_debug_marker GL_EXT_discard_framebuffer GL_EXT_map_buffer_range GL_EXT_read_format_bgra GL_EXT_texture_filter_anisotropic GL_EXT_texture_lod_bias GL_EXT_texture_storage GL_APPLE_copy_texture_levels GL_APPLE_framebuffer_multisample GL_APPLE_texture_2D_limited_npot GL_APPLE_texture_format_BGRA8888 GL_APPLE_texture_max_level GL_IMG_read_format GL_IMG_texture_compression_pvrtc  GL_ARB_multitexture EXT_texture_env_add
+2027-01-01 01:23:08.675 Df xash[25003:149bb] Xash: GL_MAX_TEXTURE_SIZE: 4096
+2027-01-01 01:23:08.676 Df xash[25003:149bb] Xash: GL_MAX_TEXTURE_UNITS_ARB: 8
+2027-01-01 01:23:08.676 Df xash[25003:149bb] Xash: GL_MAX_TEXTURE_MAX_ANISOTROPY_EXT: 16.0
+2027-01-01 01:23:08.677 Df xash[25003:149bb] Xash:
+2027-01-01 01:23:08.677 Df xash[25003:149bb] Xash: MODE: 2622x1206
+2027-01-01 01:23:08.677 Df xash[25003:149bb] Xash:
+2027-01-01 01:23:08.678 Df xash[25003:149bb] Xash: Color 24 bits, Alpha 8 bits, Depth 24 bits, Stencil 8 bits
+2027-01-01 01:23:08.683 Df xash[25003:149bb] Xash: Renderer libref_gles1.dylib initialized
+2027-01-01 01:23:08.714 Df xash[25003:149bb] Xash: UI_LoadProgs: extended Menu API found
+2027-01-01 01:23:08.714 Df xash[25003:149bb] Xash: UI_LoadProgs: extended Menu API initialized
+2027-01-01 01:23:08.717 Df xash[25003:149bb] Xash: UI_ApplyCustomColors: colors.lst not found
+2027-01-01 01:23:08.729 Df xash[25003:149bb] Xash: Warning: FS_LoadImage: couldn't load "gfx/shell/splash"
+2027-01-01 01:23:08.753 Df xash[25003:149bb] Xash: GL_UploadTexture: gfx/shell/cb_empty s&3 [19 x 19]
+2027-01-01 01:23:08.755 Df xash[25003:149bb] Xash: GL_UploadTexture: gfx/shell/cb_over s&3 [19 x 19]
+2027-01-01 01:23:08.756 Df xash[25003:149bb] Xash: GL_UploadTexture: gfx/shell/cb_down s&3 [19 x 19]
+2027-01-01 01:23:08.758 Df xash[25003:149bb] Xash: GL_UploadTexture: gfx/shell/cb_checked s&3 [19 x 19]
+2027-01-01 01:23:08.760 Df xash[25003:149bb] Xash: GL_UploadTexture: gfx/shell/cb_disabled s&3 [19 x 19]
+2027-01-01 01:23:08.766 Df xash[25003:149bb] Xash: Warning: FS_LoadImage: couldn't load "{GRAF001"
+2027-01-01 01:23:08.797 Df xash[25003:149bb] Xash: Rendering Trebuchet MS(40, 500) took 0.023674 seconds
+2027-01-01 01:23:08.816 Df xash[25003:149bb] Xash: Rendering Trebuchet MS(31, 500) took 0.018376 seconds
+2027-01-01 01:23:08.828 Df xash[25003:149bb] Xash: Rendering Trebuchet MS(25, 500) took 0.012026 seconds
+2027-01-01 01:23:08.836 Df xash[25003:149bb] Xash: Rendering Trebuchet MS(18, 500) took 0.006823 seconds
+2027-01-01 01:23:08.879 Df xash[25003:149bb] Xash: Rendering Trebuchet MS(62, 500) took 0.042805 seconds
+2027-01-01 01:23:08.897 Df xash[25003:149bb] Xash: Rendering Trebuchet MS(40, 1000) took 0.017298 seconds
+2027-01-01 01:23:09.055 Df xash[25003:149bb] Xash: Rendering Trebuchet MS(40, 500) took 0.157719 seconds
+2027-01-01 01:23:11.310 Df xash[25003:149bb] Xash: Rendering Trebuchet MS(40, 500) took 2.253771 seconds
+2027-01-01 01:23:11.430 Df xash[25003:149bb] Xash: Rendering Tahoma(28, 500) took 0.119258 seconds
+2027-01-01 01:23:11.469 Df xash[25003:149bb] Xash: Warning: FS_LoadImage: couldn't load "gfx/conback"
+2027-01-01 01:23:11.491 Df xash[25003:149bb] Xash: Warning: SCR_RegisterTextures: failed to load loading image
+2027-01-01 01:23:11.494 Df xash[25003:149bb] Xash: Warning: FS_LoadImage: couldn't load "gfx/palette"
+2027-01-01 01:23:11.496 Df xash[25003:149bb] Xash: Warning: FS_LoadImage: couldn't load "gfx/palette"
+2027-01-01 01:23:11.497 Df xash[25003:149bb] Xash: AVI: Not supported
+2027-01-01 01:23:11.589 Df xash[25003:149bb] [com.apple.audio.caulk:alloc] Registered notify signal com.apple.caulk.alloc.rtdump (0)
+2027-01-01 01:23:11.681 Df xash[25003:149bb] (CoreAudio)   HALPlugInManagement.cpp:443    HALPlugInManagement::RegisterPlugIns: loading in-process plug-ins
+2027-01-01 01:23:11.683 E  xash[25003:149bb] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x60000026b7c0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2027-01-01 01:23:11.762 Df xash[25003:149bb] [com.apple.coreaudio:ddagg]        AggregateDevice.mm:887   Creating DefaultDeviceAggregate
+2027-01-01 01:23:11.958 Df xash[25003:149bb] [com.apple.coreaudio:ddagg]        AggregateDevice.mm:688   Built valid aggregate 96
+2027-01-01 01:23:11.958 Df xash[25003:149bb] [com.apple.coreaudio:ddagg]        AggregateDevice.mm:1008  PrimarySessionActiveWithInputEnabled 0 -> 0
+2027-01-01 01:23:12.221 Df xash[25003:149bb] [com.apple.coreaudio:as_client] AVAudioSessionImpl_Simulator.mm:111   Set volume on device 48 to 0.60
+2027-01-01 01:23:12.221 Df xash[25003:149bb] [com.apple.coreaudio:as_client] AVAudioSessionImpl_Simulator.mm:111   Set volume on device 48 to 0.60
+2027-01-01 01:23:12.222 Df xash[25003:149bb] [com.apple.coreaudio:ddagg]        AggregateDevice.mm:1008  PrimarySessionActiveWithInputEnabled 0 -> 0
+2027-01-01 01:23:12.231 Df xash[25003:15798] [com.apple.coreaudio:AudioConverter]        ACv2Workarounds.mm:51    com.eriondigital.cs16: fix84702776_86723525_86479548_89800354_SinglePacketDesc: false
+2027-01-01 01:23:12.232 Df xash[25003:15798] [com.apple.audio.caulk:alloc] Registered notify signal com.apple.caulk.alloc.audiodump (0)
+2027-01-01 01:23:12.232 Df xash[25003:15798] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1067  Created a new in process converter -> 0x600000c3cb70, from  2 ch,  44100 Hz, Int16, interleaved to  2 ch,  44100 Hz, Float32, deinterleaved
+2027-01-01 01:23:12.232 Df xash[25003:15798] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:487   AudioQueueObject: aq@0x10b0aba00: New output; format  2 ch,  44100 Hz, Int16, interleaved (passthrough? no)
+2027-01-01 01:23:12.387 Df xash[25003:149fc] [com.apple.coreaudio:aqme]           AQMixEngine.cpp:733   AQMEDevice (0x10a67a8b8) has neither a defaultOutStreamClient nor a defaultInStreamClient
+2027-01-01 01:23:12.402 Df xash[25003:14a00] (libAudioDSP.dylib) cannot migrate AudioUnit assets for current process
+2027-01-01 01:23:12.411 Df xash[25003:15798] [com.apple.extensionkit:NSExtension] Class EXGetExtensionClass(void) returning EXConcreteExtension
+2027-01-01 01:23:12.411 Df xash[25003:15798] [com.apple.xpc:connection] [0x10a7090d0] activating connection: mach=true listener=false peer=false name=com.apple.pluginkit.pkd
+2027-01-01 01:23:12.411 A  xash[25003:15798] (PlugInKit) continuous-discovery
+2027-01-01 01:23:12.412 Df xash[25003:15798] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x600002615920> created discovery driver
+2027-01-01 01:23:12.412 Df xash[25003:15798] [com.apple.PlugInKit:discovery] [d 81888A99-ED47-4D77-9030-F70BE026333D] <PKHost:0x600001741140> Beginning discovery for flags: 0, point: com.apple.AudioUnit
+2027-01-01 01:23:12.415 Df xash[25003:14a00] [com.apple.PlugInKit:discovery] [d 81888A99-ED47-4D77-9030-F70BE026333D] <PKHost:0x600001741140> Completed discovery. Final # of matches: 0
+2027-01-01 01:23:12.415 Df xash[25003:14a00] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x600002615920> delivering update to host (0 plugins)
+2027-01-01 01:23:12.416 A  xash[25003:14a00] (ExtensionFoundation) discovering extensions
+2027-01-01 01:23:12.416 Df xash[25003:14a00] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit";
+}, extensionSet {(
+)}
+2027-01-01 01:23:12.416 Df xash[25003:14a00] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x600002615920> installing watchers for continuous discovery
+2027-01-01 01:23:12.416 A  xash[25003:15798] (PlugInKit) continuous-discovery
+2027-01-01 01:23:12.416 Df xash[25003:15798] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x6000026164c0> created discovery driver
+2027-01-01 01:23:12.416 Df xash[25003:14a00] [com.apple.launchservices:appinstallation] registering for distributed notification com.apple.LaunchServices.pluginsregistered in this process
+2027-01-01 01:23:12.416 Df xash[25003:15798] [com.apple.PlugInKit:discovery] [d D2641213-CC61-4ADC-8E12-8EF159A50893] <PKHost:0x600001741140> Beginning discovery for flags: 0, point: com.apple.AudioUnit-UI
+2027-01-01 01:23:12.417 Df xash[25003:14a00] [com.apple.xpc:connection] [0x10a46ac10] activating connection: mach=true listener=false peer=false name=com.apple.distributed_notifications@1v3
+2027-01-01 01:23:12.418 Df xash[25003:14a00] [com.apple.launchservices:appinstallation] registering for distributed notification com.apple.LaunchServices.pluginsunregistered in this process
+2027-01-01 01:23:12.422 Df xash[25003:157a8] [com.apple.PlugInKit:discovery] [d D2641213-CC61-4ADC-8E12-8EF159A50893] <PKHost:0x600001741140> Completed discovery. Final # of matches: 0
+2027-01-01 01:23:12.431 Df xash[25003:157aa] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x6000026164c0> delivering update to host (0 plugins)
+2027-01-01 01:23:12.431 A  xash[25003:157aa] (ExtensionFoundation) discovering extensions
+2027-01-01 01:23:12.431 Df xash[25003:157aa] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit-UI";
+}, extensionSet {(
+)}
+2027-01-01 01:23:12.432 Df xash[25003:157aa] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x6000026164c0> installing watchers for continuous discovery
+2027-01-01 01:23:12.432 A  xash[25003:15798] (PlugInKit) continuous-discovery
+2027-01-01 01:23:12.432 Df xash[25003:15798] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x600002607ba0> created discovery driver
+2027-01-01 01:23:12.432 Df xash[25003:14a00] [com.apple.launchservices:progress] Establishing xpc connection to lsd
+2027-01-01 01:23:12.432 Df xash[25003:15798] [com.apple.PlugInKit:discovery] [d A02CC0E2-0A4D-4907-83E7-88531C0CFE07] <PKHost:0x600001741140> Beginning discovery for flags: 0, point: com.apple.AudioUnit-Speech
+2027-01-01 01:23:12.432 Df xash[25003:14a00] [com.apple.xpc:connection] [0x10a7ae650] activating connection: mach=true listener=false peer=false name=com.apple.lsd.xpc
+2027-01-01 01:23:12.434 Df xash[25003:157aa] [com.apple.launchservices:progress] Received LSWorkspaceObserverPing, xpc connection established
+2027-01-01 01:23:12.437 Df xash[25003:157aa] [com.apple.PlugInKit:discovery] [d A02CC0E2-0A4D-4907-83E7-88531C0CFE07] <PKHost:0x600001741140> Completed discovery. Final # of matches: 4
+2027-01-01 01:23:12.438 Df xash[25003:157aa] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x600002607ba0> delivering update to host (4 plugins)
+2027-01-01 01:23:12.438 A  xash[25003:157aa] (ExtensionFoundation) discovering extensions
+2027-01-01 01:23:12.441 Df xash[25003:157aa] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit-Speech";
+}, extensionSet {(
+    <EXConcreteExtension: 0x600003901ad0> {id = com.apple.speech.MacinTalkFramework.MacinTalkAUSP},
+    <EXConcreteExtension: 0x6000039c8750> {id = com.apple.ax.KonaTTSSupport.KonaSynthesizer},
+    <EXConcreteExtension: 0x6000039c8820> {id = com.apple.ax.MauiTTSSupport.MauiAUSP},
+    <EXConcreteExtension: 0x600003901ba0> {id = com.apple.texttospeech.SiriAUSP}
+)}
+2027-01-01 01:23:12.441 Df xash[25003:157aa] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x600002607ba0> installing watchers for continuous discovery
+2027-01-01 01:23:12.450 Df xash[25003:149fc] [com.apple.coreaudio:EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:226   EnhanceDialogueProcessor() - Product does not support Enhance Dialogue
+2027-01-01 01:23:12.450 Df xash[25003:149fc] [com.apple.coreaudio:EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:226   EnhanceDialogueProcessor() - Product does not support Enhance Dialogue
+2027-01-01 01:23:12.451 Df xash[25003:149fc] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1067  Created a new in process converter -> 0x600000c4b360, from  2 ch,  44100 Hz, Float32, deinterleaved to  2 ch,  44100 Hz, Float32, interleaved
+2027-01-01 01:23:12.458 Df xash[25003:15798] [com.apple.coreaudio:aqme]              AQIONode.cpp:693   client <AudioQueueObject@0x10b0aba00; ; [25003]; play> is NOT Now Playing eligible
+2027-01-01 01:23:12.459 Df xash[25003:15798] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:3236  CheckSpatialization: aq@0x10b0aba00 automatic spatialization check: spatialize=0
+2027-01-01 01:23:12.459 Df xash[25003:157aa] [com.apple.coreaudio:SpatialMgr] SpatializationManager.cpp:1459  Could not load preset file, invalid model/product name!
+2027-01-01 01:23:12.459 Df xash[25003:15798] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:3249  CheckSpatialization: aq@0x10b0aba00 CheckSpatialization mAutomaticSpatialization=1, mSpatializationEnabled=0 mContentRequiresAUSpatialMixer=0 mHasMetadata=0 mIsOffline=0 STSLabel valid:0 is stereo: 1
+2027-01-01 01:23:12.459 Df xash[25003:157aa] [com.apple.coreaudio:aqme]        MEMixerChannel.cpp:3254  2-channel audiovisual content is NOT eligible for spatialization
+2027-01-01 01:23:12.460 Df xash[25003:157aa] [com.apple.coreaudio:aqme]  MEDeviceStreamClient.cpp:245   AQME Default-InputOutput: client starting: <CA_UISoundClientBase@0x10a67b790>; running count now 1
+2027-01-01 01:23:12.461 Df xash[25003:157aa] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2849  FetchAndLogFrameSize starting IO deviceID=96, frame size is 512
+2027-01-01 01:23:12.465 Df xash[25003:157aa] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2655  aqmeio@0x10b0c1a18: set input stream usage to 0 on device 96, err = 0
+2027-01-01 01:23:12.600 Df xash[25003:157aa] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2818  aqmeio@0x10b0c1a18, device 96 (iOSSimulatorAudioDevice-25003-0), AudioDeviceStart (err 0)
+2027-01-01 01:23:12.617 Df xash[25003:15798] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10012 SetLoudnessFromLM: -> aq@0x10b0aba00:
+2027-01-01 01:23:12.619 Df xash[25003:15798] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10122 SetLoudnessFromLM: is CoreAudioServices/LoudnessManager enabled? yes
+2027-01-01 01:23:12.619 Df xash[25003:15798] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10125 SetLoudnessFromLM: is CoreAudioServices/LoudnessManagerV2 enabled? yes
+2027-01-01 01:23:12.619 Df xash[25003:15798] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10128 SetLoudnessFromLM: is CoreAudioServices/lm-disable-hardware-check on? no
+2027-01-01 01:23:12.621 E  xash[25003:15798] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1755  ReadPListFile: unable to open stream for LoudnessManager plist
+2027-01-01 01:23:12.621 E  xash[25003:15798] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1261  GetHardwarePlatformKey: cannot get acoustic ID
+2027-01-01 01:23:12.621 Df xash[25003:15798] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1387  GetHardwarePlatformKey: GetHardwarePlatformKey(): hardware platform key is iPhone
+2027-01-01 01:23:12.621 E  xash[25003:15798] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2027-01-01 01:23:12.621 Df xash[25003:15798] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10131 SetLoudnessFromLM: is hardware supported? no
+2027-01-01 01:23:12.621 E  xash[25003:15798] [com.apple.coreaudio:AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2027-01-01 01:23:12.621 Df xash[25003:15798] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:10141 SetLoudnessFromLM: hardware not supported, Loudness Manager disabled
+2027-01-01 01:23:12.622 Df xash[25003:15798] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1067  Created a new in process converter -> 0x600000c3adc0, from  2 ch,  44100 Hz, Int16, interleaved to  2 ch,  44100 Hz, Float32, deinterleaved
+2027-01-01 01:23:12.628 Df xash[25003:15798] [com.apple.coreaudio:aqme]              AQIONode.cpp:693   client <AudioQueueObject@0x10b0aba00; ; [25003]; play> is NOT Now Playing eligible
+2027-01-01 01:23:12.629 Df xash[25003:15798] [com.apple.coreaudio:AQ]      AudioQueueObject.cpp:5762  ApplyParameters: aq@0x10b0aba00 volume 1.000 1.000 1.000 1.000 1.000 1.000, 1.000
+2027-01-01 01:23:12.629 Df xash[25003:15798] [com.apple.coreaudio:aqme]  MEDeviceStreamClient.cpp:245   AQME Default-InputOutput: client starting: <AudioQueueObject@0x10b0aba00; ; [25003]; play>; running count now 2
+2027-01-01 01:23:12.649 Df xash[25003:149bb] Xash: Using SDL audio driver: coreaudio @ 44100 Hz
+2027-01-01 01:23:12.659 Df xash[25003:1579b] [com.apple.coreaudio:default] AQSTL aq(0x10b0aba00) start time resolved to: 5456 ioTS st: 5456 ht: 1239.307821
+2027-01-01 01:23:12.660 Df xash[25003:149bb] [com.apple.xpc:connection] [0x10a7af700] activating connection: mach=true listener=false peer=false name=com.apple.lsd.advertisingidentifiers
+2027-01-01 01:23:12.676 E  xash[25003:15779] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 01:23:13.074 Df xash[25003:149bb] Xash: Error: Failed to load vgui_support library: Failed to find library vgui.dylib
+dlopen(vgui.dylib, 0x0002): tried: '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRootvgui.dylib' (no such file), '/Users/runner/Library/Developer/CoreSimulator/Devices/44CDA1E9-CFD6-4493-8A4F-BF8941AB92EC/data/Containers/Bundle/Application/62CC9FD7-A499-4FAA-AC14-CBB79011F275/CS16.app/vgui.dylib' (no such file), '/Users/runner/Library/Developer/CoreSimulator/Devices/44CDA1E9-CFD6-4493-8A4F-BF8941AB92EC/data/Containers/Bundle/Application/62CC9FD7-A499-4FAA-AC14-CBB79011F275/CS16.app/vgui.dylib' (no such file), '/usr/lib/vgui.dylib' (no such file, not in dyld cache), 'vgui.dylib' (no such file), '/Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/usr/lib/vgui.dylib' (no such file)
+2027-01-01 01:23:13.097 Df xash[25003:149bb] Xash: Error: VGui_LoadProgs: Failed to find VGUI support API entry point in client module
+2027-01-01 01:23:13.097 Df xash[25003:149bb] Xash: CL_LoadProgs: found single callback export (secured client dlls)
+2027-01-01 01:23:13.098 Df xash[25003:149bb] Xash: Warning: CL_LoadProgs: failed to get address of HUD_ClipMoveToEntity proc
+2027-01-01 01:23:13.098 Df xash[25003:149bb] Xash: Warning: CL_LoadProgs: failed to get address of IN_ClientTouchEvent proc
+2027-01-01 01:23:13.099 Df xash[25003:149bb] Xash: Warning: CL_LoadProgs: failed to get address of HUD_GetSoundInterface proc
+2027-01-01 01:23:13.099 Df xash[25003:149bb] Xash: Warning: CL_LoadProgs: failed to get address of Voice_StartChannel proc
+2027-01-01 01:23:13.108 Df xash[25003:149bb] Xash: Error: Could not load HUD sprite sprites/muzzleflash1.spr
+2027-01-01 01:23:13.109 Df xash[25003:149bb] Xash: Error: Could not load HUD sprite sprites/muzzleflash2.spr
+2027-01-01 01:23:13.110 Df xash[25003:149bb] Xash: Error: Could not load HUD sprite sprites/muzzleflash3.spr
+2027-01-01 01:23:13.112 Df xash[25003:149bb] Xash: Error: Could not load HUD sprite sprites/dot.spr
+2027-01-01 01:23:13.113 Df xash[25003:149bb] Xash: Error: Could not load HUD sprite sprites/animglow01.spr
+2027-01-01 01:23:13.114 Df xash[25003:149bb] Xash: Error: Could not load HUD sprite sprites/richo1.spr
+2027-01-01 01:23:13.115 Df xash[25003:149bb] Xash: Error: Could not load HUD sprite sprites/shellchrome.spr
+2027-01-01 01:23:13.115 Df xash[25003:149bb] Xash: R_InitRenderAPI: initailized extended RenderAPI ver. 37
+2027-01-01 01:23:13.116 Df xash[25003:149bb] Xash: Mobile_Init: initailized extended MobilityAPI ver. 2
+2027-01-01 01:23:13.120 Df xash[25003:149bb] Xash: CL: hull0, player_mins: -16 -16 -36, player_maxs: 16 16 36
+2027-01-01 01:23:13.120 Df xash[25003:149bb] Xash: CL: hull1, player_mins: -16 -16 -18, player_maxs: 16 16 18
+2027-01-01 01:23:13.121 Df xash[25003:149bb] Xash: CL: hull2, player_mins: 0 0 0, player_maxs: 0 0 0
+2027-01-01 01:23:13.124 Df xash[25003:149bb] Xash: Warning: CL_CvarGetPointer: client tried to get non-existent cvar "evdev_grab"
+2027-01-01 01:23:13.126 Df xash[25003:149bb] Xash: Localize_AddToDict( resource/valve_english.txt ): couldn't open file. Some strings will not be localized!.
+2027-01-01 01:23:13.127 Df xash[25003:149bb] Xash: Localize_AddToDict( resource/cstrike_english.txt ): couldn't open file. Some strings will not be localized!.
+2027-01-01 01:23:13.135 Df xash[25003:149bb] Xash: Warning: FS_LoadImage: couldn't load "gfx/vgui/icntlk_pl"
+2027-01-01 01:23:13.145 Df xash[25003:149bb] Xash: Warning: FS_LoadImage: couldn't load "gfx/vgui/speaker4"
+2027-01-01 01:23:13.145 Df xash[25003:149bb] Xash: Init: CS16Client ver. 4081 initialized.
+2027-01-01 01:23:13.166 Df xash[25003:149bb] Xash: Warning: TLS: 4 certificate(s) in 'cacert.pem' failed to parse
+2027-01-01 01:23:13.168 Df xash[25003:149bb] Xash: BouncePlayerShell	Range player/pl_shell%d.wav [1; 3]
+2027-01-01 01:23:13.168 Df xash[25003:149bb] Xash: BounceWeaponShell	Range weapons/sshell%d.wav [1; 3]
+2027-01-01 01:23:13.169 Df xash[25003:149bb] Xash: BounceConcrete  	Range debris/concrete%d.wav [1; 3]
+2027-01-01 01:23:13.169 Df xash[25003:149bb] Xash: BounceGlass     	Range debris/glass%d.wav [1; 4]
+2027-01-01 01:23:13.170 Df xash[25003:149bb] Xash: BounceMetal     	Range debris/metal%d.wav [1; 6]
+2027-01-01 01:23:13.170 Df xash[25003:149bb] Xash: BounceFlesh     	Range debris/flesh%d.wav [1; 7]
+2027-01-01 01:23:13.171 Df xash[25003:149bb] Xash: BounceWood      	Range debris/wood%d.wav [1; 4]
+2027-01-01 01:23:13.171 Df xash[25003:149bb] Xash: Ricochet        	Range weapons/ric%d.wav [1; 5]
+2027-01-01 01:23:13.172 Df xash[25003:149bb] Xash: Explode         	Range weapons/explode%d.wav [3; 5]
+2027-01-01 01:23:13.172 Df xash[25003:149bb] Xash: PlayerWaterEnter	List [
+2027-01-01 01:23:13.172 Df xash[25003:149bb] Xash: player/pl_wade1.wav
+2027-01-01 01:23:13.172 Df xash[25003:149bb] Xash: ]
+2027-01-01 01:23:13.173 Df xash[25003:149bb] Xash: PlayerWaterExit 	List [
+2027-01-01 01:23:13.173 Df xash[25003:149bb] Xash: player/pl_wade2.wav
+2027-01-01 01:23:13.173 Df xash[25003:149bb] Xash: ]
+2027-01-01 01:23:13.174 Df xash[25003:149bb] Xash: EntityWaterEnter	Range player/pl_wade%d.wav [1; 4]
+2027-01-01 01:23:13.174 Df xash[25003:149bb] Xash: EntityWaterExit 	Range player/pl_wade%d.wav [1; 4]
+2027-01-01 01:23:13.175 Df xash[25003:149bb] Xash: execing valve.rc
+2027-01-01 01:23:13.176 Df xash[25003:149bb] Xash: execing config.cfg
+2027-01-01 01:23:13.178 Df xash[25003:149bb] Xash: couldn't exec config.cfg
+2027-01-01 01:23:13.179 Df xash[25003:149bb] Xash: execing userconfig.d/touch_defalias.cfg
+2027-01-01 01:23:13.180 Df xash[25003:149bb] Xash: execing userconfig.d/userconfig.cfg
+2027-01-01 01:23:13.195 Df xash[25003:149bb] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2027-01-01 01:23:13.501 Df xash[25003:149bb] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
+2027-01-01 01:23:13.502 Df xash[25003:149bb] [com.apple.UIKit:EventDeferring] [0x60000290d650] Scene target of event deferring environments did update: scene: 0x10a509350; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2027-01-01 01:23:13.502 Df xash[25003:149bb] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10a509350; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.eriondigital.cs16-default
+2027-01-01 01:23:13.786 Df xash[25003:149bb] [com.apple.gamecontroller:Session] Connected devices changed (2 added, 0 removed) -> [2] {(
+    <GCController 0x600003d2d590 'MFi'/'Gamepad'>,
+    <GCKeyboard 0x600000277d20 'Generic Keyboard'>
+)}
+2027-01-01 01:23:13.788 Df xash[25003:149bb] [com.apple.CoreAnalytics:client] No XPC connection in Simulator
+2027-01-01 01:23:13.789 Df xash[25003:149bb] [com.apple.gamecontroller:Session] Connected devices changed (0 added, 0 removed) -> [2] {(
+    <GCController 0x600003d2d590 'MFi'/'Gamepad'>,
+    <GCKeyboard 0x600000277d20 'Generic Keyboard'>
+)}
+2027-01-01 01:23:13.790 Df xash[25003:149bb] [com.apple.gamecontroller:Session] Connected devices changed (0 added, 0 removed) -> [2] {(
+    <GCController 0x600003d2d590 'MFi'/'Gamepad'>,
+    <GCKeyboard 0x600000277d20 'Generic Keyboard'>
+)}
+2027-01-01 01:23:13.790 A  xash[25003:149bb] (GameControllerFoundation) [HID Event System Client] Activate
+2027-01-01 01:23:13.790 Df xash[25003:149bb] [com.apple.UIKit:EventDeferring] [0x60000290d650] Scene target of event deferring environments did update: scene: 0x10a509350; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2027-01-01 01:23:13.790 Df xash[25003:149bb] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10a509350; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.eriondigital.cs16-default
+2027-01-01 01:23:13.801 Df xash[25003:149bb] [com.apple.UIKit:UIFocusSystemSceneComponent] Override focusSystemState: (DISABLED) for reason(s): <_UIAlertControllerPhoneTVMacView: 0x10c832000; frame = (302 150.667; 270 80); layer = <CALayer: 0x600000c2a6d0>>
+2027-01-01 01:23:13.803 Df xash[25003:149bb] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10a509350> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:23:13.807 Df xash[25003:149bb] [com.apple.UIKit:UIAlertControllerStackManager] _didHideAlertController: <UIAlertController: 0x10c81c800>
+2027-01-01 01:23:13.809 Df xash[25003:149bb] [com.apple.runningboard:connection] Creating side-channel connection to com.apple.runningboard
+2027-01-01 01:23:13.809 Df xash[25003:149bb] [com.apple.xpc:connection] [0x10a41e4f0] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2027-01-01 01:23:13.810 Df xash[25003:149bb] [com.apple.runningboard:process] Hit the server for a process handle 1bb7e1a2000061ab that resolved to: [app<com.eriondigital.cs16((null))>:25003]
+2027-01-01 01:23:13.813 Df xash[25003:149bb] Xash: SDL: [Error] Unexpected controller element crc
+2027-01-01 01:23:13.814 Df xash[25003:149bb] Xash: Detected "Gamepad" game controller.
+Mapping string: 0500a5d0ac05000004000000fa256d04,Gamepad,a:b0,b:b1,x:b3,y:b4,start:b2,leftstick:b10,rightstick:b13,leftshoulder:b9,rightshoulder:b12,dpup:b8,dpdown:b5,dpleft:b6,dpright:b7,leftx:a11,lefty:a12~,rightx:a16,righty:a17~,lefttrigger:+a13,righttrigger:+a18,crc:d0a5,platform:iOS
+2027-01-01 01:23:13.815 Df xash[25003:149bb] Xash: Time to first frame: 11.108 seconds
+2027-01-01 01:23:13.822 Df xash[25003:149bb] Xash: Warning: SCR_RegisterTextures: failed to load loading image
+2027-01-01 01:23:13.825 Df xash[25003:149bb] Xash: SDL: [Error] Setting the swap interval is not supported
+2027-01-01 01:23:13.825 Df xash[25003:149bb] Xash: Error: SDL_GL_SetSwapInterval: Setting the swap interval is not supported
+2027-01-01 01:23:13.842 Df xash[25003:149bb] Xash: execing mainui.cfg
+2027-01-01 01:23:13.843 Df xash[25003:149bb] Xash: couldn't exec mainui.cfg
+2027-01-01 01:23:13.844 Df xash[25003:149bb] Xash: Localize_AddToDict( resource/gameui_english.txt ): couldn't open file. Some strings will not be localized!.
+2027-01-01 01:23:13.845 Df xash[25003:149bb] Xash: Localize_AddToDict( resource/valve_english.txt ): couldn't open file. Some strings will not be localized!.
+2027-01-01 01:23:13.846 Df xash[25003:149bb] Xash: Localize_AddToDict( resource/mainui_english.txt ): couldn't open file. Some strings will not be localized!.
+2027-01-01 01:23:13.847 Df xash[25003:149bb] Xash: Localize_AddToDict( resource/cstrike_english.txt ): couldn't open file. Some strings will not be localized!.
+2027-01-01 01:23:13.850 Df xash[25003:149bb] Xash: GL_UploadTexture: gfx/shell/cls_n s&3 [19 x 19]
+2027-01-01 01:23:13.851 Df xash[25003:149bb] Xash: GL_UploadTexture: gfx/shell/cls_f s&3 [19 x 19]
+2027-01-01 01:23:13.853 Df xash[25003:149bb] Xash: GL_UploadTexture: gfx/shell/cls_d s&3 [19 x 19]
+2027-01-01 01:23:13.854 Df xash[25003:149bb] Xash: GL_UploadTexture: gfx/shell/min_n s&3 [19 x 19]
+2027-01-01 01:23:13.856 Df xash[25003:149bb] Xash: GL_UploadTexture: gfx/shell/min_f s&3 [19 x 19]
+2027-01-01 01:23:13.859 Df xash[25003:149bb] Xash: GL_UploadTexture: gfx/shell/min_d s&3 [19 x 19]
+2027-01-01 01:23:13.864 Df xash[25003:149bb] Xash: FS_OpenStream: couldn't open "gamestartup" or "media/gamestartup"
+2027-01-01 01:23:14.587 E  xash[25003:15779] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 01:23:14.833 E  xash[25003:15779] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 01:23:14.868 E  xash[25003:15779] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 01:23:14.943 E  xash[25003:15779] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 01:23:15.162 Df xash[25003:149bb] (UIKitCore) Unbalanced calls to begin/end appearance transitions for <SDL_uikitviewcontroller: 0x10b062800>.
+2027-01-01 01:23:15.166 Df xash[25003:149bb] (UIKitCore) Unbalanced calls to begin/end appearance transitions for <SDL_uikitviewcontroller: 0x10b062800>.
+2027-01-01 01:23:15.169 Df xash[25003:149bb] Xash: execing mainui.cfg
+2027-01-01 01:23:15.176 Df xash[25003:149bb] Xash: couldn't exec mainui.cfg
+2027-01-01 01:23:26.252 E  xash[25003:15779] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 01:23:26.252 E  xash[25003:15779] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 01:23:26.288 E  xash[25003:15779] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 01:23:27.014 E  xash[25003:15779] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 01:23:41.197 Df xash[27998:165f7] [com.apple.xpc:connection] [0x10fc05990] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+2027-01-01 01:23:41.198 Df xash[27998:165f8] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2027-01-01 01:23:41.199 Df xash[27998:165f8] [com.apple.xpc:connection] [0x10fb05d00] activating connection: mach=false listener=false peer=false name=(anonymous)
+2027-01-01 01:23:41.202 A  xash[27998:165f7] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2027-01-01 01:23:41.506 Df xash[27998:165db] (libMobileGestalt.dylib) No persisted cache on this platform.
+2027-01-01 01:23:41.517 Df xash[27998:165db] [com.apple.UIKit:Application] Deactivation reason added: 10; deactivation reasons: 0 -> 1024; animating application lifecycle event: 0
+2027-01-01 01:23:41.518 Df xash[27998:165db] [com.apple.runningboard:connection] Initializing connection
+2027-01-01 01:23:41.518 Df xash[27998:165db] [com.apple.runningboard:process] Removing all cached process handles
+2027-01-01 01:23:41.518 Df xash[27998:165f8] [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2027-01-01 01:23:41.518 Df xash[27998:165db] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.open
+2027-01-01 01:23:41.518 Df xash[27998:165f8] [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2027-01-01 01:23:41.518 Df xash[27998:165f8] [com.apple.xpc:connection] [0x10fa061a0] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2027-01-01 01:23:41.518 Df xash[27998:165db] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.workspace-service
+2027-01-01 01:23:41.520 A  xash[27998:165fa] (RunningBoardServices) didChangeInheritances
+2027-01-01 01:23:41.524 Df xash[27998:165f8] [com.apple.runningboard:connection] Handshake succeeded
+2027-01-01 01:23:41.524 Df xash[27998:165f8] [com.apple.runningboard:connection] Identity resolved as app<com.eriondigital.cs16((null))>
+2027-01-01 01:23:41.524 Df xash[27998:165db] [com.apple.FrontBoard:Common] FBSWorkspace registering source: com.apple.frontboard.systemappservices
+2027-01-01 01:23:41.528 Df xash[27998:165db] [com.apple.FrontBoard:Common] FBSWorkspace connected to endpoint : <BSServiceConnectionEndpoint: 0x600000201960; target: com.apple.frontboard.systemappservices; service: com.apple.frontboard.workspace-service>
+2027-01-01 01:23:41.528 Df xash[27998:165db] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x60000300c120 com.apple.frontboard.systemappservices> attempting immediate handshake from activate
+2027-01-01 01:23:41.528 Df xash[27998:165db] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x60000300c120 com.apple.frontboard.systemappservices> sent handshake
+2027-01-01 01:23:41.529 Df xash[27998:165db] [com.apple.runningboard:general] Added observer for process assertions expiration warning: <_RBSExpirationWarningClient: 0x600000202540>
+2027-01-01 01:23:41.537 Df xash[27998:165f8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UIApplicationSceneKeyboardSettings on FBSSceneSettings
+2027-01-01 01:23:41.540 Df xash[27998:165f8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneOcclusionSettings> on FBSSceneSettings
+2027-01-01 01:23:41.541 Df xash[27998:165f8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneInterfaceProtectionSettings> on FBSSceneSettings
+2027-01-01 01:23:41.541 Df xash[27998:165f8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferencesHostSettingsExtension on FBSSceneSettings
+2027-01-01 01:23:41.542 Df xash[27998:165f8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneSafeAreaSettingsExtension on FBSSceneSettings
+2027-01-01 01:23:41.546 Df xash[27998:165f8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferenceClientSettingsExtension on FBSSceneClientSettings
+2027-01-01 01:23:41.549 Df xash[27998:165f8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIHomeAffordanceHostSceneSettings> on FBSSceneSettings
+2027-01-01 01:23:41.549 Df xash[27998:165f8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISystemShellSceneHostingEnvironmentSettings on FBSSceneSettings
+2027-01-01 01:23:41.550 Df xash[27998:165f8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneRenderingEnvironmentSettings on FBSSceneSettings
+2027-01-01 01:23:41.551 Df xash[27998:165f8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneRenderingEnvironmentClientSettings> on FBSSceneClientSettings
+2027-01-01 01:23:41.552 Df xash[27998:165f8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneTransitioningHostSettings> on FBSSceneSettings
+2027-01-01 01:23:41.552 Df xash[27998:165f8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneFocusSystemSettings> on FBSSceneSettings
+2027-01-01 01:23:41.552 Df xash[27998:165f8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationSettingsExtension on FBSSceneSettings
+2027-01-01 01:23:41.553 Df xash[27998:165f8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationClientSettingsExtension on FBSSceneClientSettings
+2027-01-01 01:23:41.553 Df xash[27998:165f8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneWindowingControlClientSettings on FBSSceneClientSettings
+2027-01-01 01:23:41.554 Df xash[27998:165f8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneSettingsCore on FBSSceneSettings
+2027-01-01 01:23:41.563 Df xash[27998:165f8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneClientSettingsCore on FBSSceneClientSettings
+2027-01-01 01:23:41.574 Df xash[27998:165f8] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneSettings setting counterpart class: UIApplicationSceneSettings
+2027-01-01 01:23:41.575 Df xash[27998:165f8] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneClientSettings setting counterpart class: UIApplicationSceneClientSettings
+2027-01-01 01:23:41.575 Df xash[27998:165f8] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneTransitionContextCore on FBSSceneTransitionContext
+2027-01-01 01:23:42.081 Df xash[27998:165f6] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+2027-01-01 01:23:42.081 Df xash[27998:165f6] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+2027-01-01 01:23:42.081 Df xash[27998:165f6] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x6000021028a0>
+2027-01-01 01:23:42.082 Df xash[27998:165f6] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x6000021028a0>
+2027-01-01 01:23:42.082 Df xash[27998:165f6] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x60000170afc0>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1268 (elapsed = 0).
+2027-01-01 01:23:42.082 Df xash[27998:165f6] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingContentSizePreferenceClientSettings> on FBSSceneClientSettings
+2027-01-01 01:23:42.083 Df xash[27998:165f6] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneHostingTraitCollectionPropagationSettings on FBSSceneSettings
+2027-01-01 01:23:42.085 Df xash[27998:165f6] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationSettings> on FBSSceneSettings
+2027-01-01 01:23:42.086 Df xash[27998:165f6] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationClientSettings> on FBSSceneClientSettings
+2027-01-01 01:23:42.087 Df xash[27998:165f6] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingEventDeferringSettings> on FBSSceneSettings
+2027-01-01 01:23:42.089 Df xash[27998:165f6] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneSettings
+2027-01-01 01:23:42.089 Df xash[27998:165f6] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneClientSettings
+2027-01-01 01:23:42.090 Df xash[27998:165f6] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingViewControllerPreferencePropagationClientSettings> on FBSSceneClientSettings
+2027-01-01 01:23:42.091 Df xash[27998:165f6] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneZoomTransitionSettings> on FBSSceneSettings
+2027-01-01 01:23:42.205 Df xash[27998:165db] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x10fa098a0> for initial
+2027-01-01 01:23:42.206 Df xash[27998:165db] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x10fa098a0> for CADisplay KVO
+2027-01-01 01:23:42.209 Df xash[27998:165db] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 1, category name = (null)
+2027-01-01 01:23:42.210 Df xash[27998:165db] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 0, category name = (null)
+2027-01-01 01:23:42.217 Df xash[27998:165db] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2027-01-01 01:23:42.217 Df xash[27998:165db] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2027-01-01 01:23:42.218 Df xash[27998:165db] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2027-01-01 01:23:42.218 Df xash[27998:165db] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2027-01-01 01:23:42.220 Df xash[27998:165db] [com.apple.UIKit:UpdateScheduler] Selected display: name=LCD (PurpleMain), id=1
+2027-01-01 01:23:42.224 Df xash[27998:165db] [com.apple.UIKit:Application] Deactivation reason added: 5; deactivation reasons: 1024 -> 1056; animating application lifecycle event: 1
+2027-01-01 01:23:42.224 Df xash[27998:165db] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10fc08980> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:23:42.224 Df xash[27998:165db] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 1 -> 1, <UIWindowScene: 0x10fc08980> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:23:42.225 Df xash[27998:165db] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10fc08980> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:23:42.225 Df xash[27998:165db] [com.apple.UIKit:HomeAffordanceObservation] Initializing: <_UIHomeAffordanceSceneNotifier: 0x6000029019d0>; with scene: <UIWindowScene: 0x10fc08980>
+2027-01-01 01:23:42.225 Df xash[27998:165db] [com.apple.BacklightServices:scenes] 0x600000c0e670 setDelegate:<0x600000c0ef40 _UIBacklightEnvironment> hasDelegate:YES for environment:sceneID:com.eriondigital.cs16-default
+2027-01-01 01:23:42.226 Df xash[27998:165db] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10fc08980> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:23:42.226 Df xash[27998:165db] [com.apple.UIKit:EventDeferring] [0x600002901a40] Initialized with scene: <UIWindowScene: 0x10fc08980>; behavior: <_UIEventDeferringBehavior_iOS: 0x600000219180>; availableForProcess: 1, systemShellManagesKeyboardFocus: 1
+2027-01-01 01:23:42.227 Df xash[27998:165db] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2027-01-01 01:23:42.227 Df xash[27998:165db] [com.apple.xpc:connection] [0x10fc0a510] activating connection: mach=false listener=false peer=false name=(anonymous)
+2027-01-01 01:23:42.229 Df xash[27998:165db] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x600002605fe0; process scope; status: target> was:none
+2027-01-01 01:23:42.229 Df xash[27998:165f8] [com.apple.BackBoard:EventDelivery] BKSHIDEventObserver - connection activation
+2027-01-01 01:23:42.229 Df xash[27998:165db] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
+2027-01-01 01:23:42.229 Df xash[27998:165db] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x10fc08980; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.eriondigital.cs16-default
+2027-01-01 01:23:42.230 Df xash[27998:165db] [com.apple.UIKit:EventDeferring] [0x600002901a40] Scene target of event deferring environments did update: scene: 0x10fc08980; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2027-01-01 01:23:42.230 Df xash[27998:165db] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10fc08980; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.eriondigital.cs16-default
+2027-01-01 01:23:42.231 Df xash[27998:165db] [com.apple.UIKit:KeyWindow] Stack[KeyWindow] 0x600000c17420: Taking no further action for migration from LastOneWins -> SystemShellManaged as there are no scenes
+2027-01-01 01:23:42.231 Df xash[27998:165db] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to SystemShellManaged
+2027-01-01 01:23:42.232 Df xash[27998:165db] [com.apple.UIKit:KeyWindow] Key window needs update: 0; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x10fc08980; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x0; reason: UIWindowScene: 0x10fc08980: Window scene became target of keyboard environment
+2027-01-01 01:23:42.232 Df xash[27998:165db] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10fc08980> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:23:42.233 Df xash[27998:165db] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10fc08980> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:23:42.235 F  xash[27998:165db] [com.apple.runtime-issues:UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2027-01-01 01:23:42.235 A  xash[27998:165db] (libsystem_trace.dylib) Activity for state dumps
+2027-01-01 01:23:42.235 Df xash[27998:165db] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10fc08980> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:23:42.236 Df xash[27998:165db] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.eriondigital.cs16-default  persistentID: 342A55A9-B4D0-4323-931F-1078570F23CF
+2027-01-01 01:23:42.236 Df xash[27998:165db] [com.apple.UIKit:Application] Ignoring already applied deactivation reason: 5; deactivation reasons: 1056
+2027-01-01 01:23:42.236 Df xash[27998:165db] [com.apple.UIKit:Application] Deactivation reason added: 11; deactivation reasons: 1056 -> 3104; animating application lifecycle event: 1
+2027-01-01 01:23:42.236 Df xash[27998:165db] [com.apple.KeyboardArbiter:Client] startConnection
+2027-01-01 01:23:42.237 Df xash[27998:165db] [com.apple.xpc:connection] [0x10fa08330] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
+2027-01-01 01:23:42.241 Df xash[27998:165db] [com.apple.UIKit:Application] Deactivation reason removed: 10; deactivation reasons: 3104 -> 2080; animating application lifecycle event: 1
+2027-01-01 01:23:42.242 Df xash[27998:165db] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 2080 -> 6176; animating application lifecycle event: 1
+2027-01-01 01:23:42.242 Df xash[27998:165db] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6176 -> 4128; animating application lifecycle event: 1
+2027-01-01 01:23:42.242 Df xash[27998:165db] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneIntelligenceSupportSettings> on FBSSceneSettings
+2027-01-01 01:23:42.243 Df xash[27998:1663e] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2027-01-01 01:23:42.243 Df xash[27998:1663e] [com.apple.xpc:session] [0x60000210a170] Session created.
+2027-01-01 01:23:42.243 Df xash[27998:1663e] [com.apple.xpc:session] [0x60000210a170] Session created from connection [0x10fd058b0]
+2027-01-01 01:23:42.243 Df xash[27998:1663e] [com.apple.xpc:connection] [0x10fd058b0] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2027-01-01 01:23:42.243 Df xash[27998:165db] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10fc08980> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:23:42.245 Df xash[27998:1663e] [com.apple.xpc:session] [0x60000210a170] Session activated
+2027-01-01 01:23:42.256 A  xash[27998:165f9] (RunningBoardServices) didChangeInheritances
+2027-01-01 01:23:42.269 A  xash[27998:1663e] (RunningBoardServices) didChangeInheritances
+2027-01-01 01:23:42.374 A  xash[27998:1663e] (RunningBoardServices) didChangeInheritances
+2027-01-01 01:23:42.478 Df xash[27998:165db] [com.apple.xpc:connection] [0x10fa0de70] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb
+2027-01-01 01:23:42.790 Df xash[27998:1663e] [com.apple.BackBoard:EventDelivery] BKSHIDEventDeliveryManager - connection activation
+2027-01-01 01:23:42.833 A  xash[27998:1663e] (RunningBoardServices) didChangeInheritances
+2027-01-01 01:23:42.876 Df xash[27998:1663e] [com.apple.CoreAnalytics:client] No XPC connection in Simulator
+2027-01-01 01:23:42.876 Df xash[27998:165db] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [4D71FE1D-54A5-4947-9C86-D4CDB07D9B9B] (reporting strategy default)>
+2027-01-01 01:23:42.876 E  xash[27998:1663e] [com.apple.app_launch_measurement:General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2027-01-01 01:23:42.876 Df xash[27998:165db] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [0AFCC4CC-B56E-48DC-9FA6-E65957590558] (reporting strategy default)>
+2027-01-01 01:23:42.876 Df xash[27998:165db] [com.apple.network:activity] Set activity <nw_activity 50:1 [4D71FE1D-54A5-4947-9C86-D4CDB07D9B9B] (reporting strategy default)> as the global parent
+2027-01-01 01:23:42.876 Df xash[27998:165db] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 1
+2027-01-01 01:23:42.876 Df xash[27998:165db] [com.apple.UIKit:BackgroundTask] Ending task with identifier 1 and description: <_UIBackgroundTaskInfo: 0x60000170afc0>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1268 (elapsed = 1), _expireHandler: (null)
+2027-01-01 01:23:42.876 Df xash[27998:165db] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x6000021028a0> (used by background task with identifier 1: <_UIBackgroundTaskInfo: 0x60000170afc0>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1268 (elapsed = 1))
+2027-01-01 01:23:42.877 Df xash[27998:165db] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x6000021028a0> for task identifier: 1
+2027-01-01 01:23:42.877 Df xash[27998:165db] [com.apple.UIKit:EventBus] Event Timing Profile for Touch: not found, path="/System/Library/EventTimingProfiles/Sim.Touch.plist"
+2027-01-01 01:23:42.878 Df xash[27998:165db] [com.apple.UIKit:EventBus] Event Timing Profile for Pencil: not found, path="/System/Library/EventTimingProfiles/Sim.Pencil.plist"
+2027-01-01 01:23:42.878 Df xash[27998:165db] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.eriondigital.cs16-default  persistentID: 342A55A9-B4D0-4323-931F-1078570F23CF
+2027-01-01 01:23:42.879 Df xash[27998:165db] [com.apple.UIKit:InterfaceStyle] Should not send trait collection or coordinate space update, interface style 1 -> 1, <UIWindowScene: 0x10fc08980> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:23:42.879 Df xash[27998:165db] [com.apple.Accessibility:AXCommon] Read Per-App on Init: Smart invert = (null)
+2027-01-01 01:23:42.880 Df xash[27998:165db] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.eriondigital.cs16-default  persistentID: 342A55A9-B4D0-4323-931F-1078570F23CF
+2027-01-01 01:23:42.880 Df xash[27998:165db] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10fc08980> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:23:42.881 Df xash[27998:165db] System Version is 26.2
+2027-01-01 01:23:42.881 A  xash[27998:165db] (TCC) tcc_send_request_authorization() IPC
+2027-01-01 01:23:42.882 Df xash[27998:165db] [com.apple.xpc:connection] [0x10fa1a040] activating connection: mach=true listener=false peer=false name=com.apple.tccd
+2027-01-01 01:23:42.886 Df xash[27998:165db] [com.apple.xpc:connection] [0x10fa1a040] invalidated after the last release of the connection object
+2027-01-01 01:23:42.887 Df xash[27998:165db] AMXX configs, plugins and gamedata ready in /Users/runner/Library/Developer/CoreSimulator/Devices/44CDA1E9-CFD6-4493-8A4F-BF8941AB92EC/data/Containers/Data/Application/31CAC5EA-46DE-4F31-A14F-39A969010007/Documents/cstrike/addons/amxmodx
+2027-01-01 01:23:42.915 Df xash[27998:165db] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIApplicationSceneDisplaySettings> on FBSSceneSettings
+2027-01-01 01:23:43.174 Df xash[27998:165db] [com.apple.UIKit:Orientation] <UIWindowScene: 0x10fc08980> (342A55A9-B4D0-4323-931F-1078570F23CF) Scene updated orientation preferences: none -> ( Ll Lr )
+2027-01-01 01:23:43.174 Df xash[27998:165db] [com.apple.UIKit:KeyWindow] Key window API is scene-level: YES
+2027-01-01 01:23:43.175 Df xash[27998:165db] [com.apple.UIKit:KeyWindow] UIWindowScene: 0x10fc08980: Window became key in scene: UIWindow: 0x10fd07ea0; contextId: 0xA2FFE63B: reason: UIWindowScene: 0x10fc08980: Window requested to become key in scene: 0x10fd07ea0
+2027-01-01 01:23:43.175 Df xash[27998:165db] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x10fc08980; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x10fd07ea0; reason: UIWindowScene: 0x10fc08980: Window requested to become key in scene: 0x10fd07ea0
+2027-01-01 01:23:43.175 Df xash[27998:165db] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x10fd07ea0; contextId: 0xA2FFE63B; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.eriondigital.cs16-default
+2027-01-01 01:23:43.175 Df xash[27998:165db] [com.apple.UIKit:EventDeferring] [0x600002901a40] Begin local event deferring requested for token: 0x600002611a40; environments: 1; reason: UIWindowScene: 0x10fc08980: Begin event deferring in keyboardFocus for window: 0x10fd07ea0
+2027-01-01 01:23:43.180 Df xash[27998:1664e] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x600002605fe0; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.eriondigital.cs16-default; status: ancestor> was:target
+2027-01-01 01:23:43.313 Df xash[27998:165db] [PrototypeTools:domain] Not observing PTDefaults on customer install.
+2027-01-01 01:23:43.473 Df xash[27998:1664e] [com.apple.xpc:connection] [0x10fd06030] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
+2027-01-01 01:23:43.484 Df xash[27998:165db] [com.apple.UIKit:Orientation] <UIWindowScene: 0x10fc08980> (342A55A9-B4D0-4323-931F-1078570F23CF) Scene updated orientation preferences: ( Ll Lr ) -> ( Lr )
+2027-01-01 01:23:43.485 Df xash[27998:165db] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
+2027-01-01 01:23:43.488 Df xash[27998:165db] [com.apple.UIKit:UIFocusSystemSceneComponent] Override focusSystemState: (ENABLED) for reason(s): {(
+    "<_UIAlertControllerPhoneTVMacView 0x111846800>"
+)}
+2027-01-01 01:23:43.489 Df xash[27998:165db] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10fc08980> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:23:43.493 Df xash[27998:165db] [com.apple.UIKit:UIFocus] Failed to update focus with context <UIFocusUpdateContext: 0x6000030057a0; previouslyFocusedItem: (nil); nextFocusedItem: (nil); focusHeading: None>. No additional info available.
+2027-01-01 01:23:43.659 Df xash[27998:165db] [com.apple.UIKit:UIAlertControllerStackManager] _willShowAlertController: <UIAlertController: 0x11081d600>
+2027-01-01 01:23:43.660 Df xash[27998:165db] [com.apple.UIKit:UIAlertControllerStackManager] _addAlertControllerToStack: Adding Alert to stack : <UIAlertController: 0x11081d600>
+2027-01-01 01:23:43.696 Df xash[27998:165db] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10fc08980> (342A55A9-B4D0-4323-931F-1078570F23CF)
+2027-01-01 01:23:43.696 Df xash[27998:165db] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.eriondigital.cs16-default  persistentID: 342A55A9-B4D0-4323-931F-1078570F23CF
+2027-01-01 01:23:43.696 Df xash[27998:165db] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4128 -> 32; animating application lifecycle event: 1
+2027-01-01 01:23:43.697 Df xash[27998:165db] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2027-01-01 01:23:43.697 Df xash[27998:165db] [com.apple.UIKit:Application] Deactivation reason removed: 5; deactivation reasons: 32 -> 0; animating application lifecycle event: 0
+2027-01-01 01:23:43.707 Df xash[27998:165db] [com.apple.UIKit:UIFocus] Deferring focus update to item <_UIInterfaceActionCustomViewRepresentationView: 0x10fc0d310>. No additional info available.
+2027-01-01 01:23:43.708 Df xash[27998:165db] [com.apple.UIKit:EventDeferring] [0x600002901a40] Scene target of event deferring environments did update: scene: 0x10fc08980; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2027-01-01 01:23:43.708 Df xash[27998:165db] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10fc08980; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.eriondigital.cs16-default
+2027-01-01 01:23:43.709 Df xash[27998:165db] [com.apple.KeyboardArbiter:Client] startConnection
+2027-01-01 01:23:43.709 Df xash[27998:165db] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2027-01-01 01:23:43.713 Df xash[27998:165db] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
+2027-01-01 01:23:43.750 Df xash[27998:165db] [com.apple.network:activity] <nw_activity 50:1 [4D71FE1D-54A5-4947-9C86-D4CDB07D9B9B] (global parent) (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 3294ms
+2027-01-01 01:23:43.750 Df xash[27998:165db] [com.apple.network:activity] <nw_activity 50:2 [0AFCC4CC-B56E-48DC-9FA6-E65957590558] (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 3293ms
+2027-01-01 01:23:43.750 Df xash[27998:165db] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [4D71FE1D-54A5-4947-9C86-D4CDB07D9B9B] (global parent) (reporting strategy default) complete (reason success)>
+2027-01-01 01:23:43.750 Df xash[27998:165db] [com.apple.network:activity] Unset the global parent activity
+2027-01-01 01:23:43.750 E  xash[27998:165f6] [com.apple.app_launch_measurement:General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+2027-01-01 01:23:44.101 Df xash[27998:165db] [com.apple.UIKit:Orientation] <UIWindowScene: 0x10fc08980> (342A55A9-B4D0-4323-931F-1078570F23CF) Scene updated orientation preferences: ( Lr ) -> ( Ll Lr )
+2027-01-01 01:23:44.114 Df xash[27998:165db] [com.apple.UIKit:UIFocus] Deferring focus update to item <_UIInterfaceActionCustomViewRepresentationView: 0x10fc0d310>. No additional info available.
