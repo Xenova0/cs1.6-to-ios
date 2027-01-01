@@ -115,6 +115,7 @@ jobs:
         run: |
           mkdir -p ci-files
           cp out/device/CS16-iOS.ipa ci-files/ 2>/dev/null || true
+          cp out/device/CS16-dSYMs.zip ci-files/ 2>/dev/null || true
           bash scripts/publish_ci_logs.sh device-${{ matrix.runner }} ci-files
 
   simulator:
