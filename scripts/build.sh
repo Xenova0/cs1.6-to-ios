@@ -77,9 +77,13 @@ mkdir -p "$APP"
 log "Building Xash3D FWGS engine ($TARGET)"
 (
 	cd "$XASH"
-	./waf configure --enable-lto "$WAF_TARGET" --sdl2="$SDL_FW" -o "build-$TARGET"
+	# -g is on by default for waf builds. LTO is off so the debug info is kept
+	# in the objects and dsymutil can build xash.dSYM next to the executable:
+	# the iOS crash handler (libbacktrace) reads it to print file and line.
+	./waf configure "$WAF_TARGET" --sdl2="$SDL_FW" -o "build-$TARGET"
 	./waf build -j "$JOBS"
 	./waf install --destdir="$APP"
+	xcrun dsymutil "$APP/xash" -o "$APP/xash.dSYM"
 )
 
 # ---------------------------------------------------------------- cs16-client
@@ -91,6 +95,8 @@ cmake -S "$CS16" -B "$OUT/cs16-build" -G "Unix Makefiles" \
 	-DCMAKE_SYSTEM_PROCESSOR="$ARCH" \
 	-DCMAKE_OSX_DEPLOYMENT_TARGET=12.0 \
 	-DCMAKE_BUILD_TYPE=Release \
+	-DCMAKE_C_FLAGS="-g" \
+	-DCMAKE_CXX_FLAGS="-g" \
 	-DXASH_COMPAT=ON \
 	-DMAINUI_USE_STB=ON \
 	-DCMAKE_INSTALL_PREFIX="$OUT/cs16-install"
@@ -111,6 +117,13 @@ cp "$CS_OUT/dlls/yapb_$LIBARCH.dylib"      "$APP/cstrike/dlls/yapb_ios_$LIBARCH.
 cp "$CS_OUT/dlls/cs_$LIBARCH.dylib"        "$APP/cstrike/dlls/cs_$LIBARCH.dylib"
 cp "$CS_OUT/dlls/cs_$LIBARCH.dylib"        "$APP/cstrike/dlls/cs_ios_$LIBARCH.dylib" # used when started without bots (-dll @cs)
 python3 "$ROOT/scripts/repack_extras.py" "$CS_OUT/extras.pk3" "$APP/cstrike/extras.pk3"
+# dSYMs of the game libraries: their frames show up as addresses in the crash
+# trace, these files turn them into function names and lines.
+mkdir -p "$APP/dSYMs"
+for lib in "$APP/cstrike/dlls/cs_ios_$LIBARCH.dylib" "$APP/cstrike/cl_dlls/client_ios_$LIBARCH.dylib" \
+	"$APP/cstrike/cl_dlls/menu_ios_$LIBARCH.dylib" "$APP/cstrike/dlls/yapb_ios_$LIBARCH.dylib"; do
+	xcrun dsymutil "$lib" -o "$APP/dSYMs/$(basename "$lib").dSYM" || true
+done
 
 # ---------------------------------------------------------------- amx mod x
 # Metamod + AMX Mod X 1.10 (32-bit cells, core + optional modules). Runs after
