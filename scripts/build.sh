@@ -82,8 +82,10 @@ log "Building Xash3D FWGS engine ($TARGET)"
 	# the iOS crash handler (libbacktrace) reads it to print file and line.
 	./waf configure "$WAF_TARGET" --sdl2="$SDL_FW" -o "build-$TARGET"
 	./waf build -j "$JOBS"
-	./waf install --destdir="$APP"
-	xcrun dsymutil "$APP/xash" -o "$APP/xash.dSYM"
+	# --no-strip: the default waf install runs strip(1) on installed binaries, which
+	# removes the debug info before dsymutil can read it (crash trace had no names).
+	./waf install --no-strip --destdir="$APP"
+	xcrun dsymutil "$APP/xash" -o "$APP/xash.dSYM" || log "warning: dsymutil failed for xash; crash frames will show addresses only"
 )
 
 # ---------------------------------------------------------------- cs16-client
