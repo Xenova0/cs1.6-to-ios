@@ -72,20 +72,25 @@ python3 "$ROOT/scripts/apply_patches.py" "$XASH" "$CS16" "$ROOT"
 
 rm -rf "$OUT"
 mkdir -p "$APP"
+# dSYMs stay OUTSIDE the app bundle ($OUT/dSYMs): Sideloadly / AltStore sign
+# every Mach-O inside Payload/CS16.app and fail on the DWARF files of a dSYM
+# (error code -69 / -40). The debug info is also still inside xash and the CS
+# dylibs (-g, not stripped), so the crash handler works without them.
+mkdir -p "$OUT/dSYMs"
 
 # ---------------------------------------------------------------- engine
 log "Building Xash3D FWGS engine ($TARGET)"
 (
 	cd "$XASH"
 	# -g is on by default for waf builds. LTO is off so the debug info is kept
-	# in the objects and dsymutil can build xash.dSYM next to the executable:
+	# in the objects and dsymutil can build xash.dSYM:
 	# the iOS crash handler (libbacktrace) reads it to print file and line.
 	./waf configure "$WAF_TARGET" --sdl2="$SDL_FW" -o "build-$TARGET"
 	./waf build -j "$JOBS"
 	# This waf install does not strip (the run 10 log shows no strip step), so the
 	# -g debug info is still in xash and dsymutil can read it.
 	./waf install --destdir="$APP"
-	xcrun dsymutil "$APP/xash" -o "$APP/xash.dSYM" || log "warning: dsymutil failed for xash; crash frames will show addresses only"
+	xcrun dsymutil "$APP/xash" -o "$OUT/dSYMs/xash.dSYM" || log "warning: dsymutil failed for xash; crash frames will show addresses only"
 )
 
 # ---------------------------------------------------------------- cs16-client
@@ -119,12 +124,11 @@ cp "$CS_OUT/dlls/yapb_$LIBARCH.dylib"      "$APP/cstrike/dlls/yapb_ios_$LIBARCH.
 cp "$CS_OUT/dlls/cs_$LIBARCH.dylib"        "$APP/cstrike/dlls/cs_$LIBARCH.dylib"
 cp "$CS_OUT/dlls/cs_$LIBARCH.dylib"        "$APP/cstrike/dlls/cs_ios_$LIBARCH.dylib" # used when started without bots (-dll @cs)
 python3 "$ROOT/scripts/repack_extras.py" "$CS_OUT/extras.pk3" "$APP/cstrike/extras.pk3"
-# dSYMs of the game libraries: their frames show up as addresses in the crash
-# trace, these files turn them into function names and lines.
-mkdir -p "$APP/dSYMs"
+# dSYMs of the game libraries: used offline on a Mac to symbolic a crash
+# address (atos). They go to $OUT/dSYMs, never into the app bundle.
 for lib in "$APP/cstrike/dlls/cs_ios_$LIBARCH.dylib" "$APP/cstrike/cl_dlls/client_ios_$LIBARCH.dylib" \
 	"$APP/cstrike/cl_dlls/menu_ios_$LIBARCH.dylib" "$APP/cstrike/dlls/yapb_ios_$LIBARCH.dylib"; do
-	xcrun dsymutil "$lib" -o "$APP/dSYMs/$(basename "$lib").dSYM" || true
+	xcrun dsymutil "$lib" -o "$OUT/dSYMs/$(basename "$lib").dSYM" || true
 done
 
 # ---------------------------------------------------------------- amx mod x
@@ -209,6 +213,7 @@ $PB -c "Set :MinimumOSVersion $MIN_IOS" "$APP/Info.plist"
 $PB -c "Add :DTPlatformName string $SDK" "$APP/Info.plist"
 $PB -c "Add :DTPlatformVersion string $SDK_VER" "$APP/Info.plist"
 $PB -c "Add :DTSDKName string $SDK$SDK_VER" "$APP/Info.plist"
+$PB -c "Add :DTSDKVersion string $SDK_VER" "$APP/Info.plist"
 $PB -c "Add :DTSDKBuild string $SDK_BUILD" "$APP/Info.plist"
 $PB -c "Add :DTPlatformBuild string $SDK_BUILD" "$APP/Info.plist"
 $PB -c "Add :DTXcode string $(echo "$XCODE_VER" | awk -F. '{printf "%d%d%d", $1, $2, ($3==""?0:$3)}')" "$APP/Info.plist"
@@ -238,7 +243,6 @@ python3 "$ROOT/scripts/verify_bundle.py" "$APP" "$LIBARCH" "$ARCH"
 log "Ad-hoc signing"
 find "$APP" -type f -name '*.dylib' -print0 | xargs -0 -n1 codesign --force --sign - --timestamp=none
 codesign --force --sign - --timestamp=none "$APP/SDL2.framework"
-find "$APP" -maxdepth 1 -name '*.dSYM' -prune -o -name 'dSYMs' -prune -o -type f -name '*.dylib' -print >/dev/null
 codesign --force --sign - --timestamp=none "$APP"
 codesign --verify --strict --verbose=2 "$APP" || echo "warning: codesign --verify complained"
 
@@ -248,10 +252,21 @@ log "Bundle contents"
 ( cd "$APP" && find . -type f | sort | sed 's/^/  /' | awk 'NR<=200' )
 du -sh "$APP"
 
+# no dSYM may be inside Payload/CS16.app, or Sideloadly cannot sign the app
+if find "$APP" -name '*.dSYM' | grep -q .; then
+	echo "ERROR: dSYM found inside CS16.app; remove it before packaging" >&2
+	exit 1
+fi
+
 if [ "$TARGET" = device ]; then
 	log "Packaging IPA"
 	( cd "$OUT" && rm -f CS16-iOS.ipa && zip -qry CS16-iOS.ipa Payload )
 	ls -la "$OUT/CS16-iOS.ipa"
+	if [ -d "$OUT/dSYMs" ] && [ -n "$(ls -A "$OUT/dSYMs")" ]; then
+		# separate file for offline symbolication; not installed on the phone
+		( cd "$OUT" && rm -f CS16-dSYMs.zip && zip -qry CS16-dSYMs.zip dSYMs )
+		ls -la "$OUT/CS16-dSYMs.zip"
+	fi
 fi
 
 log "Done: $TARGET"
