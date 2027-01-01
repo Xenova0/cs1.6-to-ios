@@ -185,6 +185,14 @@ for lib in "$APP"/cstrike/cl_dlls/*.dylib "$APP"/cstrike/dlls/*.dylib; do
 	install_name_tool -id "@rpath/$(basename "$lib")" "$lib" 2>/dev/null
 done
 
+# dSYMs of Metamod and AMX Mod X (built with -g): crash frames inside these
+# libraries can then be looked up on a Mac. They stay outside the app bundle.
+for lib in "$APP"/cstrike/addons/metamod/dlls/*.dylib "$APP"/cstrike/addons/amxmodx/dlls/*.dylib \
+	"$APP"/cstrike/addons/amxmodx/modules/*.dylib; do
+	[ -f "$lib" ] || continue
+	xcrun dsymutil "$lib" -o "$OUT/dSYMs/$(basename "$lib").dSYM" || true
+done
+
 # SDL2 sits next to the executable, which links it through @rpath = @loader_path
 cp -R "$SDL_FW" "$APP/SDL2.framework"
 rm -rf "$APP/SDL2.framework/Headers" "$APP/SDL2.framework/PrivateHeaders" "$APP/SDL2.framework/Modules"
@@ -213,7 +221,6 @@ $PB -c "Set :MinimumOSVersion $MIN_IOS" "$APP/Info.plist"
 $PB -c "Add :DTPlatformName string $SDK" "$APP/Info.plist"
 $PB -c "Add :DTPlatformVersion string $SDK_VER" "$APP/Info.plist"
 $PB -c "Add :DTSDKName string $SDK$SDK_VER" "$APP/Info.plist"
-$PB -c "Add :DTSDKVersion string $SDK_VER" "$APP/Info.plist"
 $PB -c "Add :DTSDKBuild string $SDK_BUILD" "$APP/Info.plist"
 $PB -c "Add :DTPlatformBuild string $SDK_BUILD" "$APP/Info.plist"
 $PB -c "Add :DTXcode string $(echo "$XCODE_VER" | awk -F. '{printf "%d%d%d", $1, $2, ($3==""?0:$3)}')" "$APP/Info.plist"
