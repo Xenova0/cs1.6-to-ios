@@ -686,6 +686,48 @@ static void PrepareAMXXData( NSString *docs )
 	NSLog( @"AMXX configs, plugins and gamedata ready in %@", docsAMXX );
 }
 
+// Logs of the last run: engine.log (contains the Xash crash trace) and the AMX
+// Mod X daily log files. Shown on the next launch, so a test does not depend
+// on the Files app to get them off the phone.
+static NSArray *LogFileURLs( NSString *docs )
+{
+	NSMutableArray *urls = [NSMutableArray array];
+	NSFileManager *fm = [NSFileManager defaultManager];
+	NSString *engineLog = [docs stringByAppendingPathComponent:@"engine.log"];
+	NSString *logDir = [docs stringByAppendingPathComponent:@"cstrike/addons/amxmodx/logs"];
+
+	if( [fm fileExistsAtPath:engineLog] )
+		[urls addObject:[NSURL fileURLWithPath:engineLog]];
+
+	for( NSString *name in [fm contentsOfDirectoryAtPath:logDir error:nil] )
+	{
+		if( [[name pathExtension] caseInsensitiveCompare:@"log"] == NSOrderedSame )
+			[urls addObject:[NSURL fileURLWithPath:[logDir stringByAppendingPathComponent:name]]];
+	}
+
+	return urls;
+}
+
+static void ShareLogs( NSArray *urls )
+{
+	UIActivityViewController *sheet = [[UIActivityViewController alloc] initWithActivityItems:urls applicationActivities:nil];
+
+	PrepareWindow();
+
+	if( sheet.popoverPresentationController )
+	{
+		sheet.popoverPresentationController.sourceView = g_controller.view;
+		sheet.popoverPresentationController.sourceRect = CGRectMake( g_controller.view.bounds.size.width / 2, g_controller.view.bounds.size.height / 2, 1, 1 );
+	}
+
+	sheet.completionWithItemsHandler = ^( UIActivityType type, BOOL completed, NSArray *items, NSError *error ) { g_dialogDone = YES; };
+
+	g_dialogDone = NO;
+	[g_controller presentViewController:sheet animated:YES completion:nil];
+	RunUntilDone();
+	SettleUI();
+}
+
 static NSArray *ReadExtraArgs( NSString *docs )
 {
 	NSMutableArray *args = [NSMutableArray array];
@@ -739,6 +781,22 @@ void IOS_LaunchDialog( void )
 	}
 
 	PrepareAMXXData( docs );
+
+	// Offer the logs from the last run (crash trace, module load lines)
+	{
+		NSArray *logURLs = LogFileURLs( docs );
+
+		if( [logURLs count] )
+		{
+			ShowAlert( @"Send logs from the last run?",
+				@"engine.log (game log and crash details) and the AMX Mod X logs are on this phone. "
+				@"Tap Share logs to send them, or Start game to play.",
+				@[ @"Start game", @"Share logs" ] );
+
+			if( g_choice == 1 )
+				ShareLogs( logURLs );
+		}
+	}
 
 	if( g_window )
 	{
