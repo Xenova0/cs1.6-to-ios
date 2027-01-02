@@ -69,6 +69,7 @@ fi
 # ---------------------------------------------------------------- patches
 log "Applying iOS port changes"
 python3 "$ROOT/scripts/apply_patches.py" "$XASH" "$CS16" "$ROOT"
+python3 "$ROOT/scripts/shutdown_diag_patches.py" "$XASH"
 
 rm -rf "$OUT"
 mkdir -p "$APP"
@@ -83,7 +84,7 @@ log "Building Xash3D FWGS engine ($TARGET)"
 (
 	cd "$XASH"
 	# -g is on by default for waf builds. LTO is off so the debug info is kept
-	# in the objects and dsymutil can build xash.dSYM:
+	# in the objects and dsymutil can build xash.dSYM next to the executable:
 	# the iOS crash handler (libbacktrace) reads it to print file and line.
 	./waf configure "$WAF_TARGET" --sdl2="$SDL_FW" -o "build-$TARGET"
 	./waf build -j "$JOBS"

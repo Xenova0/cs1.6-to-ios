@@ -28,7 +28,7 @@ file (last full version in run 12, commit 4776b77).
 | Stage | What | Status |
 |---|---|---|
 | 1 | Read the repos; report what is possible, risks, mod needs, plan | DONE (2026-12-30) |
-| 2 | Build the IPA | DONE: CI runs 5-15 build an IPA on `amxx-ios` |
+| 2 | Build the IPA | DONE: CI runs 5-14 build an IPA on `amxx-ios` |
 | 3 | Load Metamod; `meta list` | tested on phone (run 9): Metamod + AMXX load |
 | 4 | AMXX + plugin + `register_native` | `amxx version`, `amx_smoke` OK on phone (run 9) |
 | 5 | Standard modules; `amxx modules` | 11/11 modules running on phone (run 12) |
@@ -219,7 +219,6 @@ Changes:
   "menu dialog"`), so that log does not contain the 0x0 crash. Added finer
   `[SHUTDOWN]` sub-step logs in Host_WriteConfig and SV_Shutdown; the next
   device log will show the exact step. NOT proven fixed.
-
 Run 15 build (run 53259357204, commit ab4ddfe0): IPA job SUCCESS, simulator
 job SUCCESS (SMOKE TEST PASSED, 6/6 checks: launcher, zip import, OpenGL ES,
 CS client library, YaPB bots, map started).
@@ -255,7 +254,63 @@ CS client library, YaPB bots, map started).
   adminslots `Invalid CVAR pointer` gone, quit (no crash; `[SHUTDOWN]` lines),
   and if Quit crashes at 0x0, the last `[SHUTDOWN]` line shows the step.
 
-## Known limits (unchanged)
+## Run 16 (2027-01-02): Quit crash located inside SV_UnloadProgs, crash trace with addresses
+
+Device test of the run 15 IPA (user report):
+
+- Join a map/server: NO crash, the game works. The signed `STRING()` fix and
+  the `sv_visiblemaxplayers` cvar work on the phone.
+- Quit game still shows a crash message (signal 11 at 0x0). Sometimes Quit
+  only delays 4-5 s and then closes. Disconnect from a game also delays 4-5 s.
+
+The attached run 15 `engine.log` (started 08:41.46, stopped 08:41.51):
+
+```
+[SHUTDOWN] Sys_Quit
+Note: Issuing host shutdown due to reason "menu dialog"
+[SHUTDOWN] Host_WriteConfig
+... all Host_WriteConfig sub-steps ...
+[SHUTDOWN] SV_Shutdown
+[SHUTDOWN] SV_UnloadProgs
+Ver: Xash3D FWGS 0.21 ...
+Crash: signal 11 errno 0 with code 2 at 0x0
+ 0..8: error: no debug info in Mach-O executable (make sure to compile with
+       -g; may need to run dsymutil) (-1)
+Stopped with reason "crashed"
+```
+
+This proves the crash is INSIDE `SV_UnloadProgs`: the next step line
+`[SHUTDOWN] SV_ShutdownFilter` never printed. The log has no map load
+(`SV_Initialized()` is false), so `SV_Shutdown` returns early and the crash
+is one of the calls in `SV_UnloadProgs` itself or in the Metamod/AMXX/game
+dll `pfnGameShutdown` call it makes. The crash trace had no addresses:
+libbacktrace `backtrace_full` needs debug info (DWARF/dSYM), it is not in
+the IPA, so it printed an error line per frame.
+
+Changes (run 16):
+
+- NEW `scripts/shutdown_diag_patches.py` (called by `scripts/build.sh` after
+  `apply_patches.py`): `[SHUTDOWN] SV_UnloadProgs: <step>` line before
+  every call in `SV_UnloadProgs` (SV_DeactivateServer, Delta_Shutdown,
+  Cvar_PrepareToUnlink, pfnGameShutdown + after it, SV_KillOperatorCommands,
+  Cvar_UnlinkPendingCvars, Cmd_Unlink, SV_FreeStringPool, Mod_ResetStudioAPI,
+  COM_FreeLibrary, Mem_FreePool, done) and
+  `[SHUTDOWN] SV_DeactivateServer: <step>` lines (enter, not active,
+  pfnServerDeactivate, after it). The next device log shows the exact call
+  that crashes. This is a diagnostic change, NOT a fix.
+- `scripts/shutdown_diag_patches.py`: iOS crash trace now uses libbacktrace
+  `backtrace_simple` (stack walk only, no allocation, no debug info needed)
+  and `dladdr` for every PC: `<pc> (<library>+0x<offset>)`. This works
+  without dSYMs: offsets are resolved with `CS16-dSYMs.zip` on a Mac. It
+  also prints the fault PC and LR from the signal context:
+  `Crash address: pc=<p> (<lib>+0x<off>) lr=<p> (<lib>+0x<off>)`. When the
+  CPU jumps to 0, the LR is the call site. `backtrace_full` also can take
+  seconds in the signal handler, so this may also shorten the crash delay.
+- The 4-5 s delay on disconnect / clean quit is not located yet. The new
+  shutdown step lines show where shutdown stops; if there is no crash, send
+  the log after a disconnect and after a quit.
+
+Known limits (unchanged)
 
 - hamsandwich and mysql are not built (hamsandwich needs executable memory; iOS
   does not allow it without JIT).
@@ -270,11 +325,14 @@ CS client library, YaPB bots, map started).
 
 ## Next step
 
-1. User tests the run 15 IPA on the iPhone (see the chat message test steps).
+1. User tests the run 16 IPA on the iPhone.
 2. Read `engine.log` from **Share logs**:
-   - join a map/server: confirm no signal 10, `[AMXX-DBG] MapChange ...
-     mapname=-690415964 ... text 'cs_assault'` and `Mapchange to cs_assault`,
-   - adminslots: no `Invalid CVAR pointer` / `sv_visiblemaxplayers` warning,
-   - Quit game: if it crashes at 0x0, send the last `[SHUTDOWN]` line;
-     if it closes cleanly, all `[SHUTDOWN]` lines are present.
-3. Fix the confirmed Quit cause (do not guess). Then stage 6/7 (hamsandwich, ZP).
+   - Quit game: the last `[SHUTDOWN] SV_UnloadProgs: <step>` line names the
+     call that crashes; `Crash address: pc=... lr=...` and the
+     `library+0xoffset` frames are resolved with `CS16-dSYMs.zip`.
+   - Disconnect from a game and Quit when there is no crash: keep the log to
+     find the 4-5 s delay (last shutdown step, or before `[SHUTDOWN]
+     Sys_Quit`).
+   - Join a map/server to confirm it still works.
+3. Fix the call named by the log (do not guess). Then stage 6/7
+   (hamsandwich, ZP).
