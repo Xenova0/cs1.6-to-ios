@@ -28,7 +28,7 @@ file (last full version in run 12, commit 4776b77).
 | Stage | What | Status |
 |---|---|---|
 | 1 | Read the repos; report what is possible, risks, mod needs, plan | DONE (2026-12-30) |
-| 2 | Build the IPA | DONE: CI runs 5-14 build an IPA on `amxx-ios` |
+| 2 | Build the IPA | DONE: CI runs 5-15 build an IPA on `amxx-ios` |
 | 3 | Load Metamod; `meta list` | tested on phone (run 9): Metamod + AMXX load |
 | 4 | AMXX + plugin + `register_native` | `amxx version`, `amx_smoke` OK on phone (run 9) |
 | 5 | Standard modules; `amxx modules` | 11/11 modules running on phone (run 12) |
@@ -219,7 +219,41 @@ Changes:
   "menu dialog"`), so that log does not contain the 0x0 crash. Added finer
   `[SHUTDOWN]` sub-step logs in Host_WriteConfig and SV_Shutdown; the next
   device log will show the exact step. NOT proven fixed.
-- Build result: pending (fill in after the run 15 CI finishes).
+
+Run 15 build (run 53259357204, commit ab4ddfe0): IPA job SUCCESS, simulator
+job SUCCESS (SMOKE TEST PASSED, 6/6 checks: launcher, zip import, OpenGL ES,
+CS client library, YaPB bots, map started).
+
+- `build-device.log` has all new patch lines:
+  `cs16-client util.h: signed STRING() offset on 64-bit`,
+  `engine: sv_visiblemaxplayers cvar for AMXX standard plugins`,
+  `engine: register sv_visiblemaxplayers`,
+  `crash handler: exit directly on iOS after a crash (no second shutdown crash)`,
+  `engine: log Host_WriteConfig sub-steps on iOS`,
+  `engine: log SV_DeactivateServer and CL_Drop steps on iOS`.
+- HLSDK patch ran before AMXX compile and logged:
+  `deps/hlsdk/dlls/util.h: STRING() now casts the offset with (int)`,
+  the dmc/ricochet copies and `animation.cpp` `ALLOC_STRING()` uses,
+  `AMXX: no unsigned pStringBase additions left`,
+  `HLSDK dlls: no unsigned pStringBase additions left`,
+  `HLSDK engine: no unsigned pStringBase additions left`,
+  `HLSDK STRING() 64-bit patch done.`
+  Bundle check: `Bundle looks good.`, `valid on disk`.
+- Simulator `3-engine.log`: `[DBG] mapname offset=-70469932 (0xfbccb6d4)
+  base=0x10bc6a028 text 'tr_1'` and `[DBG] SV_SpawnEntities: done tr_1`.
+- Run 15 IPA (NOT tested on a phone yet):
+  `runs/15-53259357204/device-macos-15-intel/CS16-iOS.ipa`,
+  https://raw.githubusercontent.com/Xenova0/cs1.6-to-ios/ci-logs/runs/15-53259357204/device-macos-15-intel/CS16-iOS.ipa
+  size 13,930,234 bytes, sha256
+  f6e40bb819721cd27c3917d07adf90701ad7bf4b9288de5b147e9b9f1dbbe69f.
+  Zip checked: 1174 entries, NO `.dSYM` entry inside `Payload/CS16.app`.
+- Run 15 dSYMs: `CS16-dSYMs.zip`, 8,413,461 bytes, sha256
+  8eb2e2c20d765ee3bda1d4be242869932370328efeb9984b7a9627859001f04f,
+  18 dSYMs (engine, CS libraries, Metamod, AMXX core and 11 modules).
+- Device test pending: join a map/server (no signal 10, log has
+  `[AMXX-DBG] MapChange ... text 'cs_assault'` and `Mapchange to cs_assault`),
+  adminslots `Invalid CVAR pointer` gone, quit (no crash; `[SHUTDOWN]` lines),
+  and if Quit crashes at 0x0, the last `[SHUTDOWN]` line shows the step.
 
 ## Known limits (unchanged)
 
@@ -236,12 +270,11 @@ Changes:
 
 ## Next step
 
-1. User tests the run 14 IPA on the iPhone (see the chat message test steps).
+1. User tests the run 15 IPA on the iPhone (see the chat message test steps).
 2. Read `engine.log` from **Share logs**:
-   - `[SHUTDOWN]` lines for the Quit game path,
-   - crash trace frames `library+0xoffset` and map them with the dSYMs zip
-     (`atos -o <dSYM>/Contents/Resources/DWARF/<lib> -l 0x0 <offset>` on a Mac),
-   - `[DBG] mapname ...` and `[AMXX-DBG] MapChange ...` lines,
-   - `[AMXX-DBG] ClientConnect/ClientPutInServer/UserInfoChanged` lines before
-     a join crash.
-3. Fix the confirmed cause (do not guess). Then stage 6/7 (hamsandwich, ZP).
+   - join a map/server: confirm no signal 10, `[AMXX-DBG] MapChange ...
+     mapname=-690415964 ... text 'cs_assault'` and `Mapchange to cs_assault`,
+   - adminslots: no `Invalid CVAR pointer` / `sv_visiblemaxplayers` warning,
+   - Quit game: if it crashes at 0x0, send the last `[SHUTDOWN]` line;
+     if it closes cleanly, all `[SHUTDOWN]` lines are present.
+3. Fix the confirmed Quit cause (do not guess). Then stage 6/7 (hamsandwich, ZP).
