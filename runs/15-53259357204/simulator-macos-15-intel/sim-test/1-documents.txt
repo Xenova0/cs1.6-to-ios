@@ -1,0 +1,4 @@
+total 8
+drwxr-xr-x  3 runner  staff   96 Jan  2 06:31 .
+drwxr-xr-x@ 7 runner  staff  224 Jan  2 06:30 ..
+-rw-r--r--@ 1 runner  staff  662 Jan  2 06:31 HOW TO ADD GAME FILES.txt

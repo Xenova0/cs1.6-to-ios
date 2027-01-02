@@ -1,0 +1,135 @@
+total 64
+drwxr-xr-x  7 runner  staff    224 Jan  2 06:34 .
+drwxr-xr-x@ 8 runner  staff    256 Jan  2 06:34 ..
+-rw-r--r--  1 runner  staff      7 Jan  2 06:33 commandline.txt
+drwxr-xr-x  9 runner  staff    288 Jan  2 06:34 cstrike
+-rw-r--r--  1 runner  staff  22791 Jan  2 06:34 engine.log
+-rw-r--r--@ 1 runner  staff    662 Jan  2 06:31 HOW TO ADD GAME FILES.txt
+drwxr-xr-x  3 runner  staff     96 Jan  2 06:34 valve
+
+/Users/runner/Library/Developer/CoreSimulator/Devices/0F5FEA1C-C2EC-49D7-A3B5-EE4669092680/data/Containers/Data/Application/CE94A7D0-9FEA-4D7F-B063-9A2BBCB24E3E/Documents/cstrike:
+total 48
+drwxr-xr-x   9 runner  staff    288 Jan  2 06:34 .
+drwxr-xr-x   7 runner  staff    224 Jan  2 06:34 ..
+drwxr-xr-x  11 runner  staff    352 Jan  2 06:34 .fontcache
+-rw-r--r--   1 runner  staff     16 Jan  2 06:34 .xash_id
+drwxr-xr-x   4 runner  staff    128 Jan  2 06:34 addons
+-rw-r--r--   1 runner  staff  11900 Jan  2 06:34 delta.lst
+-rw-r--r--   1 runner  staff    149 Jan  2 06:34 liblist.gam
+drwxr-xr-x   4 runner  staff    128 Jan  2 06:34 media
+-rw-r--r--   1 runner  staff     10 Jan  2 06:34 valve.rc
+
+/Users/runner/Library/Developer/CoreSimulator/Devices/0F5FEA1C-C2EC-49D7-A3B5-EE4669092680/data/Containers/Data/Application/CE94A7D0-9FEA-4D7F-B063-9A2BBCB24E3E/Documents/cstrike/.fontcache:
+total 52512
+drwxr-xr-x  11 runner  staff      352 Jan  2 06:34 .
+drwxr-xr-x   9 runner  staff      288 Jan  2 06:34 ..
+-rw-r--r--   1 runner  staff  2111490 Jan  2 06:34 Tahoma_28_500_o1_stb_font.bmp
+-rw-r--r--   1 runner  staff   538626 Jan  2 06:34 Trebuchet MS_18_500_stb_font.bmp
+-rw-r--r--   1 runner  staff  1062914 Jan  2 06:34 Trebuchet MS_25_500_stb_font.bmp
+-rw-r--r--   1 runner  staff  2111490 Jan  2 06:34 Trebuchet MS_31_500_stb_font.bmp
+-rw-r--r--   1 runner  staff  2111490 Jan  2 06:34 Trebuchet MS_40_1000_stb_font.bmp
+-rw-r--r--   1 runner  staff  8402946 Jan  2 06:34 Trebuchet MS_40_500_g122.00_stb_font.bmp
+-rw-r--r--   1 runner  staff  4208642 Jan  2 06:34 Trebuchet MS_40_500_g31.25_stb_font.bmp
+-rw-r--r--   1 runner  staff  2111490 Jan  2 06:34 Trebuchet MS_40_500_stb_font.bmp
+-rw-r--r--   1 runner  staff  4208642 Jan  2 06:34 Trebuchet MS_62_500_stb_font.bmp
+
+/Users/runner/Library/Developer/CoreSimulator/Devices/0F5FEA1C-C2EC-49D7-A3B5-EE4669092680/data/Containers/Data/Application/CE94A7D0-9FEA-4D7F-B063-9A2BBCB24E3E/Documents/cstrike/addons:
+total 0
+drwxr-xr-x  4 runner  staff  128 Jan  2 06:34 .
+drwxr-xr-x  9 runner  staff  288 Jan  2 06:34 ..
+drwxr-xr-x  6 runner  staff  192 Jan  2 06:34 amxmodx
+drwxr-xr-x  4 runner  staff  128 Jan  2 06:34 yapb
+
+/Users/runner/Library/Developer/CoreSimulator/Devices/0F5FEA1C-C2EC-49D7-A3B5-EE4669092680/data/Containers/Data/Application/CE94A7D0-9FEA-4D7F-B063-9A2BBCB24E3E/Documents/cstrike/addons/amxmodx:
+total 0
+drwxr-xr-x  6 runner  staff  192 Jan  2 06:34 .
+drwxr-xr-x  4 runner  staff  128 Jan  2 06:34 ..
+drwxr-xr-x  7 runner  staff  224 Jan  2 06:34 configs
+drwxr-xr-x  2 runner  staff   64 Jan  2 06:34 data
+drwxr-xr-x  2 runner  staff   64 Jan  2 06:34 logs
+drwxr-xr-x  2 runner  staff   64 Jan  2 06:34 plugins
+
+/Users/runner/Library/Developer/CoreSimulator/Devices/0F5FEA1C-C2EC-49D7-A3B5-EE4669092680/data/Containers/Data/Application/CE94A7D0-9FEA-4D7F-B063-9A2BBCB24E3E/Documents/cstrike/addons/amxmodx/configs:
+total 48
+drwxr-xr-x  7 runner  staff   224 Jan  2 06:34 .
+drwxr-xr-x  6 runner  staff   192 Jan  2 06:34 ..
+-rw-r--r--  1 runner  staff  5368 Jan  2 06:25 amxx.cfg
+-rw-r--r--  1 runner  staff  1244 Jan  2 06:25 core.ini
+-rw-r--r--  1 runner  staff   341 Jan  2 06:25 modules.ini
+-rw-r--r--  1 runner  staff   263 Jan  2 06:25 plugins.ini
+-rw-r--r--  1 runner  staff  1903 Jan  2 06:25 users.ini
+
+/Users/runner/Library/Developer/CoreSimulator/Devices/0F5FEA1C-C2EC-49D7-A3B5-EE4669092680/data/Containers/Data/Application/CE94A7D0-9FEA-4D7F-B063-9A2BBCB24E3E/Documents/cstrike/addons/amxmodx/data:
+total 0
+drwxr-xr-x  2 runner  staff   64 Jan  2 06:34 .
+drwxr-xr-x  6 runner  staff  192 Jan  2 06:34 ..
+
+/Users/runner/Library/Developer/CoreSimulator/Devices/0F5FEA1C-C2EC-49D7-A3B5-EE4669092680/data/Containers/Data/Application/CE94A7D0-9FEA-4D7F-B063-9A2BBCB24E3E/Documents/cstrike/addons/amxmodx/logs:
+total 0
+drwxr-xr-x  2 runner  staff   64 Jan  2 06:34 .
+drwxr-xr-x  6 runner  staff  192 Jan  2 06:34 ..
+
+/Users/runner/Library/Developer/CoreSimulator/Devices/0F5FEA1C-C2EC-49D7-A3B5-EE4669092680/data/Containers/Data/Application/CE94A7D0-9FEA-4D7F-B063-9A2BBCB24E3E/Documents/cstrike/addons/amxmodx/plugins:
+total 0
+drwxr-xr-x  2 runner  staff   64 Jan  2 06:34 .
+drwxr-xr-x  6 runner  staff  192 Jan  2 06:34 ..
+
+/Users/runner/Library/Developer/CoreSimulator/Devices/0F5FEA1C-C2EC-49D7-A3B5-EE4669092680/data/Containers/Data/Application/CE94A7D0-9FEA-4D7F-B063-9A2BBCB24E3E/Documents/cstrike/addons/yapb:
+total 0
+drwxr-xr-x  4 runner  staff  128 Jan  2 06:34 .
+drwxr-xr-x  4 runner  staff  128 Jan  2 06:34 ..
+drwxr-xr-x  3 runner  staff   96 Jan  2 06:34 conf
+drwxr-xr-x  6 runner  staff  192 Jan  2 06:34 data
+
+/Users/runner/Library/Developer/CoreSimulator/Devices/0F5FEA1C-C2EC-49D7-A3B5-EE4669092680/data/Containers/Data/Application/CE94A7D0-9FEA-4D7F-B063-9A2BBCB24E3E/Documents/cstrike/addons/yapb/conf:
+total 0
+drwxr-xr-x  3 runner  staff   96 Jan  2 06:34 .
+drwxr-xr-x  4 runner  staff  128 Jan  2 06:34 ..
+drwxr-xr-x  2 runner  staff   64 Jan  2 06:34 lang
+
+/Users/runner/Library/Developer/CoreSimulator/Devices/0F5FEA1C-C2EC-49D7-A3B5-EE4669092680/data/Containers/Data/Application/CE94A7D0-9FEA-4D7F-B063-9A2BBCB24E3E/Documents/cstrike/addons/yapb/conf/lang:
+total 0
+drwxr-xr-x  2 runner  staff  64 Jan  2 06:34 .
+drwxr-xr-x  3 runner  staff  96 Jan  2 06:34 ..
+
+/Users/runner/Library/Developer/CoreSimulator/Devices/0F5FEA1C-C2EC-49D7-A3B5-EE4669092680/data/Containers/Data/Application/CE94A7D0-9FEA-4D7F-B063-9A2BBCB24E3E/Documents/cstrike/addons/yapb/data:
+total 0
+drwxr-xr-x  6 runner  staff  192 Jan  2 06:34 .
+drwxr-xr-x  4 runner  staff  128 Jan  2 06:34 ..
+drwxr-xr-x  2 runner  staff   64 Jan  2 06:34 graph
+drwxr-xr-x  2 runner  staff   64 Jan  2 06:34 logs
+drwxr-xr-x  2 runner  staff   64 Jan  2 06:34 pwf
+drwxr-xr-x  2 runner  staff   64 Jan  2 06:34 train
+
+/Users/runner/Library/Developer/CoreSimulator/Devices/0F5FEA1C-C2EC-49D7-A3B5-EE4669092680/data/Containers/Data/Application/CE94A7D0-9FEA-4D7F-B063-9A2BBCB24E3E/Documents/cstrike/addons/yapb/data/graph:
+total 0
+drwxr-xr-x  2 runner  staff   64 Jan  2 06:34 .
+drwxr-xr-x  6 runner  staff  192 Jan  2 06:34 ..
+
+/Users/runner/Library/Developer/CoreSimulator/Devices/0F5FEA1C-C2EC-49D7-A3B5-EE4669092680/data/Containers/Data/Application/CE94A7D0-9FEA-4D7F-B063-9A2BBCB24E3E/Documents/cstrike/addons/yapb/data/logs:
+total 0
+drwxr-xr-x  2 runner  staff   64 Jan  2 06:34 .
+drwxr-xr-x  6 runner  staff  192 Jan  2 06:34 ..
+
+/Users/runner/Library/Developer/CoreSimulator/Devices/0F5FEA1C-C2EC-49D7-A3B5-EE4669092680/data/Containers/Data/Application/CE94A7D0-9FEA-4D7F-B063-9A2BBCB24E3E/Documents/cstrike/addons/yapb/data/pwf:
+total 0
+drwxr-xr-x  2 runner  staff   64 Jan  2 06:34 .
+drwxr-xr-x  6 runner  staff  192 Jan  2 06:34 ..
+
+/Users/runner/Library/Developer/CoreSimulator/Devices/0F5FEA1C-C2EC-49D7-A3B5-EE4669092680/data/Containers/Data/Application/CE94A7D0-9FEA-4D7F-B063-9A2BBCB24E3E/Documents/cstrike/addons/yapb/data/train:
+total 0
+drwxr-xr-x  2 runner  staff   64 Jan  2 06:34 .
+drwxr-xr-x  6 runner  staff  192 Jan  2 06:34 ..
+
+/Users/runner/Library/Developer/CoreSimulator/Devices/0F5FEA1C-C2EC-49D7-A3B5-EE4669092680/data/Containers/Data/Application/CE94A7D0-9FEA-4D7F-B063-9A2BBCB24E3E/Documents/cstrike/media:
+total 16
+drwxr-xr-x  4 runner  staff  128 Jan  2 06:34 .
+drwxr-xr-x  9 runner  staff  288 Jan  2 06:34 ..
+-rw-r--r--  1 runner  staff  428 Jan  2 06:34 cdaudio.txt
+-rw-r--r--  1 runner  staff   33 Jan  2 06:34 StartupVids.txt
+
+/Users/runner/Library/Developer/CoreSimulator/Devices/0F5FEA1C-C2EC-49D7-A3B5-EE4669092680/data/Containers/Data/Application/CE94A7D0-9FEA-4D7F-B063-9A2BBCB24E3E/Documents/valve:
+total 40
+drwxr-xr-x  3 runner  staff     96 Jan  2 06:34 .
+drwxr-xr-x  7 runner  staff    224 Jan  2 06:34 ..
+-rw-r--r--  1 runner  staff  17208 Jan  2 06:34 gfx.wad
