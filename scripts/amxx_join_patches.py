@@ -12,13 +12,21 @@ Applied to the AMX Mod X 1.10 tree after amxx_ios_patches.py (idempotent):
     bot join in ClientUserInfoChanged) to engine.log, so the last step is
     known when a join crashes.
 
-64-bit note (checked, no wrong cast found): Xash3D on 64-bit returns signed
-32-bit string_t offsets (SV_MakeString: (int)(ptr - pStringBase), else
-SV_AllocString). Metamod's STRING() macro casts the offset to int, AMX Mod X
-uses that macro, and ReGameDLL's QString uses int when XASH_64BIT is set
-(cs16-client builds ReGameDLL with -DXASH_64BIT via XASH_COMPAT). The globalvars
-layout in metamod-fwgs, the HLSDK/metamod-hl1 headers and Xash progdefs.h is the
-same (mapname is string_t, pStringBase follows maxEntities).
+64-bit note (CORRECTED after the run 14 device log): Xash3D on 64-bit
+returns signed 32-bit string_t offsets (SV_MakeString: (int)(ptr - pStringBase),
+else SV_AllocString), and they can be NEGATIVE. The earlier note that "no wrong
+cast was found" was wrong: the AMXX build uses alliedmodders/hlsdk, whose
+dlls/util.h has
+    #define STRING(offset) ((const char *)(gpGlobals->pStringBase + (unsigned int)(offset)))
+Casting -690415964 (0xd6d916a4) to unsigned int zero-extends it, so AMXX got
+0x12eb9c028 + 0xd6d916a4 = 0x20592d6cc (garbage) instead of
+0x12eb9c028 - 0x2926e95c = 0x10592d6cc. That made the map name garbage and crash
+at join. scripts/amxx_string_patch.py now changes the macro to (int)(offset)
+in the build (core and all modules include that header through meta_api.h ->
+sdk_util.h -> <util.h>) and fails the build if the patch does not apply.
+Metamod's own util.h already uses int; ReGameDLL's QString uses int when
+XASH_64BIT is set; Xash's own string_t is int. The globalvars_t layout in
+metamod-fwgs, the HLSDK/metamod-hl1 headers and Xash progdefs.h matches.
 
 usage: amxx_join_patches.py <amxmodx source dir>
 """
