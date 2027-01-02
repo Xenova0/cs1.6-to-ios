@@ -102,6 +102,10 @@ HLSDK="${HLSDK_DIR:-$REPO/../hlsdk}"
 for d in "$MM_HEADERS/metamod" "$HLSDK/dlls" "$HLSDK/public"; do
 	[ -d "$d" ] || { echo "ERROR: missing header dir $d (set METAMOD_HEADERS / HLSDK_DIR)" >&2; exit 1; }
 done
+# HLSDK util.h STRING() must use a signed offset on 64-bit Xash3D (negative
+# string pool offsets). The patch script exits non-zero if it cannot apply, so
+# a missing/upstream-changed header stops the build here.
+python3 "$REPO/scripts/amxx_string_patch.py" "$HLSDK" "$AMXX_SRC"
 
 # -DNDEBUG: the AMXX asserts assume sizeof(cell) == sizeof(void *)
 # -g: debug info stays in the dylibs (not stripped); scripts/build.sh copies it
