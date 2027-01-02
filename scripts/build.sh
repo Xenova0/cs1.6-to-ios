@@ -69,6 +69,7 @@ fi
 # ---------------------------------------------------------------- patches
 log "Applying iOS port changes"
 python3 "$ROOT/scripts/apply_patches.py" "$XASH" "$CS16" "$ROOT"
+python3 "$ROOT/scripts/ios_ui_patches.py" "$XASH" "$CS16"
 python3 "$ROOT/scripts/shutdown_diag_patches.py" "$XASH"
 
 rm -rf "$OUT"
@@ -210,6 +211,15 @@ fi
 # Info.plist, icons
 cp "$ROOT/ios/Info.plist" "$APP/Info.plist"
 cp "$ROOT"/ios/icons/*.png "$APP/"
+# Opening intro video, played once by the launcher (full screen, aspect fit).
+# The upload lives at the repo root as KiLiPRO-intro.MP4; the app uses a lowercase name.
+INTRO="$ROOT/KiLiPRO-intro.MP4"
+[ -f "$INTRO" ] || INTRO="$ROOT/ios/KiLiPRO-intro.mp4"
+if [ -f "$INTRO" ]; then
+	cp "$INTRO" "$APP/KiLiPRO-intro.mp4"
+else
+	echo "warning: intro video not found, the app starts without it" >&2
+fi
 PB=/usr/libexec/PlistBuddy
 SDK_VER="$(xcrun --sdk "$SDK" --show-sdk-version)"
 SDK_BUILD="$(xcrun --sdk "$SDK" --show-sdk-build-version)"
