@@ -310,6 +310,28 @@ Changes (run 16):
   shutdown step lines show where shutdown stops; if there is no crash, send
   the log after a disconnect and after a quit.
 
+Run 16 build attempt 1 (run 53276007725): all 5 new patch lines applied, but
+engine compile failed at `crash_posix.c`: `<ucontext.h>` on iOS needs
+`_XOPEN_SOURCE`. Fixed: the script defines `_XOPEN_SOURCE 700` before
+`<ucontext.h>`. Rebuilt as run 17.
+
+Run 16 build attempt 2 (run 53276715790, commit ba5a2c7): IPA job SUCCESS,
+simulator job SUCCESS. `build-device.log` has all 5 new patch lines and
+`Bundle looks good.`, `valid on disk`.
+
+- Run 16 IPA (NOT tested on a phone yet):
+  `runs/17-53276715790/device-macos-15-intel/CS16-iOS.ipa`,
+  https://raw.githubusercontent.com/Xenova0/cs1.6-to-ios/ci-logs/runs/17-53276715790/device-macos-15-intel/CS16-iOS.ipa
+  size 13,908,649 bytes, sha256
+  0f4a6a94cdf1756c0ca996f56d2b81a9a84245afab081c45ff8b438b104c1b7d.
+  Zip checked: 1174 entries, NO `.dSYM` entry inside `Payload/CS16.app`.
+- Run 16 dSYMs: `CS16-dSYMs.zip`, 8,353,090 bytes, sha256
+  592d1a54e34a5dcf5d565ada062997a2e8e2e199710eb4ff5ab41ee9d00d4acf,
+  18 dSYMs.
+- Device test pending: Quit game (crash trace with addresses + last
+  `[SHUTDOWN] SV_UnloadProgs: <step>` line), Disconnect (log for the 4-5 s
+  delay), join a map/server (still works).
+
 Known limits (unchanged)
 
 - hamsandwich and mysql are not built (hamsandwich needs executable memory; iOS
@@ -325,7 +347,7 @@ Known limits (unchanged)
 
 ## Next step
 
-1. User tests the run 16 IPA on the iPhone.
+1. User tests the run 16 IPA (CI run 17, URL above) on the iPhone.
 2. Read `engine.log` from **Share logs**:
    - Quit game: the last `[SHUTDOWN] SV_UnloadProgs: <step>` line names the
      call that crashes; `Crash address: pc=... lr=...` and the
