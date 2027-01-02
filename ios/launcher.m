@@ -32,6 +32,7 @@
 
 #import <UIKit/UIKit.h>
 #import <AVFoundation/AVFoundation.h>
+#import <QuartzCore/QuartzCore.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -45,6 +46,7 @@ static UIWindow *g_window;
 static UIViewController *g_controller;
 static UIAlertController *g_progressAlert;
 static volatile BOOL g_dialogDone;
+static volatile BOOL g_introDone;
 static int g_choice;
 static NSMutableSet *g_failedZips;
 
@@ -325,6 +327,122 @@ static void RunUntilDone( void )
 static void SettleUI( void )
 {
 	[[NSRunLoop currentRunLoop] runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.5]];
+}
+
+/*
+=============================================================================
+
+	OPENING ANIMATION
+
+=============================================================================
+*/
+@interface CS16IntroTarget : NSObject
+- (void)skip:(id)sender;
+- (void)playEnded:(NSNotification *)note;
+@end
+
+@implementation CS16IntroTarget
+
+- (void)skip:(id)sender
+{
+	g_introDone = YES;
+}
+
+- (void)playEnded:(NSNotification *)note
+{
+	g_introDone = YES;
+}
+
+@end
+
+// Plays the opening video once per launch: full screen, aspect fit on black.
+// Tap skips. Any error drops the video at once so the game starts normally.
+static void PlayIntro( void )
+{
+	static BOOL played = NO;
+	NSURL *url;
+	AVPlayer *player;
+	AVPlayerItem *item;
+	AVPlayerLayer *layer;
+	UIButton *skip;
+	CS16IntroTarget *target;
+	NSDate *deadline;
+
+	if( played )
+		return;
+
+	played = YES;
+
+	url = [[NSBundle mainBundle] URLForResource:@"KiLiPRO-intro" withExtension:@"mp4"];
+
+	if( !url )
+		url = [[NSBundle mainBundle] URLForResource:@"KiLiPRO-intro" withExtension:@"MP4"];
+
+	if( !url )
+	{
+		NSLog( @"Intro video not found in the app bundle, starting the game" );
+		return;
+	}
+
+	@try
+	{
+		item = [AVPlayerItem playerItemWithURL:url];
+		player = [AVPlayer playerWithPlayerItem:item];
+
+		PrepareWindow();
+		g_controller.view.backgroundColor = [UIColor blackColor];
+
+		layer = [AVPlayerLayer playerLayerWithPlayer:player];
+		layer.videoGravity = AVLayerVideoGravityResizeAspect;
+		layer.frame = g_controller.view.bounds;
+		layer.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+		[g_controller.view.layer addSublayer:layer];
+
+		// transparent button over the whole video: any tap skips it
+		target = [[CS16IntroTarget alloc] init];
+		skip = [UIButton buttonWithType:UIButtonTypeCustom];
+		skip.frame = g_controller.view.bounds;
+		skip.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+		skip.backgroundColor = [UIColor clearColor];
+		[skip addTarget:target action:@selector( skip: ) forControlEvents:UIControlEventTouchUpInside];
+		[g_controller.view addSubview:skip];
+
+		[[NSNotificationCenter defaultCenter] addObserver:target
+			selector:@selector( playEnded: ) name:AVPlayerItemDidPlayToEndTimeNotification object:item];
+		[[NSNotificationCenter defaultCenter] addObserver:target
+			selector:@selector( playEnded: ) name:AVPlayerItemFailedToPlayToEndTimeNotification object:item];
+
+		g_introDone = NO;
+		[player play];
+
+		// the video is short; do not wait forever if it cannot play
+		deadline = [NSDate dateWithTimeIntervalSinceNow:10.0];
+
+		while( !g_introDone && [deadline timeIntervalSinceNow] > 0.0 )
+		{
+			[[NSRunLoop currentRunLoop] runMode:NSDefaultRunLoopMode beforeDate:[NSDate dateWithTimeIntervalSinceNow:0.05]];
+
+			if( item.status == AVPlayerItemStatusFailed )
+				break;
+		}
+
+		[player pause];
+		[[NSNotificationCenter defaultCenter] removeObserver:target];
+		[skip removeFromSuperview];
+		[layer removeFromSuperlayer];
+	}
+	@catch( NSException *exception )
+	{
+		NSLog( @"Intro video failed: %@, starting the game", exception );
+	}
+
+	// No closing animation: drop the video window at once.
+	if( g_window )
+	{
+		g_window.hidden = YES;
+		g_window = nil;
+		g_controller = nil;
+	}
 }
 
 static void ShowAlert( NSString *title, NSString *message, NSArray *buttons )
@@ -763,6 +881,9 @@ void IOS_LaunchDialog( void )
 	[[NSFileManager defaultManager] changeCurrentDirectoryPath:docs];
 
 	WriteHelpFile( docs );
+
+	// opening animation: once per launch, tap to skip, never blocks the game
+	PlayIntro();
 
 	while( 1 )
 	{
