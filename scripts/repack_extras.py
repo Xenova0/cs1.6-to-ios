@@ -6,13 +6,15 @@ menu splash artwork).
 Players already have those files in their own cstrike/valve folders, and this
 project publishes builds that should only contain open-source parts.
 Touch layouts, configs, menu buttons and titles, and YaPB data are kept.
+The extra touch layout presets (touch_presets/) are left out too: only the
+default layout and the player's own touch.cfg stay.
 
 usage: repack_extras.py <extras.pk3 in> <extras.pk3 out>
 """
 import sys
 import zipfile
 
-DROP_PREFIXES = ('sound/', 'maps/', 'media/')
+DROP_PREFIXES = ('sound/', 'maps/', 'media/', 'touch_presets/')
 DROP_FILES = {'BotChatter.db', 'BotProfile.db', 'gfx/shell/splash.bmp'}  # splash.bmp: game artwork
 
 src, dst = sys.argv[1], sys.argv[2]
