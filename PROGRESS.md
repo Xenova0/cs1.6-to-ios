@@ -121,7 +121,10 @@ Phone test of run 12 with 11/11 modules running:
    - `globalvars_t` layout matches in Xash `progdefs.h`, metamod-fwgs and the
      HLSDK / metamod-hl1 headers (same fields, `pStringBase` after
      `maxEntities`).
-   - No wrong cast found. Added diagnostics instead:
+   - This note was WRONG (corrected in run 15): the AMXX build uses
+     alliedmodders/hlsdk, whose `dlls/util.h` STRING() casts with
+     `(unsigned int)`, so negative offsets become huge positive ones. See run
+     15 below. Diagnostics added here:
      `scripts/apply_patches.py` logs `[DBG] mapname offset=<n> (0x<n>) base=<p>
      text '<map>'` in `SV_SpawnEntities`; `scripts/amxx_join_patches.py` logs
      `[AMXX-DBG] MapChange: gpGlobals=<p> pStringBase=<p> mapname=<n>
@@ -170,6 +173,53 @@ it correctly (the x86_64 simulator does not run AMX Mod X).
   game" closes the app without a crash (check `[SHUTDOWN]` lines in
   `engine.log`), crash frames show `library+0xoffset`, `[AMXX-DBG] MapChange`
   and join lines appear, random join crash still needs the new crash trace.
+
+## Run 15 (2027-01-02): signed STRING() fix, adminslots cvar, crash exit
+
+Run 14 device log proved the join crash root cause:
+
+```
+[DBG] mapname offset=-690415964 (0xd6d916a4) base=0x12eb9c028 text 'cs_assault'
+[AMXX-DBG] MapChange: gpGlobals=0x105783470 pStringBase=0x12eb9c028
+  mapname=-690415964 (0xd6d916a4) ptr=0x20592d6cc text '?ki?)%????'
+```
+
+Correct pointer: `0x12eb9c028 + (int)0xd6d916a4 = 0x10592d6cc`; AMXX computed
+`0x12eb9c028 + 0xd6d916a4 = 0x20592d6cc` (garbage) because the AMXX build
+uses alliedmodders/hlsdk `dlls/util.h`:
+
+```
+#define STRING(offset) ((const char *)(gpGlobals->pStringBase + (unsigned int)(offset)))
+```
+
+string_t is unsigned in the HLSDK, but Xash3D 64-bit string pool offsets are
+signed 32-bit and can be negative (SV_MakeString returns `(int)(ptr - base)`).
+
+Changes:
+
+- NEW `scripts/amxx_string_patch.py`: changes the HLSDK `STRING()` macro to
+  `(int)(offset)` (used by AMXX core and ALL modules via meta_api.h ->
+  sdk_util.h -> util.h), patches the other HLSDK util.h copies and
+  `animation.cpp` `pStringBase + ALLOC_STRING(...)`, scans AMXX + HLSDK and
+  FAILS the build if the macro is not found or an unsigned `pStringBase +` use
+  remains. `scripts/build_amxx.sh` runs it before compiling core/modules.
+- `scripts/apply_patches.py`: cs16-client `dlls/util.h` `(uintp)offset` ->
+  `(int)offset` (header not built for CS, kept consistent).
+- Corrected the wrong "no wrong cast found" note in
+  `scripts/amxx_join_patches.py`.
+- Other device errors: added the HLDS-compatible `sv_visiblemaxplayers` cvar
+  in Xash `sv_main.c` (adminslots.amxx called get_pcvar_num(0) and logged
+  "Invalid CVAR pointer" because the cvar did not exist).
+- Crash path: on iOS `Sys_Crash` now saves configs (CL_Crashed), closes the
+  log and calls `_exit(128 + signal)` instead of running full shutdown on the
+  corrupt state (the second crash, signal 11 at 0x24d, happened inside
+  SV_Shutdown after a crash).
+- Quit crash (signal 11 at 0x0): the attached run 14 `engine.log` shows a
+  CLEAN Quit (`[SHUTDOWN]` through `Sys_CloseLog`, then `Stopped with reason
+  "menu dialog"`), so that log does not contain the 0x0 crash. Added finer
+  `[SHUTDOWN]` sub-step logs in Host_WriteConfig and SV_Shutdown; the next
+  device log will show the exact step. NOT proven fixed.
+- Build result: pending (fill in after the run 15 CI finishes).
 
 ## Known limits (unchanged)
 
