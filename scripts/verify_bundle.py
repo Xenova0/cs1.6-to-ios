@@ -43,6 +43,7 @@ need(f'cstrike/cl_dlls/menu_ios_{libarch}.dylib', 'CS menu')
 need(f'cstrike/dlls/yapb_ios_{libarch}.dylib', 'YaPB, loaded with -dll @yapb')
 need(f'cstrike/dlls/cs_{libarch}.dylib', 'ReGameDLL, loaded by YaPB')
 need('cstrike/extras.pk3', 'CS16 client extras: touch layouts, menu art, bot data')
+need('KiLiPRO-intro.mp4', 'opening intro video')
 need('valve/extras.pk3', 'engine extras: fonts, touch icons')
 need('cstrike/addons/metamod/plugins.ini', 'Metamod plugin list (AMX Mod X core)')
 need('cstrike/addons/amxmodx/configs/plugins.ini', 'AMX Mod X plugin list')
@@ -145,8 +146,13 @@ if os.path.exists(pk3):
     print(f'\ncstrike/extras.pk3: {len(names)} files, {len(graphs)} YaPB graphs')
     if not graphs:
         warnings.append('no YaPB waypoint graphs in extras.pk3, bots will build them on first map load')
-    if 'touch.cfg' not in names:
-        errors.append('touch.cfg not found in cstrike/extras.pk3 (touch controls)')
+    for req in ('touch.cfg', 'touch/numerical_menu.cfg', 'touch/numerical_menu1.cfg',
+                'touch/numerical_menu2.cfg', 'touch/numerical_menu3.cfg', 'touch/gfx/key_0.png'):
+        if req not in names:
+            errors.append(f'{req} not found in cstrike/extras.pk3 (touch controls / menu buttons)')
+    presets = [n for n in names if n.startswith('touch_presets/')]
+    if presets:
+        errors.append(f'touch presets left in extras.pk3: {presets[:5]}')
     leftovers = [n for n in names if n.startswith(('sound/', 'maps/', 'media/'))]
     if leftovers:
         errors.append(f'game content left in extras.pk3: {leftovers[:5]}')
