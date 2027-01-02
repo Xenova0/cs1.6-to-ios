@@ -300,6 +300,10 @@ int Sys_CrashDetailsLibbacktrace( int logfd, char *message, int len, size_t max_
 #include "crash.h"
 
 #if XASH_APPLE
+// <ucontext.h> on iOS needs _XOPEN_SOURCE (the ucontext API is deprecated)
+#ifndef _XOPEN_SOURCE
+#define _XOPEN_SOURCE 700
+#endif
 #include <dlfcn.h>
 #include <ucontext.h>
 #endif''',
