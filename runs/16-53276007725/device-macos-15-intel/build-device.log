@@ -1,0 +1,1163 @@
+target: device (arm64), host: x86_64
+
+==> Toolchain
+Xcode 16.4
+Build version 16F6
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk
+Info.plist
+ios-arm64
+ios-arm64_x86_64-simulator
+
+==> Applying iOS port changes
+[ok]   engine: iOS launcher and zip importer added
+[ok]   waf: configurable iOS target architecture
+[ok]   waf: detect the iOS target CPU, not the host one
+[ok]   engine: lib_common.h headers
+[ok]   engine: Metamod/AMX Mod X loader for iOS
+[ok]   engine: use Metamod for LIBRARY_SERVER on iOS
+[ok]   yapb: XASH3D_GAMELIBDIR on every platform
+[ok]   cs16-client util.h: signed STRING() offset on 64-bit
+[ok]   regamedll: executable directory helper
+[ok]   regamedll: load filesystem_stdio from the executable directory
+[ok]   engine: sv_visiblemaxplayers cvar for AMXX standard plugins
+[ok]   engine: register sv_visiblemaxplayers
+[ok]   engine: _exit(0) after shutdown on iOS (Quit game)
+[ok]   engine: log each Host_Shutdown step on iOS
+[ok]   engine: log entity spawn before pfnSpawn
+[ok]   engine: log SV_SpawnEntities start and end
+[ok]   engine: log mapname string offset, base and text
+[ok]   crash handler: library+offset in syminfo frames
+[ok]   crash handler: library+offset in full frames
+[ok]   crash handler: exit directly on iOS after a crash (no second shutdown crash)
+[ok]   engine: log Host_WriteConfig sub-steps on iOS
+[ok]   engine: log Host_WriteConfig tail sub-steps on iOS
+[ok]   engine: log SV_FinalMessage step on iOS
+[ok]   engine: log SV_DeactivateServer and CL_Drop steps on iOS
+[ok]   engine: log SV_SpawnServer start
+[ok]   engine: log world model loaded
+[ok]   engine: log SV_UnloadProgs sub-steps on iOS
+[ok]   engine: log SV_DeactivateServer sub-steps on iOS
+[ok]   crash handler: use backtrace_simple with library+offset (fast, no debug info)
+[ok]   crash handler: dlfcn/ucontext headers for iOS
+[ok]   crash handler: print fault PC and LR with library+offset on iOS
+
+==> Building Xash3D FWGS engine (device)
+Setting top to                                          : /Users/runner/work/cs1.6-to-ios/cs1.6-to-ios/xash3d-fwgs 
+Setting out to                                          : /Users/runner/work/cs1.6-to-ios/cs1.6-to-ios/xash3d-fwgs/build-device 
+Build type                                              : humanrights 
+LTO build                                               : no 
+PolyOpt build                                           : no 
+OpenMP build                                            : no 
+Generate profile                                        : no 
+Use profile                                             : not found 
+Checking for 'clang' (C compiler)                       : clang --target=aarch64-apple-ios 
+Target OS                                               : darwin 
+Target CPU                                              : aarch64 
+Target binfmt                                           : mac-o 
+Checking for 'clang++' (C++ compiler)                   : clang++ --target=aarch64-apple-ios 
+Target OS                                               : darwin 
+Target CPU                                              : aarch64 
+Target binfmt                                           : mac-o 
+Checking for c flags '-MMD'                             : yes 
+Checking for cxx flags '-MMD'                           : yes 
+Checking for program 'strip'                            : /usr/bin/strip 
+Checking for program 'objcopy'                          : not found 
+Couldn't find objcopy, --strip-to-file will be unavailable!
+Checking if 'clang' generates 32-bit code               : no 
+Checking for program 'clang-format'                     : not found 
+Checking for required C flags                           : yes 
+Checking for required C++ flags                         : yes 
+Checking supported flags for clang in parallel          : started 
+... -fnonconst-initializers                             : no 
+... -Wno-error=format-nonliteral                        : yes 
+... -Werror=free-nonheap-object                         : yes 
+... -Werror=implicit-int                                : yes 
+... -Wuninitialized                                     : yes 
+... -Wunused-but-set-variable                           : yes 
+... -Werror=sequence-point                              : yes 
+... -Werror=init-self                                   : yes 
+... -Wmismatched-dealloc                                : no 
+... -Werror=enum-conversion                             : yes 
+... -Wunused-function                                   : yes 
+... -Werror=parentheses                                 : yes 
+... -Walloc-zero                                        : no 
+... -Werror=format=2                                    : yes 
+... -Werror=vla                                         : yes 
+... -Werror=packed                                      : yes 
+... -Werror=duplicated-cond                             : no 
+... -Werror=strict-prototypes                           : yes 
+... -Werror=int-conversion                              : yes 
+... -Werror=string-compare                              : yes 
+... -Werror=implicit-fallthrough=2                      : no 
+... -Wno-error=enum-float-conversion                    : yes 
+... -Werror=sizeof-pointer-memaccess                    : yes 
+... -Wunused-variable                                   : yes 
+... -Wstringop-overflow                                 : no 
+... -Werror=packed-not-aligned                          : no 
+... -Werror=nonnull                                     : yes 
+... -Werror=write-strings                               : yes 
+... -Werror=sizeof-array-div                            : yes 
+... -Werror=sizeof-pointer-div                          : yes 
+... -Werror=unsequenced                                 : yes 
+... -Wmisleading-indentation                            : yes 
+... -Werror=use-after-free=3                            : no 
+... -Werror=old-style-declaration                       : no 
+... -Werror=implicit-function-declaration               : yes 
+... -Werror=bool-operation                              : yes 
+... -Wmissing-prototypes                                : yes 
+... -Werror=jump-misses-init                            : no 
+... -Werror=incompatible-pointer-types                  : yes 
+... -Werror=strict-aliasing                             : yes 
+... -Werror=logical-op                                  : no 
+... -Werror=alloc-size                                  : no 
+... -Werror=old-style-definition                        : yes 
+... -Werror=tautological-compare                        : yes 
+... -fdiagnostics-color=always                          : yes 
+... -Werror=bool-compare                                : no 
+... -Werror=return-type                                 : yes 
+-> processing test results                              : 13 test failed 
+Checking supported flags for clang++ in parallel        : started 
+... -Wno-error=format-nonliteral                        : yes 
+... -Werror=free-nonheap-object                         : yes 
+... -Werror=packed                                      : yes 
+... -Wunused-but-set-variable                           : yes 
+... -Werror=logical-op                                  : no 
+... -Werror=strict-aliasing                             : yes 
+... -Werror=bool-operation                              : yes 
+... -Werror=tautological-compare                        : yes 
+... -Werror=alloc-size                                  : no 
+... -Wstringop-overflow                                 : no 
+... -Werror=sizeof-array-div                            : yes 
+... -Werror=sizeof-pointer-memaccess                    : yes 
+... -Werror=packed-not-aligned                          : no 
+... -Werror=vla                                         : yes 
+... -Werror=write-strings                               : yes 
+... -Werror=string-compare                              : yes 
+... -Werror=duplicated-cond                             : no 
+... -Werror=implicit-fallthrough=2                      : no 
+... -Wunused-variable                                   : yes 
+... -Wmisleading-indentation                            : yes 
+... -Werror=nonnull                                     : yes 
+... -Werror=use-after-free=3                            : no 
+... -Walloc-zero                                        : no 
+... -Werror=sizeof-pointer-div                          : yes 
+... -Werror=unsequenced                                 : yes 
+... -Werror=format=2                                    : yes 
+... -Wmismatched-dealloc                                : no 
+... -Werror=parentheses                                 : yes 
+... -Wunused-function                                   : yes 
+... -Wuninitialized                                     : yes 
+... -Werror=init-self                                   : yes 
+... -Werror=sequence-point                              : yes 
+... -fdiagnostics-color=always                          : yes 
+... -Werror=return-type                                 : yes 
+... -Werror=bool-compare                                : no 
+-> processing test results                              : 10 test failed 
+Checking for library dl                                 : yes 
+Checking for library m                                  : yes 
+Checking for large file support                         : yes 
+Checking for program 'pkg-config'                       : /usr/local/bin/pkg-config 
+Checking for 'ogg'                                      : not found 
+Checking for 'vorbis'                                   : not found 
+Checking for 'vorbisfile'                               : not found 
+Checking for 'opus'                                     : not found 
+Checking for 'opus'                                     : not found 
+Checking for 'opusfile'                                 : not found 
+Checking for 'libmpg123'                                : not found 
+Checking for library bz2                                : yes 
+Checking for 'freetype2'                                : yes 
+Checking for zlib-ng                                    : no 
+Checking for zlib                                       : yes 
+--> public                                              : in progress 
+Checking for program 'git'                              : /usr/local/bin/git 
+Git commit hash                                         : d6b54aa-dirty 
+Git branch                                              : HEAD 
+Git commit date                                         : 2026-10-21 15:00:48 +0500 
+Checking for alloca in alloca.h                         : yes 
+Executing 8 configuration tests                         : started 
+Checking for strncasecmp                                : yes 
+Checking for strlcat                                    : yes 
+Checking for strchrnul                                  : yes 
+Checking for tgmath.h                                   : yes 
+Checking for strnlen                                    : yes 
+Checking for strcasecmp                                 : yes 
+Checking for strcasestr                                 : yes 
+Checking for strlcpy                                    : yes 
+-> processing test results                              : all ok 
+<-- public                                              : done 
+--> filesystem                                          : in progress 
+Checking for memfd_create                               : no 
+Checking for d_type field in struct dirent              : yes 
+<-- filesystem                                          : done 
+--> 3rdparty/libbacktrace                               : in progress 
+Checking for large file support                         : yes 
+Checking supported flags for clang in parallel          : started 
+... -funwind-tables                                     : yes 
+... -g                                                  : yes 
+-> processing test results                              : all ok 
+Checking supported flags for clang in parallel          : started 
+... -frandom-seed=test                                  : yes 
+-> processing test results                              : all ok 
+Checking for in parallel                                : started 
+... sys/link.h header                                   : no 
+... tlhelp32.h header                                   : no 
+... link.h header                                       : no 
+... memory.h header                                     : yes 
+... unistd.h header                                     : yes 
+... sys/stat.h header                                   : yes 
+... inttypes.h header                                   : yes 
+... readlink function                                   : yes 
+...  strnlen function                                   : yes 
+... stdlib.h header                                     : yes 
+... mach-o/dyld.h header                                : yes 
+...  dl_iterate_phdr function in sys/link.h             : no 
+... strings.h header                                    : yes 
+... loadquery function                                  : no 
+... windows.h header                                    : no 
+... sys/ldr.h header                                    : no 
+... getexecname function                                : no 
+... __atomic extensions                                 : yes 
+...  dl_iterate_phdr function in link.h                 : no 
+...  __sync extensions                                  : yes 
+...  getpagesize function                               : yes 
+... string.h header                                     : yes 
+... KERN_PROC and KERN_PROC_PATHNAME defines            : no 
+... fnctl function                                      : yes 
+... _Unwind_GetIPInfo function                          : yes 
+... sys/mman.h header                                   : yes 
+... KERN_PROC_ARGS and KERN_PROC_PATHNAME defines       : no 
+... lstat function                                      : yes 
+... sys/types.h header                                  : yes 
+... dlfcn.h header                                      : yes 
+... stdint.h header                                     : yes 
+-> processing test results                              : 11 test failed 
+<-- 3rdparty/libbacktrace                               : done 
+--> 3rdparty/library_suffix                             : in progress 
+<-- 3rdparty/library_suffix                             : done 
+--> 3rdparty/yy-thunks                                  : in progress 
+<-- 3rdparty/yy-thunks                                  : done 
+--> 3rdparty/extras                                     : in progress 
+Checking for program 'rsvg-convert'                     : not found 
+<-- 3rdparty/extras                                     : done 
+--> 3rdparty/nanogl                                     : in progress 
+<-- 3rdparty/nanogl                                     : done 
+--> ref/common                                          : in progress 
+<-- ref/common                                          : done 
+--> ref/gl                                              : in progress 
+<-- ref/gl                                              : done 
+--> 3rdparty/mpg123                                     : in progress 
+<-- 3rdparty/mpg123                                     : done 
+--> 3rdparty/mbedtls                                    : in progress 
+<-- 3rdparty/mbedtls                                    : done 
+--> 3rdparty/opus                                       : in progress 
+Checking for C99 lrint                                  : yes 
+Checking for C99 lrintf                                 : yes 
+Checking for C99 VLA support                            : yes 
+<-- 3rdparty/opus                                       : done 
+--> 3rdparty/libogg                                     : in progress 
+Checking for header inttypes.h                          : yes 
+<-- 3rdparty/libogg                                     : done 
+--> 3rdparty/vorbis                                     : in progress 
+Checking for memory.h header                            : yes 
+Checking for alloca in alloca.h header                  : yes 
+<-- 3rdparty/vorbis                                     : done 
+--> 3rdparty/opusfile                                   : in progress 
+<-- 3rdparty/opusfile                                   : done 
+--> 3rdparty/mainui                                     : in progress 
+Checking if 'clang++' supports C++11                    : yes 
+<-- 3rdparty/mainui                                     : done 
+--> 3rdparty/MultiEmulator                              : in progress 
+<-- 3rdparty/MultiEmulator                              : done 
+--> engine                                              : in progress 
+Checking for getrusage                                  : yes 
+Configuring SDL2 by path                                : yes: ['SDL2'], ['/Users/runner/work/cs1.6-to-ios/cs1.6-to-ios/deps/SDL2.xcframework/ios-arm64'], ['/Users/runner/work/cs1.6-to-ios/cs1.6-to-ios/deps/SDL2.xcframework/ios-arm64/SDL2.framework/Headers'] 
+Checking for SDL2 sanity                                : yes 
+Checking if a pthread flag is necessary for compiling   : None 
+Checking if a pthread flag is necessary for linking     : None 
+Checking for Foundation framework                       : yes 
+Checking for UIKit framework                            : yes 
+Checking for QuartzCore framework                       : yes 
+Checking for GameController framework                   : yes 
+Checking for SystemConfiguration framework              : yes 
+Checking for CFNetwork framework                        : yes 
+Checking for AVFoundation framework                     : yes 
+Checking for CoreGraphics framework                     : yes 
+<-- engine                                              : done 
+'configure' finished successfully (12.857s)
+Build commands will be stored in build-device/compile_commands.json
+Waf: Entering directory `/Users/runner/work/cs1.6-to-ios/cs1.6-to-ios/xash3d-fwgs/build-device'
+[  1/621] Compiling 3rdparty/mpg123/mpg123/src/config.h.in
+[  2/621] Compiling 3rdparty/libogg/libogg/include/ogg/config_types.h.in
+[  3/621] Creating ziparchive: 146 files -> build-device/3rdparty/extras/extras.pk3
+[  4/621] Processing 3rdparty/libogg/libogg/src/bitwise.c
+[  5/621] Processing 3rdparty/libogg/libogg/src/framing.c
+[  6/621] Processing public/getopt.c
+[  7/621] Processing public/utflib.c
+[  8/621] Processing public/xash3d_mathlib.c
+[  9/621] Processing public/atlas.c
+[ 10/621] Processing public/crclib.c
+[ 11/621] Processing public/build.c
+[ 12/621] Processing public/matrixlib.c
+[ 13/621] Linking build-device/3rdparty/libogg/libogg.a
+[ 14/621] Processing public/dllhelpers.c
+[ 15/621] Processing public/crtlib.c
+[ 16/621] Processing 3rdparty/opus/opus/silk/resampler_rom.c
+[ 17/621] Processing 3rdparty/opus/opus/silk/shell_coder.c
+[ 18/621] Processing 3rdparty/opus/opus/silk/resampler_private_down_FIR.c
+[ 19/621] Processing 3rdparty/opus/opus/silk/resampler.c
+../public/crtlib.c:374:42: warning: format string is not a string literal [-Wformat-nonliteral]
+  374 |         result = vsnprintf( buffer, buffersize, format, args );
+      |                                                 ^~~~~~
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/secure/_stdio.h:78:63: note: expanded from macro 'vsnprintf'
+   78 |   __builtin___vsnprintf_chk (str, len, 0, __darwin_obsz(str), format, ap)
+      |                                                               ^~~~~~
+1 warning generated.
+
+[ 20/621] Processing 3rdparty/opus/opus/silk/pitch_est_tables.c
+[ 21/621] Processing 3rdparty/opus/opus/silk/process_NLSFs.c
+[ 22/621] Linking build-device/public/libpublic.a
+[ 23/621] Processing 3rdparty/opus/opus/silk/inner_prod_aligned.c
+[ 24/621] Processing 3rdparty/opus/opus/silk/lin2log.c
+[ 25/621] Processing 3rdparty/opus/opus/silk/float/scale_vector_FLP.c
+[ 26/621] Processing 3rdparty/opus/opus/silk/init_encoder.c
+[ 27/621] Processing 3rdparty/opus/opus/silk/control_codec.c
+[ 28/621] Processing 3rdparty/opus/opus/celt/bands.c
+[ 29/621] Processing 3rdparty/opus/opus/silk/float/schur_FLP.c
+[ 30/621] Processing 3rdparty/opus/opus/silk/float/warped_autocorrelation_FLP.c
+[ 31/621] Processing 3rdparty/opus/opus/silk/gain_quant.c
+[ 32/621] Processing 3rdparty/opus/opus/silk/float/wrappers_FLP.c
+[ 33/621] Processing 3rdparty/opus/opus/silk/float/sort_FLP.c
+[ 34/621] Processing 3rdparty/opus/opus/src/repacketizer.c
+[ 35/621] Processing 3rdparty/opus/opus/celt/vq.c
+[ 36/621] Processing 3rdparty/opus/opus/celt/mathops.c
+[ 37/621] Processing 3rdparty/opus/opus/silk/float/pitch_analysis_core_FLP.c
+[ 38/621] Processing 3rdparty/opus/opus/silk/float/residual_energy_FLP.c
+[ 39/621] Processing 3rdparty/opus/opus/silk/float/process_gains_FLP.c
+[ 40/621] Processing 3rdparty/opus/opus/silk/float/scale_copy_vector_FLP.c
+[ 41/621] Processing 3rdparty/opus/opus/silk/NLSF_encode.c
+[ 42/621] Processing 3rdparty/opus/opus/silk/float/regularize_correlations_FLP.c
+[ 43/621] Processing 3rdparty/opus/opus/silk/float/find_pitch_lags_FLP.c
+[ 44/621] Processing 3rdparty/opus/opus/silk/float/inner_product_FLP.c
+[ 45/621] Processing 3rdparty/opus/opus/silk/float/noise_shape_analysis_FLP.c
+[ 46/621] Processing 3rdparty/opus/opus/silk/float/k2a_FLP.c
+[ 47/621] Processing 3rdparty/opus/opus/silk/float/find_pred_coefs_FLP.c
+[ 48/621] Processing 3rdparty/opus/opus/silk/NLSF_VQ.c
+[ 49/621] Processing 3rdparty/opus/opus/silk/float/LTP_analysis_filter_FLP.c
+[ 50/621] Processing 3rdparty/opus/opus/silk/float/bwexpander_FLP.c
+[ 51/621] Processing 3rdparty/opus/opus/silk/float/energy_FLP.c
+[ 52/621] Processing 3rdparty/opus/opus/silk/float/find_LPC_FLP.c
+[ 53/621] Processing 3rdparty/opus/opus/silk/NLSF_decode.c
+[ 54/621] Processing 3rdparty/opus/opus/silk/float/find_LTP_FLP.c
+[ 55/621] Processing 3rdparty/opus/opus/silk/float/encode_frame_FLP.c
+[ 56/621] Processing 3rdparty/opus/opus/silk/float/corrMatrix_FLP.c
+[ 57/621] Processing 3rdparty/opus/opus/silk/float/LTP_scale_ctrl_FLP.c
+[ 58/621] Processing 3rdparty/opus/opus/silk/LPC_fit.c
+[ 59/621] Processing 3rdparty/opus/opus/silk/float/autocorrelation_FLP.c
+[ 60/621] Processing 3rdparty/opus/opus/silk/HP_variable_cutoff.c
+[ 61/621] Processing 3rdparty/opus/opus/silk/float/apply_sine_window_FLP.c
+[ 62/621] Processing 3rdparty/opus/opus/silk/interpolate.c
+[ 63/621] Processing 3rdparty/opus/opus/silk/encode_pulses.c
+[ 64/621] Processing 3rdparty/opus/opus/silk/float/LPC_inv_pred_gain_FLP.c
+[ 65/621] Processing 3rdparty/opus/opus/silk/float/burg_modified_FLP.c
+[ 66/621] Processing 3rdparty/opus/opus/silk/encode_indices.c
+[ 67/621] Processing 3rdparty/opus/opus/silk/float/LPC_analysis_filter_FLP.c
+[ 68/621] Processing 3rdparty/opus/opus/silk/decode_pulses.c
+[ 69/621] Processing 3rdparty/opus/opus/silk/decoder_set_fs.c
+[ 70/621] Processing 3rdparty/opus/opus/silk/decode_pitch.c
+[ 71/621] Processing 3rdparty/opus/opus/silk/dec_API.c
+[ 72/621] Processing 3rdparty/opus/opus/silk/decode_parameters.c
+[ 73/621] Processing 3rdparty/opus/opus/silk/decode_indices.c
+[ 74/621] Processing 3rdparty/opus/opus/silk/decode_frame.c
+[ 75/621] Processing 3rdparty/opus/opus/silk/decode_core.c
+[ 76/621] Processing 3rdparty/opus/opus/silk/debug.c
+[ 77/621] Processing 3rdparty/opus/opus/celt/pitch.c
+[ 78/621] Processing 3rdparty/opus/opus/silk/quant_LTP_gains.c
+[ 79/621] Processing 3rdparty/opus/opus/celt/celt_decoder.c
+[ 80/621] Processing 3rdparty/opus/opus/celt/entdec.c
+[ 81/621] Processing 3rdparty/opus/opus/celt/entcode.c
+[ 82/621] Processing 3rdparty/opus/opus/celt/celt_lpc.c
+[ 83/621] Processing 3rdparty/opus/opus/silk/control_audio_bandwidth.c
+[ 84/621] Processing 3rdparty/opus/opus/silk/code_signs.c
+[ 85/621] Processing 3rdparty/opus/opus/silk/control_SNR.c
+[ 86/621] Processing 3rdparty/opus/opus/celt/entenc.c
+[ 87/621] Processing 3rdparty/opus/opus/silk/check_control_input.c
+[ 88/621] Processing 3rdparty/opus/opus/celt/celt_encoder.c
+[ 89/621] Processing 3rdparty/opus/opus/silk/bwexpander_32.c
+[ 90/621] Processing 3rdparty/opus/opus/celt/cwrs.c
+[ 91/621] Processing 3rdparty/opus/opus/silk/ana_filt_bank_1.c
+[ 92/621] Processing 3rdparty/opus/opus/celt/quant_bands.c
+[ 93/621] Processing 3rdparty/opus/opus/silk/bwexpander.c
+[ 94/621] Processing 3rdparty/opus/opus/celt/mdct.c
+[ 95/621] Processing 3rdparty/opus/opus/celt/kiss_fft.c
+[ 96/621] Processing 3rdparty/opus/opus/silk/enc_API.c
+[ 97/621] Processing 3rdparty/opus/opus/silk/stereo_LR_to_MS.c
+[ 98/621] Processing 3rdparty/opus/opus/src/mapping_matrix.c
+[ 99/621] Processing 3rdparty/opus/opus/silk/biquad_alt.c
+[100/621] Processing 3rdparty/opus/opus/celt/laplace.c
+[101/621] Processing 3rdparty/opus/opus/silk/VQ_WMat_EC.c
+[102/621] Processing 3rdparty/opus/opus/silk/NSQ_del_dec.c
+[103/621] Processing 3rdparty/opus/opus/silk/VAD.c
+[104/621] Processing 3rdparty/opus/opus/silk/PLC.c
+[105/621] Processing 3rdparty/opus/opus/silk/NLSF_stabilize.c
+[106/621] Processing 3rdparty/opus/opus/src/opus_multistream_encoder.c
+[107/621] Processing 3rdparty/opus/opus/silk/NSQ.c
+[108/621] Processing 3rdparty/opus/opus/src/opus_projection_encoder.c
+[109/621] Processing 3rdparty/opus/opus/src/opus_projection_decoder.c
+[110/621] Processing 3rdparty/opus/opus/celt/modes.c
+[111/621] Processing 3rdparty/opus/opus/silk/NLSF_unpack.c
+[112/621] Processing 3rdparty/opus/opus/src/opus_decoder.c
+[113/621] Processing 3rdparty/opus/opus/src/opus_multistream.c
+[114/621] Processing 3rdparty/opus/opus/src/opus_multistream_decoder.c
+[115/621] Processing 3rdparty/opus/opus/silk/LPC_inv_pred_gain.c
+[116/621] Processing 3rdparty/opus/opus/silk/NLSF_VQ_weights_laroia.c
+[117/621] Processing 3rdparty/opus/opus/src/opus_encoder.c
+[118/621] Processing 3rdparty/opus/opus/src/mlp.c
+[119/621] Processing 3rdparty/opus/opus/silk/NLSF_del_dec_quant.c
+[120/621] Processing 3rdparty/opus/opus/src/opus.c
+[121/621] Processing 3rdparty/opus/opus/silk/NLSF2A.c
+[122/621] Processing 3rdparty/opus/opus/silk/LP_variable_cutoff.c
+[123/621] Processing 3rdparty/opus/opus/silk/stereo_MS_to_LR.c
+[124/621] Processing 3rdparty/opus/opus/silk/tables_LTP.c
+[125/621] Processing 3rdparty/opus/opus/silk/tables_other.c
+[126/621] Processing 3rdparty/opus/opus/src/mlp_data.c
+[127/621] Processing 3rdparty/opus/opus/silk/tables_pulses_per_block.c
+[128/621] Processing 3rdparty/opus/opus/silk/LPC_analysis_filter.c
+[129/621] Processing 3rdparty/opus/opus/silk/CNG.c
+[130/621] Processing 3rdparty/opus/opus/silk/tables_pitch_lag.c
+[131/621] Processing 3rdparty/opus/opus/src/analysis.c
+[132/621] Processing 3rdparty/opus/opus/silk/tables_NLSF_CB_WB.c
+[133/621] Processing 3rdparty/opus/opus/silk/tables_gain.c
+[134/621] Processing 3rdparty/opus/opus/silk/stereo_decode_pred.c
+[135/621] Processing 3rdparty/opus/opus/silk/tables_NLSF_CB_NB_MB.c
+[136/621] Processing 3rdparty/opus/opus/silk/sum_sqr_shift.c
+[137/621] Processing 3rdparty/opus/opus/silk/stereo_find_predictor.c
+[138/621] Processing 3rdparty/opus/opus/silk/A2NLSF.c
+[139/621] Processing 3rdparty/opus/opus/silk/stereo_quant_pred.c
+[140/621] Processing 3rdparty/opus/opus/silk/stereo_encode_pred.c
+[141/621] Processing 3rdparty/opus/opus/silk/table_LSF_cos.c
+[142/621] Processing 3rdparty/opus/opus/silk/sort.c
+[143/621] Processing 3rdparty/opus/opus/silk/sigm_Q15.c
+[144/621] Processing 3rdparty/opus/opus/silk/resampler_private_AR2.c
+[145/621] Processing 3rdparty/opus/opus/silk/resampler_private_up2_HQ.c
+[146/621] Processing 3rdparty/opus/opus/silk/init_decoder.c
+[147/621] Processing 3rdparty/opus/opus/silk/log2lin.c
+[148/621] Processing 3rdparty/opus/opus/silk/resampler_down2.c
+[149/621] Processing 3rdparty/opus/opus/celt/rate.c
+[150/621] Processing 3rdparty/opus/opus/silk/resampler_down2_3.c
+[151/621] Processing 3rdparty/opus/opus/celt/celt.c
+[152/621] Processing 3rdparty/opus/opus/silk/resampler_private_IIR_FIR.c
+[153/621] Processing 3rdparty/vorbis/vorbis-src/lib/envelope.c
+[154/621] Processing 3rdparty/vorbis/vorbis-src/lib/window.c
+[155/621] Processing 3rdparty/vorbis/vorbis-src/lib/sharedbook.c
+[156/621] Processing 3rdparty/vorbis/vorbis-src/lib/lpc.c
+[157/621] Processing 3rdparty/vorbis/vorbis-src/lib/block.c
+[158/621] Processing 3rdparty/vorbis/vorbis-src/lib/floor0.c
+[159/621] Processing 3rdparty/vorbis/vorbis-src/lib/info.c
+[160/621] Processing 3rdparty/vorbis/vorbis-src/lib/registry.c
+[161/621] Linking build-device/3rdparty/opus/libopus.a
+[162/621] Processing 3rdparty/vorbis/vorbis-src/lib/bitrate.c
+[163/621] Processing 3rdparty/vorbis/vorbis-src/lib/mapping0.c
+[164/621] Processing 3rdparty/vorbis/vorbis-src/lib/psy.c
+[165/621] Processing 3rdparty/vorbis/vorbis-src/lib/res0.c
+[166/621] Processing 3rdparty/vorbis/vorbis-src/lib/lookup.c
+[167/621] Processing 3rdparty/vorbis/vorbis-src/lib/smallft.c
+[168/621] Processing 3rdparty/vorbis/vorbis-src/lib/floor1.c
+[169/621] Processing 3rdparty/vorbis/vorbis-src/lib/lsp.c
+[170/621] Processing 3rdparty/vorbis/vorbis-src/lib/mdct.c
+[171/621] Processing 3rdparty/vorbis/vorbis-src/lib/synthesis.c
+[172/621] Processing 3rdparty/vorbis/vorbis-src/lib/analysis.c
+[173/621] Processing 3rdparty/vorbis/vorbis-src/lib/codebook.c
+[174/621] Processing public/build_vcs.c
+[175/621] Processing 3rdparty/library_suffix/src/library_suffix.c
+[176/621] Processing ref/common/ref_image.c
+[177/621] Linking build-device/public/libbuild_vcs.a
+[178/621] Processing ref/common/ref_light.c
+[179/621] Linking build-device/3rdparty/library_suffix/liblibrary_suffix.a
+[180/621] Processing ref/common/ref_math.c
+[181/621] Processing ref/common/ref_context.c
+[182/621] Processing ref/common/ref_skybox.c
+[183/621] Processing 3rdparty/libbacktrace/libbacktrace/posix.c
+[184/621] Processing 3rdparty/libbacktrace/libbacktrace/atomic.c
+[185/621] Processing 3rdparty/libbacktrace/libbacktrace/print.c
+[186/621] Processing 3rdparty/libbacktrace/libbacktrace/dwarf.c
+[187/621] Linking build-device/ref/common/libref_common.a
+[188/621] Processing 3rdparty/libbacktrace/libbacktrace/backtrace.c
+[189/621] Processing 3rdparty/libbacktrace/libbacktrace/fileline.c
+[190/621] Processing 3rdparty/libbacktrace/libbacktrace/state.c
+[191/621] Linking build-device/3rdparty/vorbis/libvorbis.a
+[192/621] Processing 3rdparty/libbacktrace/libbacktrace/mmapio.c
+[193/621] Processing 3rdparty/libbacktrace/libbacktrace/macho.c
+[194/621] Processing 3rdparty/libbacktrace/libbacktrace/simple.c
+[195/621] Processing 3rdparty/libbacktrace/libbacktrace/sort.c
+[196/621] Processing 3rdparty/libbacktrace/libbacktrace/mmap.c
+[197/621] Processing 3rdparty/nanogl/nanogl.c
+[198/621] Processing 3rdparty/nanogl/nanoWrap.c
+[199/621] Processing 3rdparty/mpg123/mpg123/src/libmpg123/synth.c
+[200/621] Processing 3rdparty/mpg123/mpg123/src/libmpg123/frame.c
+[201/621] Processing 3rdparty/mpg123/mpg123/src/libmpg123/format.c
+[202/621] Processing 3rdparty/mpg123/mpg123/src/compat/compat_str.c
+[203/621] Processing 3rdparty/mpg123/mpg123/src/libmpg123/tabinit.c
+[204/621] Processing 3rdparty/mpg123/mpg123/src/libmpg123/readers.c
+[205/621] Processing 3rdparty/mpg123/mpg123/src/libmpg123/equalizer.c
+[206/621] Linking build-device/3rdparty/nanogl/libnanogl.a
+[207/621] Processing 3rdparty/mpg123/mpg123/src/libmpg123/dct64.c
+[208/621] Processing 3rdparty/mpg123/mpg123/src/libmpg123/index.c
+[209/621] Processing 3rdparty/mpg123/mpg123/src/libmpg123/parse.c
+[210/621] Processing 3rdparty/mpg123/mpg123/src/libmpg123/libmpg123.c
+[211/621] Processing 3rdparty/mpg123/mpg123/src/libmpg123/feature.c
+[212/621] Processing 3rdparty/mpg123/mpg123/src/libmpg123/layer3.c
+../3rdparty/mpg123/mpg123/src/libmpg123/parse.c:1123:77: warning: if statement has empty body [-Wempty-body]
+ 1123 |                 if(NOQUIET) warning("Cannot read next header, a one-frame stream? Duh...");
+      |                                                                                           ^
+../3rdparty/mpg123/mpg123/src/libmpg123/parse.c:1123:77: note: put the semicolon on a separate line to silence this warning
+1 warning generated.
+
+[213/621] Processing 3rdparty/mpg123/stub.c
+[214/621] Processing 3rdparty/mpg123/mpg123/src/libmpg123/optimize.c
+[215/621] Processing 3rdparty/mpg123/mpg123/src/libmpg123/id3.c
+[216/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/utilities/asn1parse.c
+[217/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/psa_crypto_xof.c
+[218/621] Processing 3rdparty/mbedtls/mbedtls/library/net_sockets.c
+[219/621] Linking build-device/3rdparty/libbacktrace/libbacktrace_custom.a
+[220/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/extras/pk_wrap.c
+[221/621] Processing 3rdparty/mbedtls/mbedtls/library/version.c
+[222/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/cipher.c
+[223/621] Processing 3rdparty/mbedtls/mbedtls/library/ssl_tls13_server.c
+[224/621] Processing 3rdparty/mbedtls/mbedtls/library/x509_crt.c
+[225/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/ripemd160.c
+[226/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/psa_crypto_mac.c
+[227/621] Processing 3rdparty/mbedtls/mbedtls/library/ssl_tls13_keys.c
+[228/621] Linking build-device/3rdparty/mpg123/libmpg123.a
+[229/621] Processing 3rdparty/mbedtls/mbedtls/library/ssl_tls13_generic.c
+[230/621] Processing 3rdparty/mbedtls/mbedtls/library/ssl_tls12_server.c
+[231/621] Processing 3rdparty/mbedtls/mbedtls/library/ssl_tls12_client.c
+[232/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/rsa.c
+[233/621] Processing 3rdparty/mbedtls/mbedtls/library/x509_create.c
+[234/621] Processing 3rdparty/mbedtls/mbedtls/library/ssl_tls.c
+[235/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/extras/pkparse.c
+[236/621] Processing 3rdparty/mbedtls/mbedtls/library/ssl_ticket.c
+[237/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/block_cipher.c
+[238/621] Processing 3rdparty/mbedtls/mbedtls/library/ssl_msg.c
+[239/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/bignum_core.c
+[240/621] Processing 3rdparty/mbedtls/mbedtls/library/ssl_debug_helpers_generated.c
+[241/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/utilities/oid.c
+[242/621] Processing 3rdparty/mbedtls/mbedtls/library/ssl_client.c
+[243/621] Processing 3rdparty/mbedtls/mbedtls/library/ssl_ciphersuites.c
+[244/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/ctr_drbg.c
+[245/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/chacha20.c
+[246/621] Processing 3rdparty/mbedtls/mbedtls/library/ssl_cache.c
+[247/621] Processing 3rdparty/mbedtls/mbedtls/library/pkcs7.c
+[248/621] Processing 3rdparty/mbedtls/mbedtls/library/ssl_cookie.c
+[249/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/extras/pkwrite.c
+[250/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/sha1.c
+[251/621] Processing 3rdparty/mbedtls/mbedtls/library/mps_reader.c
+[252/621] Processing 3rdparty/mbedtls/mbedtls/library/mbedtls_config.c
+[253/621] Processing 3rdparty/mbedtls/mbedtls/library/mps_trace.c
+[254/621] Processing 3rdparty/mbedtls/mbedtls/library/error.c
+[255/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/ecdsa.c
+[256/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/bignum_mod.c
+[257/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/core/psa_crypto_client.c
+[258/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/sha256.c
+[259/621] Processing 3rdparty/mbedtls/mbedtls/library/debug.c
+[260/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/utilities/pem.c
+[261/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/ccm.c
+[262/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/aesni.c
+[263/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/rsa_alt_helpers.c
+[264/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/platform/memory_buffer_alloc.c
+[265/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/camellia.c
+[266/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/entropy_poll.c
+[267/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/sha3.c
+[268/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/cipher_wrap.c
+[269/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/ecjpake.c
+[270/621] Processing 3rdparty/mbedtls/mbedtls/library/timing.c
+[271/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/sha512.c
+[272/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/chachapoly.c
+[273/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/aes.c
+[274/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/extras/lmots.c
+[275/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/aria.c
+[276/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/platform/platform.c
+[277/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/core/tf_psa_crypto_config.c
+[278/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/extras/pk_rsa.c
+[279/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/ecp.c
+[280/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/core/psa_crypto_storage.c
+[281/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/utilities/base64.c
+[282/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/core/psa_its_file.c
+[283/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/core/psa_util.c
+[284/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/extras/lms.c
+[285/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/entropy.c
+[286/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/platform/platform_util.c
+[287/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/extras/md.c
+[288/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/hmac_drbg.c
+[289/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/utilities/pkcs5.c
+[290/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/ecp_curves_new.c
+[291/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/md5.c
+[292/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/gcm.c
+[293/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/platform/threading.c
+[294/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/psa_crypto_aead.c
+[295/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/chacha20_neon.c
+[296/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/poly1305.c
+[297/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/extras/nist_kw.c
+[298/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/bignum.c
+[299/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/psa_crypto_ecp.c
+[300/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/core/psa_crypto_random.c
+[301/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/bignum_mod_raw.c
+[302/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/psa_crypto_cipher.c
+[303/621] Processing 3rdparty/mbedtls/mbedtls/library/x509_crl.c
+[304/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/cmac.c
+[305/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/extras/pk_ecc.c
+[306/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/ecp_curves.c
+[307/621] Processing 3rdparty/mbedtls/mbedtls/library/x509_oid.c
+[308/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/aesce.c
+[309/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/psa_crypto_pake.c
+[310/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/utilities/asn1write.c
+[311/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/psa_crypto_ffdh.c
+[312/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/psa_crypto_rsa.c
+[313/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/core/tf_psa_crypto_version.c
+[314/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/core/psa_crypto_slot_management.c
+[315/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/psa_crypto_hash.c
+[316/621] Processing 3rdparty/mbedtls/compat.c
+[317/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/core/psa_crypto.c
+[318/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/core/psa_crypto_driver_wrappers_no_static.c
+[319/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/extras/pk.c
+[320/621] Processing 3rdparty/mbedtls/mbedtls/library/x509write_crt.c
+[321/621] Processing 3rdparty/mbedtls/mbedtls/library/x509write_csr.c
+[322/621] Processing 3rdparty/mbedtls/mbedtls/library/ssl_tls13_client.c
+[323/621] Processing 3rdparty/mbedtls/mbedtls/library/x509write.c
+[324/621] Processing 3rdparty/mbedtls/mbedtls/library/x509.c
+[325/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/src/psa_util_internal.c
+[326/621] Processing 3rdparty/mbedtls/mbedtls/library/version_features.c
+[327/621] Processing 3rdparty/mbedtls/mbedtls/tf-psa-crypto/utilities/constant_time.c
+[328/621] Processing 3rdparty/mbedtls/mbedtls/library/x509_csr.c
+[329/621] Processing 3rdparty/vorbis/vorbis-src/lib/vorbisfile.c
+[330/621] Processing 3rdparty/opusfile/opusfile/src/internal.c
+[331/621] Processing 3rdparty/opusfile/opusfile/src/stream.c
+[332/621] Processing 3rdparty/opusfile/opusfile/src/info.c
+[333/621] Processing 3rdparty/opusfile/opusfile/src/opusfile.c
+[334/621] Processing 3rdparty/MultiEmulator/src/RevEmu.c
+[335/621] Processing 3rdparty/MultiEmulator/src/SHA.c
+[336/621] Linking build-device/3rdparty/mbedtls/libmbedtls.a
+[337/621] Processing 3rdparty/MultiEmulator/src/CRijndael.c
+[338/621] Processing 3rdparty/MultiEmulator/src/OldRevEmu.c
+[339/621] Processing 3rdparty/MultiEmulator/src/RevEmu2013.c
+[340/621] Linking build-device/3rdparty/vorbis/libvorbisfile.a
+[341/621] Processing 3rdparty/MultiEmulator/src/RevSpoofer.c
+[342/621] Processing 3rdparty/MultiEmulator/src/AVSMP.c
+[343/621] Processing 3rdparty/MultiEmulator/src/Setti.c
+[344/621] Processing 3rdparty/MultiEmulator/src/SteamEmu.c
+[345/621] Processing 3rdparty/MultiEmulator/src/SC2009.c
+[346/621] Processing filesystem/gameinfo.c
+[347/621] Processing filesystem/dll.c
+[348/621] Processing filesystem/sys.c
+../filesystem/dll.c:61:11: warning: format string is not a string literal [-Wformat-nonliteral]
+   61 |         vprintf( fmt, ap );
+      |                  ^~~
+../filesystem/dll.c:70:20: warning: format string is not a string literal [-Wformat-nonliteral]
+   70 |         vfprintf( stderr, fmt, ap );
+      |                           ^~~
+2 warnings generated.
+
+[349/621] Processing filesystem/pak.c
+../filesystem/gameinfo.c:516:8: warning: initializing 'char *' with an expression of type 'byte *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  516 |         char *afile = FS_LoadDirectFile( filename, NULL );
+      |               ^       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../filesystem/gameinfo.c:555:8: warning: initializing 'char *' with an expression of type 'byte *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  555 |         char *afile = FS_LoadDirectFile( filename, NULL );
+      |               ^       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2 warnings generated.
+
+[350/621] Linking build-device/3rdparty/MultiEmulator/libMultiEmulator.a
+[351/621] Processing filesystem/VFileSystem009.cpp
+[352/621] Processing filesystem/dir.c
+[353/621] Processing filesystem/filesystem.c
+[354/621] Processing filesystem/io.c
+[355/621] Processing filesystem/searchpath.c
+[356/621] Processing filesystem/android.c
+[357/621] Processing filesystem/wad.c
+[358/621] Linking build-device/3rdparty/opusfile/libopusfile.a
+[359/621] Processing filesystem/zip.c
+[360/621] Processing ref/gl/gl_fbo.c
+[361/621] Processing ref/gl/gl_draw.c
+[362/621] Processing ref/gl/gl2_shim/gl2_shim.c
+[363/621] Processing ref/gl/gl_image.c
+[364/621] Processing ref/gl/gl_frustum.c
+[365/621] Processing ref/gl/gl_sprite.c
+[366/621] Processing ref/gl/gl_cull.c
+[367/621] Processing ref/gl/gl_context.c
+[368/621] Linking build-device/filesystem/filesystem_stdio.dylib
+../ref/gl/gl_sprite.c:51:34: warning: comparison of different enumeration types ('spriteframetype_t' and 'frametype_t') [-Wenum-compare]
+   51 |         if( psprite->frames[frame].type == FRAME_SINGLE )
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~
+../ref/gl/gl_sprite.c:55:113: warning: comparison of different enumeration types ('spriteframetype_t' and 'frametype_t') [-Wenum-compare]
+   55 |                         if( ent->latched.prevblending[0] >= psprite->numframes || psprite->frames[ent->latched.prevblending[0]].type != FRAME_SINGLE )
+      |                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~
+../ref/gl/gl_sprite.c:100:39: warning: comparison of different enumeration types ('spriteframetype_t' and 'frametype_t') [-Wenum-compare]
+  100 |         else if( psprite->frames[frame].type == FRAME_GROUP )
+      |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~
+../ref/gl/gl_sprite.c:134:39: warning: comparison of different enumeration types ('spriteframetype_t' and 'frametype_t') [-Wenum-compare]
+  134 |         else if( psprite->frames[frame].type == FRAME_ANGLED )
+      |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~
+../ref/gl/gl_sprite.c:142:113: warning: comparison of different enumeration types ('spriteframetype_t' and 'frametype_t') [-Wenum-compare]
+  142 |                         if( ent->latched.prevblending[0] >= psprite->numframes || psprite->frames[ent->latched.prevblending[0]].type != FRAME_ANGLED )
+      |                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~
+5 warnings generated.
+
+[369/621] Processing ref/gl/gl_rmain.c
+ld: warning: -undefined error is deprecated
+
+[370/621] Processing ref/gl/gl_beams.c
+[371/621] Processing ref/gl/gl_decals.c
+../ref/gl/gl_rmain.c:855:11: warning: 4 enumeration values not handled in switch: 'mod_bad', 'mod_brush', 'mod_alias'... [-Wswitch]
+  855 |                 switch( RI.currentmodel->type )
+      |                         ^~~~~~~~~~~~~~~~~~~~~
+../ref/gl/gl_rmain.c:855:11: note: add missing switch cases
+  855 |                 switch( RI.currentmodel->type )
+      |                         ^
+  856 |                 {
+  857 |                 case mod_sprite:
+  858 |                         R_DrawSpriteModel( RI.currententity );
+  859 |                         break;
+  860 |                 }
+1 warning generated.
+
+[372/621] Processing ref/gl/gl_warp.c
+../ref/gl/gl_beams.c:621:8: warning: variable 'vLast' set but not used [-Wunused-but-set-variable]
+  621 |         float vLast = 0.0f;
+      |               ^
+1 warning generated.
+
+[373/621] Processing ref/gl/gl_triapi.c
+[374/621] Processing ref/gl/gl_backend.c
+[375/621] Processing ref/gl/gl_alias.c
+../ref/gl/gl_image.c:593:11: warning: 14 enumeration values not handled in switch: 'PF_UNKNOWN', 'PF_INDEXED_24', 'PF_INDEXED_32'... [-Wswitch]
+  593 |                 switch( format )
+      |                         ^~~~~~
+../ref/gl/gl_image.c:593:11: note: add missing switch cases
+  593 |                 switch( format )
+      |                         ^
+  594 |                 {
+  595 |                 case PF_DXT1: tex->format = GL_COMPRESSED_RGB_S3TC_DXT1_EXT; break;     // never use DXT1 with 1-bit alpha
+  596 |                 case PF_DXT3: tex->format = GL_COMPRESSED_RGBA_S3TC_DXT3_EXT; break;
+  597 |                 case PF_DXT5: tex->format = GL_COMPRESSED_RGBA_S3TC_DXT5_EXT; break;
+  598 |                 case PF_BC6H_SIGNED: tex->format = GL_COMPRESSED_RGB_BPTC_SIGNED_FLOAT_ARB; break;
+  599 |                 case PF_BC6H_UNSIGNED: tex->format = GL_COMPRESSED_RGB_BPTC_UNSIGNED_FLOAT_ARB; break;
+  600 |                 case PF_BC7_SRGB:
+  601 |                 case PF_BC7_UNORM: tex->format = GL_COMPRESSED_RGBA_BPTC_UNORM_ARB; break;
+  602 |                 case PF_ATI2: tex->format = GL_COMPRESSED_RED_GREEN_RGTC2_EXT; break;
+  603 |                 }
+../ref/gl/gl_image.c:684:27: warning: variable 'a' set but not used [-Wunused-but-set-variable]
+  684 |         int r = 0, g = 0, b = 0, a = 0;
+      |                                  ^
+2 warnings generated.
+
+[376/621] Processing ref/gl/gl_studio.c
+[377/621] Processing ref/gl/gl_rsurf.c
+../ref/gl/gl_backend.c:163:6: warning: address of function 'pglActiveTextureARB' will always evaluate to 'true' [-Wpointer-bool-conversion]
+  163 |         if( pglActiveTextureARB )
+      |         ~~  ^~~~~~~~~~~~~~~~~~~
+../ref/gl/gl_backend.c:163:6: note: prefix with the address-of operator to silence this warning
+  163 |         if( pglActiveTextureARB )
+      |             ^
+      |             &
+1 warning generated.
+
+[378/621] Processing ref/gl/gl_rpart.c
+[379/621] Processing ref/gl/gl_opengl.c
+[380/621] Processing ref/gl/gl_beams.c
+[381/621] Processing ref/gl/gl_cull.c
+[382/621] Processing ref/gl/gl_opengl.c
+../ref/gl/gl_beams.c:621:8: warning: variable 'vLast' set but not used [-Wunused-but-set-variable]
+  621 |         float vLast = 0.0f;
+      |               ^
+1 warning generated.
+
+[383/621] Processing ref/gl/gl_draw.c
+[384/621] Processing ref/gl/gl_decals.c
+../ref/gl/gl_opengl.c:1148:29: warning: passing 'const GLubyte *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 1148 |                                 int l = Q_strncpy( str, pglGetStringi( GL_EXTENSIONS, i ), len );
+      |                                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../public/crtlib.h:234:56: note: passing argument to parameter 'src' here
+  234 | static inline size_t Q_strncpy( char *dst, const char *src, size_t size )
+      |                                                        ^
+1 warning generated.
+
+[385/621] Processing ref/gl/gl_context.c
+[386/621] Processing ref/gl/gl_backend.c
+../ref/gl/gl_studio.c:426:5: warning: assigning to 'int *' from 'uint *' (aka 'unsigned int *') converts between pointers to integer types with different sign [-Wpointer-sign]
+  426 |         *a = &r_stats.c_studio_models_drawn;
+      |            ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../ref/gl/gl_studio.c:3351:10: warning: enumeration values 'mod_bad', 'mod_brush', and 'mod_sprite' not handled in switch [-Wswitch]
+ 3351 |         switch( RI.currententity->model->type )
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../ref/gl/gl_studio.c:3351:10: note: add missing switch cases
+ 3351 |         switch( RI.currententity->model->type )
+      |                 ^
+ 3352 |         {
+ 3353 |         case mod_alias:
+2 warnings generated.
+
+[387/621] Processing ref/gl/gl_warp.c
+[388/621] Processing ref/gl/gl_fbo.c
+[389/621] Processing ref/gl/gl2_shim/gl2_shim.c
+../ref/gl/gl_rsurf.c:3915:6: warning: variable 'nColinElim' set but not used [-Wunused-but-set-variable]
+ 3915 |         int     nColinElim = 0;
+      |                 ^
+1 warning generated.
+
+[390/621] Processing ref/gl/gl_sprite.c
+[391/621] Processing ref/gl/gl_triapi.c
+[392/621] Linking build-device/ref/gl/libref_gles1.dylib
+../ref/gl/gl_sprite.c:51:34: warning: comparison of different enumeration types ('spriteframetype_t' and 'frametype_t') [-Wenum-compare]
+   51 |         if( psprite->frames[frame].type == FRAME_SINGLE )
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~
+../ref/gl/gl_sprite.c:55:113: warning: comparison of different enumeration types ('spriteframetype_t' and 'frametype_t') [-Wenum-compare]
+   55 |                         if( ent->latched.prevblending[0] >= psprite->numframes || psprite->frames[ent->latched.prevblending[0]].type != FRAME_SINGLE )
+      |                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~
+../ref/gl/gl_sprite.c:100:39: warning: comparison of different enumeration types ('spriteframetype_t' and 'frametype_t') [-Wenum-compare]
+  100 |         else if( psprite->frames[frame].type == FRAME_GROUP )
+      |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~
+../ref/gl/gl_sprite.c:134:39: warning: comparison of different enumeration types ('spriteframetype_t' and 'frametype_t') [-Wenum-compare]
+  134 |         else if( psprite->frames[frame].type == FRAME_ANGLED )
+      |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~
+../ref/gl/gl_sprite.c:142:113: warning: comparison of different enumeration types ('spriteframetype_t' and 'frametype_t') [-Wenum-compare]
+  142 |                         if( ent->latched.prevblending[0] >= psprite->numframes || psprite->frames[ent->latched.prevblending[0]].type != FRAME_ANGLED )
+      |                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~
+5 warnings generated.
+
+[393/621] Processing ref/gl/gl_rsurf.c
+ld: warning: -undefined error is deprecated
+
+[394/621] Processing ref/gl/gl_alias.c
+[395/621] Processing ref/gl/gl_rpart.c
+[396/621] Processing ref/gl/gl_studio.c
+../ref/gl/gl2_shim/gl2_shim.c:200:70: warning: passing 'GLuint *' (aka 'unsigned int *') to parameter of type 'GLint *' (aka 'int *') converts between pointers to integer types with different sign [-Wpointer-sign]
+  200 |                 pglGetObjectParameterivARB( object, GL_OBJECT_INFO_LOG_LENGTH_ARB, &maxLength );
+      |                                                                                    ^~~~~~~~~~
+../ref/gl/gl2_shim/gl2_shim.c:209:44: warning: passing 'GLuint *' (aka 'unsigned int *') to parameter of type 'GLsizei *' (aka 'int *') converts between pointers to integer types with different sign [-Wpointer-sign]
+  209 |                 pglGetProgramInfoLog( object, maxLength, &maxLength, msg );
+      |                                                          ^~~~~~~~~~
+../ref/gl/gl2_shim/gl2_shim.c:211:40: warning: passing 'GLuint *' (aka 'unsigned int *') to parameter of type 'GLsizei *' (aka 'int *') converts between pointers to integer types with different sign [-Wpointer-sign]
+  211 |                 pglGetInfoLogARB( object, maxLength, &maxLength, msg );
+      |                                                      ^~~~~~~~~~
+../ref/gl/gl2_shim/gl2_shim.c:351:66: warning: passing 'GLuint *' (aka 'unsigned int *') to parameter of type 'GLint *' (aka 'int *') converts between pointers to integer types with different sign [-Wpointer-sign]
+  351 |                 pglGetObjectParameterivARB( glprog, GL_OBJECT_LINK_STATUS_ARB, &status );
+      |                                                                                ^~~~~~~
+4 warnings generated.
+
+[397/621] Processing ref/gl/gl_rmain.c
+../ref/gl/gl_rmain.c:855:11: warning: 4 enumeration values not handled in switch: 'mod_bad', 'mod_brush', 'mod_alias'... [-Wswitch]
+  855 |                 switch( RI.currentmodel->type )
+      |                         ^~~~~~~~~~~~~~~~~~~~~
+../ref/gl/gl_rmain.c:855:11: note: add missing switch cases
+  855 |                 switch( RI.currentmodel->type )
+      |                         ^
+  856 |                 {
+  857 |                 case mod_sprite:
+  858 |                         R_DrawSpriteModel( RI.currententity );
+  859 |                         break;
+  860 |                 }
+1 warning generated.
+
+[398/621] Processing ref/gl/gl_frustum.c
+[399/621] Processing ref/gl/gl_image.c
+[400/621] Processing 3rdparty/mainui/BaseMenu.cpp
+../ref/gl/gl_image.c:593:11: warning: 14 enumeration values not handled in switch: 'PF_UNKNOWN', 'PF_INDEXED_24', 'PF_INDEXED_32'... [-Wswitch]
+  593 |                 switch( format )
+      |                         ^~~~~~
+../ref/gl/gl_image.c:593:11: note: add missing switch cases
+  593 |                 switch( format )
+      |                         ^
+  594 |                 {
+  595 |                 case PF_DXT1: tex->format = GL_COMPRESSED_RGB_S3TC_DXT1_EXT; break;     // never use DXT1 with 1-bit alpha
+  596 |                 case PF_DXT3: tex->format = GL_COMPRESSED_RGBA_S3TC_DXT3_EXT; break;
+  597 |                 case PF_DXT5: tex->format = GL_COMPRESSED_RGBA_S3TC_DXT5_EXT; break;
+  598 |                 case PF_BC6H_SIGNED: tex->format = GL_COMPRESSED_RGB_BPTC_SIGNED_FLOAT_ARB; break;
+  599 |                 case PF_BC6H_UNSIGNED: tex->format = GL_COMPRESSED_RGB_BPTC_UNSIGNED_FLOAT_ARB; break;
+  600 |                 case PF_BC7_SRGB:
+  601 |                 case PF_BC7_UNORM: tex->format = GL_COMPRESSED_RGBA_BPTC_UNORM_ARB; break;
+  602 |                 case PF_ATI2: tex->format = GL_COMPRESSED_RED_GREEN_RGTC2_EXT; break;
+  603 |                 }
+../ref/gl/gl_image.c:684:27: warning: variable 'a' set but not used [-Wunused-but-set-variable]
+  684 |         int r = 0, g = 0, b = 0, a = 0;
+      |                                  ^
+2 warnings generated.
+
+[401/621] Processing 3rdparty/mainui/menus/Gyro.cpp
+[402/621] Processing 3rdparty/mainui/menus/Gamepad.cpp
+../ref/gl/gl_rsurf.c:3915:6: warning: variable 'nColinElim' set but not used [-Wunused-but-set-variable]
+ 3915 |         int     nColinElim = 0;
+      |                 ^
+1 warning generated.
+
+[403/621] Processing 3rdparty/mainui/menus/ConnectionWarning.cpp
+../ref/gl/gl_studio.c:426:5: warning: assigning to 'int *' from 'uint *' (aka 'unsigned int *') converts between pointers to integer types with different sign [-Wpointer-sign]
+  426 |         *a = &r_stats.c_studio_models_drawn;
+      |            ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../ref/gl/gl_studio.c:3351:10: warning: enumeration values 'mod_bad', 'mod_brush', and 'mod_sprite' not handled in switch [-Wswitch]
+ 3351 |         switch( RI.currententity->model->type )
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../ref/gl/gl_studio.c:3351:10: note: add missing switch cases
+ 3351 |         switch( RI.currententity->model->type )
+      |                 ^
+ 3352 |         {
+ 3353 |         case mod_alias:
+2 warnings generated.
+
+[404/621] Processing 3rdparty/mainui/menus/Touch.cpp
+[405/621] Processing 3rdparty/mainui/menus/PlayerIntroduceDialog.cpp
+[406/621] Linking build-device/ref/gl/libref_gles3compat.dylib
+[407/621] Processing 3rdparty/mainui/controls/BackgroundBitmap.cpp
+ld: warning: -undefined error is deprecated
+
+[408/621] Processing 3rdparty/mainui/controls/Switch.cpp
+[409/621] Processing 3rdparty/mainui/menus/Audio.cpp
+[410/621] Processing 3rdparty/mainui/menus/ServerInfo.cpp
+[411/621] Processing 3rdparty/mainui/menus/CreateGame.cpp
+[412/621] Processing 3rdparty/mainui/miniutl/utlstring.cpp
+[413/621] Processing 3rdparty/mainui/controls/Editable.cpp
+../3rdparty/mainui/miniutl/utlstring.cpp:116:29: warning: format string is not a string literal [-Wformat-nonliteral]
+  116 |         len = _vsnprintf( NULL, 0, pFormat, args_copy );
+      |                                    ^~~~~~~
+../3rdparty/mainui/miniutl/utlstring.cpp:123:43: warning: format string is not a string literal [-Wformat-nonliteral]
+  123 |         len2 = _vsnprintf( m_pchString, len + 1, pFormat, args_copy );
+      |                                                  ^~~~~~~
+../3rdparty/mainui/miniutl/utlstring.cpp:147:60: warning: format string is not a string literal [-Wformat-nonliteral]
+  147 |         len = _vsnprintf( pstrFormatted, sizeof( pstrFormatted ), pFormat, args_copy );
+      |                                                                   ^~~~~~~
+../3rdparty/mainui/miniutl/utlstring.cpp:153:39: warning: format string is not a string literal [-Wformat-nonliteral]
+  153 |                 required_len = _vsnprintf( NULL, 0, pFormat, args_copy );
+      |                                                     ^~~~~~~
+../3rdparty/mainui/miniutl/utlstring.cpp:171:50: warning: format string is not a string literal [-Wformat-nonliteral]
+  171 |                 len = _vsnprintf( large_buf, required_len + 1, pFormat, args_copy );
+      |                                                                ^~~~~~~
+5 warnings generated.
+
+[414/621] Processing 3rdparty/mainui/menus/SaveLoad.cpp
+[415/621] Processing 3rdparty/mainui/controls/BaseClientWindow.cpp
+[416/621] Processing 3rdparty/mainui/udll_int.cpp
+[417/621] Processing 3rdparty/mainui/controls/Slider.cpp
+[418/621] Processing 3rdparty/mainui/controls/Action.cpp
+[419/621] Processing 3rdparty/mainui/font/FreeTypeFont.cpp
+[420/621] Processing 3rdparty/mainui/EngineCallback.cpp
+[421/621] Processing 3rdparty/mainui/WindowSystem.cpp
+[422/621] Processing 3rdparty/mainui/font/BitmapFont.cpp
+[423/621] Processing 3rdparty/mainui/menus/Configuration.cpp
+[424/621] Processing 3rdparty/mainui/controls/YesNoMessageBox.cpp
+[425/621] Processing 3rdparty/mainui/menus/ServerBrowser.cpp
+[426/621] Processing 3rdparty/mainui/controls/DropDown.cpp
+[427/621] Processing 3rdparty/mainui/controls/AnimatedBanner.cpp
+[428/621] Processing 3rdparty/mainui/Btns.cpp
+[429/621] Processing 3rdparty/mainui/controls/Table.cpp
+[430/621] Processing 3rdparty/mainui/Utils.cpp
+[431/621] Processing 3rdparty/mainui/controls/TabView.cpp
+[432/621] Processing 3rdparty/mainui/utflib.cpp
+[433/621] Processing 3rdparty/mainui/Scissor.cpp
+[434/621] Processing 3rdparty/mainui/font/FontManager.cpp
+[435/621] Processing 3rdparty/mainui/MenuStrings.cpp
+[436/621] Processing 3rdparty/mainui/miniutl/strtools.cpp
+../3rdparty/mainui/miniutl/strtools.cpp:245:42: warning: format string is not a string literal [-Wformat-nonliteral]
+  245 |         int len = _vsnprintf( pDest, bufferLen, pFormat, params );
+      |                                                 ^~~~~~~
+../3rdparty/mainui/miniutl/strtools.cpp:267:42: warning: format string is not a string literal [-Wformat-nonliteral]
+  267 |         int len = _vsnprintf( pDest, bufferLen, pFormat, params );
+      |                                                 ^~~~~~~
+2 warnings generated.
+
+[437/621] Processing 3rdparty/mainui/controls/SpinControl.cpp
+[438/621] Processing 3rdparty/mainui/controls/ScrollView.cpp
+../3rdparty/mainui/MenuStrings.cpp:320:6: warning: variable 'i' set but not used [-Wunused-but-set-variable]
+  320 |         int i = 0, buflen, charlen;
+      |             ^
+1 warning generated.
+
+[439/621] Processing 3rdparty/mainui/miniutl/utlmemory.cpp
+[440/621] Processing 3rdparty/mainui/controls/ProgressBar.cpp
+[441/621] Processing 3rdparty/mainui/miniutl/utlbuffer.cpp
+[442/621] Processing 3rdparty/mainui/menus/ColorPickerDialog.cpp
+[443/621] Processing 3rdparty/mainui/controls/PlayerModelView.cpp
+[444/621] Processing 3rdparty/mainui/menus/dynamic/ScriptMenu.cpp
+[445/621] Processing 3rdparty/mainui/miniutl/generichash.cpp
+[446/621] Processing 3rdparty/mainui/EventSystem.cpp
+../3rdparty/mainui/miniutl/generichash.cpp:24:24: warning: unused function 'rotl32' [-Wunused-function]
+   24 | static inline uint32_t rotl32( uint32_t x, int8_t r )
+      |                        ^~~~~~
+1 warning generated.
+
+[447/621] Processing 3rdparty/mainui/controls/PicButton.cpp
+[448/621] Processing 3rdparty/mainui/menus/Zoo.cpp
+[449/621] Processing 3rdparty/mainui/controls/MovieBanner.cpp
+[450/621] Processing 3rdparty/mainui/miniutl/bitstring.cpp
+[451/621] Processing 3rdparty/mainui/controls/MessageBox.cpp
+[452/621] Processing 3rdparty/mainui/controls/ItemsHolder.cpp
+[453/621] Processing 3rdparty/mainui/menus/VideoOptions.cpp
+[454/621] Processing 3rdparty/mainui/menus/VideoModes.cpp
+[455/621] Processing 3rdparty/mainui/menus/Main.cpp
+[456/621] Processing 3rdparty/mainui/menus/NewGame.cpp
+[457/621] Processing 3rdparty/mainui/menus/PlayerSetup.cpp
+[458/621] Processing 3rdparty/mainui/menus/Multiplayer.cpp
+[459/621] Processing 3rdparty/mainui/menus/Controls.cpp
+[460/621] Processing 3rdparty/mainui/controls/ColorPicker.cpp
+[461/621] Processing 3rdparty/mainui/controls/CheckBox.cpp
+[462/621] Processing 3rdparty/mainui/menus/LoadGame.cpp
+[463/621] Processing 3rdparty/mainui/menus/InputDevices.cpp
+[464/621] Processing 3rdparty/mainui/controls/Bitmap.cpp
+[465/621] Processing 3rdparty/mainui/menus/Video.cpp
+[466/621] Processing 3rdparty/mainui/menus/TouchEdit.cpp
+[467/621] Processing 3rdparty/mainui/menus/GameOptions.cpp
+[468/621] Processing 3rdparty/mainui/menus/FileDialog.cpp
+[469/621] Processing 3rdparty/mainui/menus/CustomGame.cpp
+[470/621] Processing 3rdparty/mainui/menus/TouchButtons.cpp
+[471/621] Processing 3rdparty/mainui/menus/TouchOptions.cpp
+../3rdparty/mainui/menus/FileDialog.cpp:74:6: warning: variable 'i' set but not used [-Wunused-but-set-variable]
+   74 |         int     i = 0, numFiles, j, k;
+      |                 ^
+1 warning generated.
+
+[472/621] Processing 3rdparty/mainui/controls/Framework.cpp
+[473/621] Processing 3rdparty/mainui/font/StbFont.cpp
+[474/621] Processing 3rdparty/mainui/controls/BaseWindow.cpp
+[475/621] Processing 3rdparty/mainui/menus/AdvancedControls.cpp
+[476/621] Processing 3rdparty/mainui/menus/ConnectionProgress.cpp
+[477/621] Processing 3rdparty/mainui/controls/BaseItem.cpp
+[478/621] Processing 3rdparty/mainui/controls/Field.cpp
+[479/621] Processing 3rdparty/mainui/menus/Credits.cpp
+[480/621] Processing 3rdparty/mainui/CFGScript.cpp
+[481/621] Processing 3rdparty/mainui/font/BaseFontBackend.cpp
+[482/621] Processing 3rdparty/mainui/font/WinAPIFont.cpp
+[483/621] Processing engine/server/sv_init.c
+[484/621] Processing engine/client/dll_int/cl_mobile.c
+[485/621] Processing engine/common/host_state.c
+[486/621] Processing engine/common/mod_bmodel.c
+[487/621] Processing engine/client/parse/cl_qparse.c
+[488/621] Processing engine/client/mod_dbghulls.c
+[489/621] Processing engine/client/titles.c
+[490/621] Processing engine/platform/posix/con_posix.c
+../engine/client/titles.c:95:21: warning: passing 'char *' to parameter of type 'byte *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+   95 |         while( Q_memfgets( pfile, fileSize, &filepos, line, sizeof( line )) != NULL )
+      |                            ^~~~~
+../public/crtlib.h:102:25: note: passing argument to parameter 'data' here
+  102 | char *Q_memfgets( byte *data, int data_len, int *data_offset, char *dst, int dst_size );
+      |                         ^
+../engine/client/titles.c:135:19: warning: passing 'char *' to parameter of type 'byte *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  135 |                 if( Q_memfgets( pfile, fileSize, &filepos, line, sizeof( line )) == NULL )
+      |                                 ^~~~~
+../public/crtlib.h:102:25: note: passing argument to parameter 'data' here
+  102 | char *Q_memfgets( byte *data, int data_len, int *data_offset, char *dst, int dst_size );
+      |                         ^
+2 warnings generated.
+
+[491/621] Linking build-device/3rdparty/mainui/libmenu.dylib
+ld: warning: -undefined error is deprecated
+
+[492/621] Processing engine/client/gamma.c
+[493/621] Processing engine/common/ipv6text.c
+[494/621] Processing engine/common/imagelib/img_bmp.c
+[495/621] Processing engine/common/imagelib/img_wad.c
+[496/621] Processing engine/client/sound/s_main.c
+[497/621] Processing engine/client/cl_frame.c
+[498/621] Processing engine/common/pm_trace.c
+[499/621] Processing engine/client/input/in_osk.c
+[500/621] Processing engine/common/imagelib/img_utils.c
+[501/621] Processing engine/common/pm_surface.c
+[502/621] Processing engine/client/cl_scrn.c
+../engine/common/mod_bmodel.c:2340:10: warning: initializing 'char *' with an expression of type 'byte *const' (aka 'unsigned char *const') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 2340 |         char   *entdata = bmod->entdata;
+      |                 ^         ~~~~~~~~~~~~~
+../engine/common/mod_bmodel.c:2366:13: warning: assigning to 'char *' from 'byte *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 2366 |                                 entdata = entpatch;
+      |                                         ^ ~~~~~~~~
+../engine/common/mod_bmodel.c:4014:19: warning: passing 'const char *' to parameter of type 'const byte *' (aka 'const unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 4014 |         return Q_memmem( lump, lumplen, "\"classname\"", sizeof( "\"classname\"" ) - 1 ) != NULL ? 1 : 0;
+      |                          ^~~~
+../public/crtlib.h:107:35: note: passing argument to parameter 'haystack' here
+  107 | const byte *Q_memmem( const byte *haystack, size_t haystacklen, const byte *needle, size_t needlelen );
+      |                                   ^
+../engine/common/mod_bmodel.c:4014:34: warning: passing 'char[12]' to parameter of type 'const byte *' (aka 'const unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 4014 |         return Q_memmem( lump, lumplen, "\"classname\"", sizeof( "\"classname\"" ) - 1 ) != NULL ? 1 : 0;
+      |                                         ^~~~~~~~~~~~~~~
+../public/crtlib.h:107:77: note: passing argument to parameter 'needle' here
+  107 | const byte *Q_memmem( const byte *haystack, size_t haystacklen, const byte *needle, size_t needlelen );
+      |                                                                             ^
+../engine/common/mod_bmodel.c:4210:40: warning: passing 'byte *' (aka 'unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 4210 |                 else if( !Mod_LumpLooksLikeEntities( mod_base + header->lumps[LUMP_ENTITIES].fileofs, header->lumps[LUMP_ENTITIES].filelen ) &&
+      |                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../engine/common/mod_bmodel.c:4011:51: note: passing argument to parameter 'lump' here
+ 4011 | static int Mod_LumpLooksLikeEntities( const char *lump, const size_t lumplen )
+      |                                                   ^
+../engine/common/mod_bmodel.c:4211:32: warning: passing 'byte *' (aka 'unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 4211 |                          Mod_LumpLooksLikeEntities( mod_base + header->lumps[LUMP_PLANES].fileofs, header->lumps[LUMP_PLANES].filelen ))
+      |                                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../engine/common/mod_bmodel.c:4011:51: note: passing argument to parameter 'lump' here
+ 4011 | static int Mod_LumpLooksLikeEntities( const char *lump, const size_t lumplen )
+      |                                                   ^
+6 warnings generated.
+
+[503/621] Processing engine/common/http/net_http_tls.c
+[504/621] Processing engine/client/soundlib/snd_mp3.c
+../engine/client/soundlib/snd_mp3.c:92:30: warning: passing 'const byte *' (aka 'const unsigned char *') to parameter of type 'const char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+   92 |                         key_len = Q_strncpy( key, &buffer[1], sizeof( key ));
+      |                                                   ^~~~~~~~~~
+../public/crtlib.h:234:56: note: passing argument to parameter 'src' here
+  234 | static inline size_t Q_strncpy( char *dst, const char *src, size_t size )
+      |                                                        ^
+1 warning generated.
+
+[505/621] Processing engine/common/zone.c
+[506/621] Processing engine/client/parse/cl_parse.c
+../engine/client/cl_scrn.c:426:10: warning: enumeration value 'scrshot_inactive' not handled in switch [-Wswitch]
+  426 |         switch( cls.scrshot_action )
+      |                 ^~~~~~~~~~~~~~~~~~
+../engine/client/cl_scrn.c:426:10: note: add missing switch cases
+  426 |         switch( cls.scrshot_action )
+      |                 ^
+  427 |         {
+  428 |         case scrshot_normal:
+1 warning generated.
+
+[507/621] Processing engine/common/http/net_http_xash.c
+../engine/common/zone.c:668:35: warning: absolute value function 'abs' given an argument of type 'long' but has parameter of type 'int' which may cause truncation of value [-Wabsolute-value]
+  668 |                                 pool->name, sign, Q_memprint( abs( changed_size )));
+      |                                                               ^
+../engine/common/zone.c:668:35: note: use function 'labs' instead
+  668 |                                 pool->name, sign, Q_memprint( abs( changed_size )));
+      |                                                               ^~~
+      |                                                               labs
+../public/crtlib.h:114:41: note: expanded from macro 'Q_memprint'
+  114 | #define Q_memprint( val ) Q_pretifymem( val, 2 )
+      |                                         ^
+1 warning generated.
+
+[508/621] Processing engine/server/sv_game.c
+[509/621] Processing engine/client/cl_font.c
+[510/621] Processing engine/server/sv_query.c
+[511/621] Processing engine/platform/posix/crash_posix.c
+[512/621] Processing engine/platform/posix/id_posix.c
+[513/621] Processing engine/common/whereami.c
+In file included from ../engine/platform/posix/crash_posix.c:33:
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/usr/include/ucontext.h:51:2: error: The deprecated ucontext routines require _XOPEN_SOURCE to be defined
+   51 | #error The deprecated ucontext routines require _XOPEN_SOURCE to be defined
+      |  ^
+1 error generated.
+
+../engine/server/sv_game.c:904:40: warning: passing 'uint *' (aka 'unsigned int *') to parameter of type 'int *' converts between pointers to integer types with different sign [-Wpointer-sign]
+  904 |         ents = SV_ReadEntityScript( filename, &flags );
+      |                                               ^~~~~~
+../engine/server/sv_game.c:831:62: note: passing argument to parameter 'flags' here
+  831 | static char *SV_ReadEntityScript( const char *filename, int *flags )
+      |                                                              ^
+../engine/server/sv_game.c:2877:10: warning: enumeration value 'at_logged' not handled in switch [-Wswitch]
+ 2877 |         switch( type )
+      |                 ^~~~
+../engine/server/sv_game.c:2877:10: note: add missing switch cases
+ 2877 |         switch( type )
+      |                 ^
+../engine/server/sv_game.c:3118:27: warning: assigning to 'char *' from 'byte *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 3118 |         str64.pstringarraystatic = (byte*)ptr + str64.maxstringarray;
+      |                                  ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../engine/server/sv_game.c:3120:14: warning: assigning to 'char *' from 'byte *' (aka 'unsigned char *') converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+ 3120 |         str64.plast = (byte*)ptr + 1;
+      |                     ^ ~~~~~~~~~~~~~~
+4 warnings generated.
+
+Waf: Leaving directory `/Users/runner/work/cs1.6-to-ios/cs1.6-to-ios/xash3d-fwgs/build-device'
+Build failed
+ -> task in 'xash' failed with exit status 1 (run with -v to display more information)
