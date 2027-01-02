@@ -197,6 +197,14 @@ COM_GetCommonLibraryPath
          auto gamelibdir = plat.env ("XASH3D_GAMELIBDIR");''',
           'yapb: XASH3D_GAMELIBDIR on every platform')
 
+    # 2b. cs16-client's HLSDK util.h (not built for CS, kept consistent with
+    #     the AMXX HLSDK header): the 64-bit string pool offset is signed, so
+    #     the (uintp) cast must be (int).
+    patch(os.path.join(cs16, 'dlls', 'util.h'),
+          '#define STRING(offset) reinterpret_cast<const char *>(gpGlobals->pStringBase + (uintp)offset)',
+          '#define STRING(offset) reinterpret_cast<const char *>(gpGlobals->pStringBase + (int)offset)',
+          'cs16-client util.h: signed STRING() offset on 64-bit')
+
     # 3. ReGameDLL: filesystem_stdio is searched only in the current directory.
     #    On iOS that's Documents, the library is in the app bundle next to the
     #    executable, so the lookup failed, g_pFileSystem stayed NULL and the
@@ -261,6 +269,21 @@ static bool Sys_GetExecutableDir(char *out, size_t size)
 
 	return reinterpret_cast<CSysModule *>(hDLL);''',
           'regamedll: load filesystem_stdio from the executable directory')
+
+    # 3b. AMX Mod X standard plugins (adminslots.amxx) call get_cvar_pointer(
+    #     "sv_visiblemaxplayers"). HLDS has this cvar, Xash3D has no server-side
+    #     visible-maxplayers cvar, so get_cvar_pointer returned 0 and
+    #     get_pcvar_num(0) logged "Invalid CVAR pointer". Register it on the
+    #     server so the standard plugin works.
+    sv_main = os.path.join(xash, 'engine', 'server', 'sv_main.c')
+    patch(sv_main,
+          'CVAR_DEFINE( sv_maxclients, "maxplayers", "1", FCVAR_LATCH, "server max capacity" );',
+          'CVAR_DEFINE( sv_maxclients, "maxplayers", "1", FCVAR_LATCH, "server max capacity" );\n// compatibility cvar required by AMX Mod X standard plugins (adminslots)\nCVAR_DEFINE_AUTO( sv_visiblemaxplayers, "-1", FCVAR_SERVER, "maximum number of players visible to clients (-1 = maxplayers)" );',
+          'engine: sv_visiblemaxplayers cvar for AMXX standard plugins')
+    patch(sv_main,
+          '\tCvar_RegisterVariable( &sv_maxclients );',
+          '\tCvar_RegisterVariable( &sv_maxclients );\n\tCvar_RegisterVariable( &sv_visiblemaxplayers );',
+          'engine: register sv_visiblemaxplayers')
 
     # 4. iOS Quit: the phone crashed (signal 11 at 0x0) after Host_WriteConfig /
     #    FS_SaveVFSConfig. exit() runs atexit handlers and C++ static
@@ -603,6 +626,99 @@ static void Sys_BacktracePrintSyminfo( void *data, uintptr_t pc, const char *sym
 \t\t\tSys_AppendPrint( pd, "%2d: %s (%s:%d)\\n", pd->idx++, function, filename, lineno );
 \t}''',
           'crash handler: library+offset in full frames')
+
+    # 6b. iOS crash exit: after a real crash the server/game state is corrupt.
+    #     Running the full Host_ShutdownWithReason (SV_Shutdown -> game dll ->
+    #     AMXX -> CL_Drop) crashed again in the same log (second "Crash: signal
+    #     11 at 0x24d"). CL_Crashed() already saved configs and the crash trace
+    #     was written straight to the log fd by Sys_CrashDetailsLibbacktrace,
+    #     so close the log and end the process at once on iOS.
+    crash_posix = os.path.join(xash, 'engine', 'platform', 'posix', 'crash_posix.c')
+    patch(crash_posix,
+          '''\t// log saved, now we can try to save configs and close log correctly, it may crash
+\tif( host.type == HOST_NORMAL )
+\t\tCL_Crashed();
+
+\tSys_Quit( "crashed" );''',
+          '''\t// log saved, now we can try to save configs and close log correctly, it may crash
+\tif( host.type == HOST_NORMAL )
+\t\tCL_Crashed();
+
+#if XASH_IOS
+\t// iOS: do not run the full shutdown on a crashed state. The game dll and
+\t// AMXX hooks faulted again (signal 11 at 0x24d) inside SV_Shutdown in the
+\t// run 12/14 logs. Configs are saved by CL_Crashed() and the crash trace is
+\t// already in the log fd; close the log and exit with the signal code.
+\tSys_CloseLog( "crashed" );
+\t_exit( 128 + signal );
+#endif
+\tSys_Quit( "crashed" );''',
+          'crash handler: exit directly on iOS after a crash (no second shutdown crash)')
+
+    # 6c. Finer shutdown logging for the intermittent Quit crash (signal 11 at
+    #     0x0): the next device log shows the exact sub-step that was running.
+    con_utils = os.path.join(xash, 'engine', 'common', 'con_utils.c')
+    patch(con_utils,
+          '''\t\tCon_Reportf( "%s()\\n", __func__ );
+\t\tHost_InitializeConfig( f, "config.cfg", "archive of cvars" );
+\t\tKey_WriteBindings( f );
+\t\tCvar_WriteVariables( f, FCVAR_ARCHIVE );
+\t\tInfo_WriteVars( f );''',
+          '''\t\tCon_Reportf( "%s()\\n", __func__ );
+#if XASH_APPLE
+\t\tSys_PrintLog( "[SHUTDOWN] Host_WriteConfig: Host_InitializeConfig\\n" );
+#endif
+\t\tHost_InitializeConfig( f, "config.cfg", "archive of cvars" );
+#if XASH_APPLE
+\t\tSys_PrintLog( "[SHUTDOWN] Host_WriteConfig: Key_WriteBindings\\n" );
+#endif
+\t\tKey_WriteBindings( f );
+#if XASH_APPLE
+\t\tSys_PrintLog( "[SHUTDOWN] Host_WriteConfig: Cvar_WriteVariables\\n" );
+#endif
+\t\tCvar_WriteVariables( f, FCVAR_ARCHIVE );
+#if XASH_APPLE
+\t\tSys_PrintLog( "[SHUTDOWN] Host_WriteConfig: Info_WriteVars\\n" );
+#endif
+\t\tInfo_WriteVars( f );''',
+          'engine: log Host_WriteConfig sub-steps on iOS')
+    patch(con_utils,
+          '''\tNET_SaveMasters();
+
+\tFS_SaveVFSConfig();''',
+          '''#if XASH_APPLE
+\tSys_PrintLog( "[SHUTDOWN] Host_WriteConfig: NET_SaveMasters\\n" );
+#endif
+\tNET_SaveMasters();
+
+#if XASH_APPLE
+\tSys_PrintLog( "[SHUTDOWN] Host_WriteConfig: FS_SaveVFSConfig\\n" );
+#endif
+\tFS_SaveVFSConfig();''',
+          'engine: log Host_WriteConfig tail sub-steps on iOS')
+    patch(sv_main,
+          '''\tif( svs.clients )
+\t\tSV_FinalMessage( finalmsg, false );''',
+          '''#if XASH_APPLE
+\tSys_PrintLog( "[SHUTDOWN] SV_Shutdown: SV_FinalMessage\\n" );
+#endif
+\tif( svs.clients )
+\t\tSV_FinalMessage( finalmsg, false );''',
+          'engine: log SV_FinalMessage step on iOS')
+    patch(sv_main,
+          '''\tNET_Config( false, false );
+\tSV_DeactivateServer();
+\tCL_Drop();''',
+          '''\tNET_Config( false, false );
+#if XASH_APPLE
+\tSys_PrintLog( "[SHUTDOWN] SV_Shutdown: SV_DeactivateServer\\n" );
+#endif
+\tSV_DeactivateServer();
+#if XASH_APPLE
+\tSys_PrintLog( "[SHUTDOWN] SV_Shutdown: CL_Drop\\n" );
+#endif
+\tCL_Drop();''',
+          'engine: log SV_DeactivateServer and CL_Drop steps on iOS')
 
     sv_init = os.path.join(xash, 'engine', 'server', 'sv_init.c')
     patch(sv_init,
